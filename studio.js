@@ -20,7 +20,7 @@ const PALETTES={
 };
 const MODES={sticker:'Sticker',dotwork:'Dotwork',chrome:'Métal / chrome',outline:'Contour simple'};
 const SW={fin:1.2,moyen:2.2,bold:3.6};
-const LEN={court:26,moyen:62,long:108};
+const LEN={court:60,moyen:120,long:180};
 const BGS={papier:'Papier grainé',blanc:'Blanc',transparent:'Transparent',peau:'Peau'};
 const W=400,H=560;
 
@@ -54,9 +54,13 @@ async function loadKit(){
     ...m.bases.map(async b=>{const p=parseSVG(await get(BASE+b.file));const V={};
       if(b.raster)await Promise.all(Object.entries(b.raster).map(async([k,r])=>{const bl=await fetch(BASE+r.file).then(x=>{if(!x.ok)throw new Error(r.file);return x.blob()});const url=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(bl)});
         V[k]={vb:[0,0,r.w,r.h],attach:r.attach,body:`<image href="${url}" width="${r.w}" height="${r.h}"/>`,img:true}}));
-      const o=V.outline;if(o)for(const k in V)V[k].width=b.width*V[k].vb[2]/o.vb[2]*1.15;
+      const o=V.outline;if(o)for(const k in V)V[k].width=b.width*V[k].vb[2]/o.vb[2]*.65;
       REG.bases[b.id]={...b,...p,raster:null,...(o?{vb:o.vb,body:o.body,attach:o.attach}:{}),variants:V}}),
-    ...m.chains.map(async c=>{const u=await Promise.all(c.files.map(async x=>parseSVG(await get(BASE+x))));REG.chains[c.id]={...c,units:u}}),
+    ...m.chains.map(async c=>{const V={};
+      if(c.raster)await Promise.all(Object.entries(c.raster).map(async([k,r])=>{const bl=await fetch(BASE+r.file).then(x=>{if(!x.ok)throw new Error(r.file);return x.blob()});const url=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(bl)});
+        V[k]=[{vb:[0,0,r.w,r.h],body:`<image href="${url}" width="${r.w}" height="${r.h}"/>`}]}));
+      const u=c.files?await Promise.all(c.files.map(async x=>parseSVG(await get(BASE+x)))):(V.outline||Object.values(V)[0]);
+      REG.chains[c.id]={...c,raster:null,units:u,variants:V}}),
     ...m.charms.filter(c=>c.raster).map(async c=>{const R={};await Promise.all(Object.entries(c.raster).map(async([k,u])=>{const bl=await fetch(BASE+u).then(r=>{if(!r.ok)throw new Error(u);return r.blob()});const url=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(bl)});const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});R[k]={url,w:im.naturalWidth||100,h:im.naturalHeight||100}}));
       const o=R.outline||Object.values(R)[0];REG.charms[c.id]={...c,cat:c.category,raster:R,vb:[0,0,100,f(100*o.h/o.w)],hook:c.hook||[50,1],body:rasterBody(o)}}),
     ...m.charms.filter(c=>!c.raster).map(async c=>{const p=parseSVG(await get(BASE+c.file));REG.charms[c.id]={...c,cat:c.category,hook:c.hook||[p.vb[0]+p.vb[2]/2,p.vb[1]],...p}}),
@@ -162,8 +166,8 @@ function build(o={}){
       const hx=ax+(it.dx||0)+Math.sin(a)*len,hy=ay+(it.dy||0)+Math.cos(a)*len,vx=hx-ax,vy=hy-ay,dist=Math.hypot(vx,vy),th=Math.atan2(-vx,vy)*180/Math.PI;
       const ch=REG.chains[it.chain]||Object.values(REG.chains)[0];
       let chain='';
-      if(ch&&dist>2){const n=Math.max(1,Math.round(dist/ch.step));for(let k=0;k<n;k++){const u=ch.units[k%ch.units.length],t=(k+.5)/n,sc=dist/n/u.vb[3];chain+=`<g transform="translate(${f(ax+vx*t)} ${f(ay+vy*t)}) rotate(${f(th)}) scale(${f(sc)}) translate(${-u.vb[0]-u.vb[2]/2} ${-u.vb[1]-u.vb[3]/2})">${u.body}</g>`}}
-      const sc=(it.kind==='letters'?.8:.95)*(it.scale||1);paint(gid,c,P.f2,sc);
+      if(ch&&dist>2){const n=Math.max(1,Math.round(dist/ch.step)),U=(ch.variants&&ch.variants[mode])||ch.units;for(let k=0;k<n;k++){const u=U[k%U.length],t=(k+.5)/n,sc=dist/n/u.vb[3];chain+=`<g transform="translate(${f(ax+vx*t)} ${f(ay+vy*t)}) rotate(${f(th)}) scale(${f(sc)}) translate(${-u.vb[0]-u.vb[2]/2} ${-u.vb[1]-u.vb[3]/2})">${u.body}</g>`}}
+      const sc=(it.kind==="letters"?.8:.72)*(it.scale||1);paint(gid,c,P.f2,sc);
       paint(gid+'c',P.chain,P.f2,ch?(LEN.moyen/Math.max(1,Math.round(LEN.moyen/ch.step)))/ch.units[0].vb[3]:1);
       s=`<g id="${gid}c">${chain}</g>`+art(e,`translate(${f(hx)} ${f(hy)}) rotate(${f(th)}) scale(${f(sc)}) translate(${-e.hook[0]} ${-e.hook[1]})`);
       it._hook=[hx,hy];

@@ -323,33 +323,166 @@
  ],
  "chains": [
   {
-   "id": "ovales",
-   "name": "Maillons ovales",
-   "files": [
-    "chains/maillons-ovales.svg",
-    "chains/maillons-ovales-profil.svg"
-   ],
-   "step": 20,
-   "width": 9
+   "id": "maillons",
+   "name": "Maillons",
+   "step": 60,
+   "raster": {
+    "sticker": {
+     "file": "chains/raster/maillons-sticker.webp",
+     "w": 192,
+     "h": 296
+    },
+    "dotwork": {
+     "file": "chains/raster/maillons-dotwork.webp",
+     "w": 112,
+     "h": 268
+    },
+    "chrome": {
+     "file": "chains/raster/maillons-chrome.webp",
+     "w": 114,
+     "h": 270
+    },
+    "outline": {
+     "file": "chains/raster/maillons-outline.webp",
+     "w": 116,
+     "h": 268
+    }
+   }
   },
   {
    "id": "billes",
-   "name": "Chaîne à billes",
-   "files": [
-    "chains/billes.svg"
-   ],
-   "step": 12,
-   "width": 9
+   "name": "Billes",
+   "step": 60,
+   "raster": {
+    "sticker": {
+     "file": "chains/raster/billes-sticker.webp",
+     "w": 124,
+     "h": 308
+    },
+    "dotwork": {
+     "file": "chains/raster/billes-dotwork.webp",
+     "w": 94,
+     "h": 274
+    },
+    "chrome": {
+     "file": "chains/raster/billes-chrome.webp",
+     "w": 92,
+     "h": 274
+    },
+    "outline": {
+     "file": "chains/raster/billes-outline.webp",
+     "w": 96,
+     "h": 274
+    }
+   }
   },
   {
-   "id": "perles",
-   "name": "Fil de perles",
-   "files": [
-    "chains/perle-ronde.svg",
-    "chains/perle-etoile.svg"
-   ],
-   "step": 15,
-   "width": 11
+   "id": "gourmette",
+   "name": "Gourmette",
+   "step": 60,
+   "raster": {
+    "sticker": {
+     "file": "chains/raster/gourmette-sticker.webp",
+     "w": 152,
+     "h": 290
+    },
+    "dotwork": {
+     "file": "chains/raster/gourmette-dotwork.webp",
+     "w": 104,
+     "h": 250
+    },
+    "chrome": {
+     "file": "chains/raster/gourmette-chrome.webp",
+     "w": 106,
+     "h": 252
+    },
+    "outline": {
+     "file": "chains/raster/gourmette-outline.webp",
+     "w": 106,
+     "h": 252
+    }
+   }
+  },
+  {
+   "id": "coeurs",
+   "name": "Cœurs",
+   "step": 60,
+   "raster": {
+    "sticker": {
+     "file": "chains/raster/coeurs-sticker.webp",
+     "w": 182,
+     "h": 310
+    },
+    "dotwork": {
+     "file": "chains/raster/coeurs-dotwork.webp",
+     "w": 120,
+     "h": 252
+    },
+    "chrome": {
+     "file": "chains/raster/coeurs-chrome.webp",
+     "w": 122,
+     "h": 252
+    },
+    "outline": {
+     "file": "chains/raster/coeurs-outline.webp",
+     "w": 122,
+     "h": 254
+    }
+   }
+  },
+  {
+   "id": "etoiles",
+   "name": "Étoiles",
+   "step": 60,
+   "raster": {
+    "sticker": {
+     "file": "chains/raster/etoiles-sticker.webp",
+     "w": 124,
+     "h": 302
+    },
+    "dotwork": {
+     "file": "chains/raster/etoiles-dotwork.webp",
+     "w": 90,
+     "h": 270
+    },
+    "chrome": {
+     "file": "chains/raster/etoiles-chrome.webp",
+     "w": 90,
+     "h": 272
+    },
+    "outline": {
+     "file": "chains/raster/etoiles-outline.webp",
+     "w": 90,
+     "h": 270
+    }
+   }
+  },
+  {
+   "id": "anneaux",
+   "name": "Anneaux",
+   "step": 60,
+   "raster": {
+    "sticker": {
+     "file": "chains/raster/anneaux-sticker.webp",
+     "w": 146,
+     "h": 286
+    },
+    "dotwork": {
+     "file": "chains/raster/anneaux-dotwork.webp",
+     "w": 118,
+     "h": 246
+    },
+    "chrome": {
+     "file": "chains/raster/anneaux-chrome.webp",
+     "w": 118,
+     "h": 248
+    },
+    "outline": {
+     "file": "chains/raster/anneaux-outline.webp",
+     "w": 118,
+     "h": 246
+    }
+   }
   }
  ],
  "charms": [],
