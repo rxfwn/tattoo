@@ -329,11 +329,22 @@ header nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-
 .faq details p{margin:0}
 .faq a{color:var(--acc);font-weight:700}
 @media(max-width:760px){.me{max-width:240px;margin:0 auto}.about{gap:24px}.cert::after{width:72px;height:72px;font-size:17px;right:-6px;top:-20px}.care article{transform:none!important}}
+
+/* ===== Galerie photos + anti-débordement mobile ===== */
+.hero h1{font-size:clamp(40px,11.4vw,168px)}
+html,body{overflow-x:hidden;max-width:100%}
+.gal{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:260px}
+.gal img{display:block;width:100%;height:100%;object-fit:cover}
+#lb-img img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:6px}
+#lb .bar>div:first-child:empty{display:none}
+footer .big-name{white-space:normal;overflow-wrap:anywhere}
+.marquee{margin-inline:0}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px}.gal button.wide{grid-column:span 2}.hero h1{font-size:12.4vw}.hero::before{width:70vw}footer .big-name{font-size:clamp(34px,13vw,80px)}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top" id="logo">Atelier Vermillon</a>
+  <a class="logo" href="#top" id="logo">misthios.ttt</a>
   <nav class="scroll" aria-label="Sections" id="nav">
     <a href="#realisations">Réalisations</a><a href="#flashs">Flashs</a><a href="#essayage">Essayage</a><a href="#apropos">À propos</a><a href="#conseils">Conseils</a><a href="#faq">FAQ</a><a class="cta" href="#rdv">Rendez-vous</a>
   </nav>
@@ -344,7 +355,7 @@ header nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-
 <section class="band hero w"><div class="wrap">
   <span class="spark" style="right:3%;top:2%"></span><span class="spark b" style="left:44%;top:36%;width:30px;height:30px"></span>
   <div class="kicker"><span>Tatouage · flashs · sur mesure</span><span>Flashs · projets sur mesure · sur rendez-vous</span></div>
-  <h1 id="h-name"><b>Atelier</b><b class="o">Vermillon</b></h1>
+  <h1 id="h-name"><b>misthios</b><b class="o">.ttt</b></h1>
   <div class="hgrid">
     <div>
       <p class="lead">Linework, blackwork, manga, lettrage. Choisis un flash, essaie-le sur le mannequin à la bonne taille, puis envoie ta demande.</p>
@@ -360,10 +371,8 @@ header nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-
 <section class="band w" id="realisations"><div class="wrap">
   <div class="head">
     <h2>Réalisations<sup id="n-real"></sup></h2>
-    <div class="chips" id="g-filter"></div>
   </div>
   <div class="gal" id="gal"></div>
-  <div class="btns" style="margin-top:18px;align-items:center;justify-content:space-between"><p class="note" style="margin:0">Images aléatoires en attendant tes photos.</p><button class="btn sm" id="g-shuffle" type="button">Mélanger</button></div>
 </div></section>
 
 <section class="band" id="flashs"><div class="wrap">
@@ -538,7 +547,7 @@ header nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-
 <section class="band w" id="studio" hidden><div class="wrap" id="studio-app"></div></section>
 
 <footer class="band"><div class="wrap">
-  <p class="big-name" id="f-name">Atelier Vermillon</p>
+  <p class="big-name" id="f-name">misthios.ttt</p>
   <div class="row"><p style="margin:0">Visuels et textes d'exemple, en attendant les vrais.</p><nav class="chips" aria-label="Pied de page"><a class="btn sm" href="#flashs">Flashs</a><a class="btn sm" href="#essayage">Essayage</a><a class="btn sm" href="#apropos">À propos</a><a class="btn sm" href="#conseils">Conseils</a><a class="btn sm" href="#faq">FAQ</a><a class="btn sm inv" href="#rdv">Rendez-vous</a><a class="btn sm" href="#studio" id="studio-link" hidden>Studio</a></nav></div>
 </div></footer>
 
@@ -550,7 +559,7 @@ header nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-
 {
 /* ====== À personnaliser ====== */
 const CONFIG={
-  artiste:'Atelier Vermillon',
+  artiste:'misthios.ttt',
   email:'',          // ex. contact@tonstudio.fr
   instagram:'',      // ex. @tonstudio
   adresse:'',
@@ -670,7 +679,7 @@ const artUrl=x=>x.src||(x.img?'/_blob/'+encodeURIComponent(x.img):'');
 const flashArt=x=>artUrl(x)?`<img src="${esc(artUrl(x))}" alt="${esc(x.nom)}" loading="lazy">`:render(x.spec);
 
 /* ====== Nom, infos, bandeau ====== */
-$('#h-name').innerHTML=CONFIG.artiste.split(' ').map((p,i)=>`<b${i%2?' class="o"':''}>${esc(p)}</b>`).join('');
+$('#h-name').innerHTML=CONFIG.artiste.split(/ |(?=\.)/).map((p,i)=>`<b${i%2?' class="o"':''}>${esc(p)}</b>`).join('');
 for(const id of['#logo','#f-name'])$(id).textContent=CONFIG.artiste;
 const blank=t=>`<span class="blank">${t}</span>`;
 $('#infos').innerHTML=[['Studio',CONFIG.adresse,'Adresse à compléter'],['Horaires',CONFIG.horaires,'Jours et heures à compléter'],['Acompte',CONFIG.acompte,'Règle de l’acompte à compléter'],['E-mail',CONFIG.email,'Adresse à compléter'],['Instagram',CONFIG.instagram,'Compte à compléter']].map(([k,v,b])=>`<dt>${k}</dt><dd>${v?esc(v):blank(b)}</dd>`).join('');
@@ -687,36 +696,20 @@ function chips(el,opts,cur,on){
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const c of el.children)c.setAttribute('aria-pressed',c===b);on(b.dataset.v)};
 }
 
-/* ====== Réalisations : images aléatoires ====== */
-const GREYS=['#e6e3df','#cfcac5','#b3ada7','#948e88','#6f6a65'];
-const ZONESN=['Avant-bras','Mollet','Haut du bras','Cheville','Clavicule','Côtes','Nuque','Poignet','Omoplate','Cuisse','Main','Dos'];
-let GSEED=Math.floor(Math.random()*1e6),GAL=[];
-function makeGal(){
-  const r=rng(GSEED),keys=Object.keys(M),shapes=['big','','tall','','wide','','','tall','','big','','wide','',''];
-  GAL=shapes.map((sh,i)=>{const compo=pick(['seul','seul','orne','medaillon','banniere','duo'],r),mo=pick(keys,r),th=Object.values(TH).find(t=>t.mo.includes(mo))||TH.old;
-    const spec={style:pick(Object.keys(ST),r),compo,motif:mo,motif2:pick(keys.filter(k=>k!==mo),r),word:pick(th.w,r),seed:i+Math.floor(r()*999)};
-    const cm=Math.round(CO[compo].cm[0]+r()*(CO[compo].cm[1]-CO[compo].cm[0]));
-    return{spec,sh,kind:pick(['macro','bras','dos'],r),g:pick(GREYS,r),rot:Math.round(r()*50-25),s:.55+r()*.35,zone:pick(ZONESN,r),cm}});
-}
-function photo(it){
-  const u='p'+(uid++),s=it.s*100,tat=render(it.spec,`x="${f(50-s/2)}" y="${f(50-s/2)}" width="${f(s)}" height="${f(s)}"`);
-  let body;
-  if(it.kind==='bras')body=`<rect width="100" height="100" fill="#0d0d0d"/><g transform="rotate(${it.rot} 50 50)"><rect x="-30" y="${f(50-s*.62)}" width="160" height="${f(s*1.24)}" rx="${f(s*.62)}" fill="${it.g}"/><rect x="-30" y="${f(50-s*.62)}" width="160" height="${f(s*1.24)}" rx="${f(s*.62)}" fill="url(#${u}c)"/><g opacity=".9">${tat}</g></g>`;
-  else if(it.kind==='dos')body=`<rect width="100" height="100" fill="${it.g}"/><rect x="44" width="12" height="100" fill="url(#${u}s)"/><path d="M-5 14C20 4 34 10 50 10C66 10 80 4 105 14" stroke="#000" stroke-opacity=".12" stroke-width="5" fill="none"/><g opacity=".9">${tat}</g>`;
-  else body=`<rect width="100" height="100" fill="${it.g}"/><g opacity=".9" transform="rotate(${it.rot} 50 50) translate(50 50) scale(1.45) translate(-50 -50)">${tat}</g>`;
-  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(nomSpec(it.spec))}"><defs><linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><linearGradient id="${u}s"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><radialGradient id="${u}v" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><filter id="${u}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0"/></filter></defs>${body}<rect width="100" height="100" fill="url(#${u}v)"/><rect width="100" height="100" filter="url(#${u}n)"/></svg>`;
-}
-let gf='all',gl=[],gi=0;
+/* ====== Réalisations : tes photos (dossier assets/realisations) ====== */
+const REAL=[
+  {src:'assets/realisations/real-1.jpg',alt:'Six de cœur, dotwork sur peau d’entraînement',sh:'tall'},
+  {src:'assets/realisations/real-2.jpg',alt:'You are mine et épingle à nourrice, sur peau d’entraînement',sh:'tall'},
+  {src:'assets/realisations/real-3.jpg',alt:'Planche complète : six de cœur, lampe, You are mine et lettrage Meyrna',sh:'wide'}
+];
+let gl=REAL,gi=0;
 function drawGal(){
-  gl=GAL.filter(x=>gf==='all'||x.spec.style===gf);
-  $('#n-real').textContent=`(${gl.length})`;
-  $('#gal').innerHTML=gl.map((x,i)=>`<button type="button" data-i="${i}" class="${x.sh}">${photo(x)}<div class="cap"><span>${esc(x.zone)}</span><span>${x.cm} cm</span></div></button>`).join('');
+  $('#n-real').textContent=`(${REAL.length})`;
+  $('#gal').innerHTML=REAL.map((x,i)=>`<button type="button" data-i="${i}" class="${x.sh}" aria-label="Agrandir : ${esc(x.alt)}"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy"></button>`).join('');
 }
-chips($('#g-filter'),[['all','Tous'],...Object.entries(ST).map(([k,v])=>[k,v.n])],'all',v=>{gf=v;drawGal()});
-makeGal();drawGal();
-$('#g-shuffle').onclick=()=>{GSEED=Math.floor(Math.random()*1e6);makeGal();drawGal()};
+drawGal();
 const lb=$('#lb');
-const showLb=()=>{const x=gl[gi];$('#lb-img').innerHTML=photo(x);$('#lb-t').textContent=nomSpec(x.spec);$('#lb-c').textContent=`${x.zone} · ${x.cm} cm · ${ST[x.spec.style].n}`};
+const showLb=()=>{const x=gl[gi];$('#lb-img').innerHTML=`<img src="${esc(x.src)}" alt="${esc(x.alt)}">`;$('#lb-t').textContent='';$('#lb-c').textContent=''};
 $('#gal').onclick=e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.i;showLb();try{lb.showModal()}catch(_){lb.setAttribute('open','')}};
 $('#lb-prev').onclick=()=>{gi=(gi-1+gl.length)%gl.length;showLb()};
 $('#lb-next').onclick=()=>{gi=(gi+1)%gl.length;showLb()};
