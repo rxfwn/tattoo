@@ -12,7 +12,7 @@ const f=n=>Math.round(n*100)/100;
 const root=$('#studio-app');
 const BASE='assets/carabiner/';
 const REG={bases:{},chains:{},charms:{},sparkles:{}};
-const CAT_NAMES={'pop-culture':'Pop culture',kawaii:'Kawaii',symboles:'Symboles',objets:'Objets',sparkles:'Sparkles'};
+const CAT_NAMES={'pop-culture':'Pop culture',kawaii:'Kawaii','test-fan-art':'Test fan art',symboles:'Symboles',objets:'Objets',sparkles:'Sparkles'};
 const PALETTES={
   signature:{n:'Noir et rouge signature',base:'#151515',chain:'#151515',f2:'#e3262b',charms:['#e3262b','#151515','#f4f4f1','#e3262b']},
   kawaii:{n:'Pastel kawaii',base:'#f6b7d2',chain:'#cbb5f4',f2:'#ff8fb8',charms:['#ffd1e8','#bde7ff','#fff1a8','#c9f2d0','#e2ccff']},
@@ -46,13 +46,16 @@ function parseSVG(text,normalize){
   }
   return{vb,body:svg.innerHTML};
 }
+const rasterBody=r=>`<image href="${r.url}" width="100" height="${f(100*r.h/r.w)}"/>`;
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.text()});
 async function loadKit(){
   const m=JSON.parse(await get(BASE+'manifest.json'));
   await Promise.all([
     ...m.bases.map(async b=>{const p=parseSVG(await get(BASE+b.file));REG.bases[b.id]={...b,...p}}),
     ...m.chains.map(async c=>{const u=await Promise.all(c.files.map(async x=>parseSVG(await get(BASE+x))));REG.chains[c.id]={...c,units:u}}),
-    ...m.charms.map(async c=>{const p=parseSVG(await get(BASE+c.file));REG.charms[c.id]={...c,cat:c.category,hook:c.hook||[p.vb[0]+p.vb[2]/2,p.vb[1]],...p}}),
+    ...m.charms.filter(c=>c.raster).map(async c=>{const R={};await Promise.all(Object.entries(c.raster).map(async([k,u])=>{const bl=await fetch(BASE+u).then(r=>{if(!r.ok)throw new Error(u);return r.blob()});const url=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(bl)});const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});R[k]={url,w:im.naturalWidth||100,h:im.naturalHeight||100}}));
+      const o=R.outline||Object.values(R)[0];REG.charms[c.id]={...c,cat:c.category,raster:R,vb:[0,0,100,f(100*o.h/o.w)],hook:c.hook||[50,1],body:rasterBody(o)}}),
+    ...m.charms.filter(c=>!c.raster).map(async c=>{const p=parseSVG(await get(BASE+c.file));REG.charms[c.id]={...c,cat:c.category,hook:c.hook||[p.vb[0]+p.vb[2]/2,p.vb[1]],...p}}),
     ...m.sparkles.map(async c=>{const p=parseSVG(await get(BASE+c.file));REG.sparkles[c.id]={...c,cat:'sparkles',...p}})
   ]);
 }
@@ -133,7 +136,7 @@ function build(o={}){
     }
     if(S.color&&hex(a).reduce((x,y)=>x+y)<120)css.push(`${scope}#${gid} .t{fill:#fff}`);
   };
-  const art=(e,x)=>`<g transform="${x}">${e.body}</g>`;
+  const art=(e,x)=>`<g transform="${x}">${e.raster?rasterBody(e.raster[mode]||e.raster.outline):e.body}</g>`;
   // base
   const b=L.b,bc=S.baseColor||P.base;
   paint('base',bc,P.f2,L.bs);
@@ -160,7 +163,7 @@ function build(o={}){
       s=`<g id="${gid}c">${chain}</g>`+art(e,`translate(${f(hx)} ${f(hy)}) rotate(${f(th)}) scale(${f(sc)}) translate(${-e.hook[0]} ${-e.hook[1]})`);
       it._hook=[hx,hy];
     }
-    out.push({z:it.z||0,i:idx,s:`<g id="${gid}" data-id="${it.id}"${fx?` filter="url(#${fx})"`:''}>${s}</g>`});
+    out.push({z:it.z||0,i:idx,s:`<g id="${gid}" data-id="${it.id}"${fx&&!e.raster?` filter="url(#${fx})"`:''}>${s}</g>`});
   });
   out.sort((p,q)=>p.z-q.z||(p.i||0)-(q.i||0));
   let bgs='';
