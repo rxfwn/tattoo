@@ -288,13 +288,54 @@ footer .big-name::after{content:"";position:absolute;left:30%;top:-20%;width:60%
 .fl .im{position:relative}
 .fl .im img{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:760px){.hero .kicker span+span{display:none}.hero>.wrap>.spark.b{display:none}}
+
+/* ===== Pages ===== */
+header nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:6px}
+.page{min-height:80vh}
+.page .head .btn{align-self:center}
+.kick{font:900 14px Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin:0 0 8px}
+.about{display:grid;gap:40px;align-items:center;margin-bottom:56px}
+@media(min-width:900px){.about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.me{position:relative;max-width:420px}
+.photo{aspect-ratio:4/5;border:3px solid var(--k);border-radius:22px;box-shadow:0 0 0 6px #fff,10px 14px 0 6px var(--k);background:#cfd2d6 url(assets/da/beton.svg) 0 0/300px;display:grid;place-items:center;transform:rotate(-2deg);overflow:hidden}
+.photo span{font:900 20px Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:#6a6d72}
+.photo img{width:100%;height:100%;object-fit:cover}
+.bio p{max-width:60ch}
+.hyg{display:grid;gap:28px}
+@media(min-width:900px){.hyg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.cert{background:var(--k);color:var(--w);border:3px solid var(--k);border-radius:20px;box-shadow:0 0 0 5px #fff;padding:26px;position:relative;transform:rotate(-.6deg)}
+.cert::after{content:"21H";position:absolute;right:-14px;top:-26px;width:96px;height:96px;display:grid;place-items:center;background:url(assets/da/burst.svg) center/contain no-repeat;font:900 22px Archivo,sans-serif;font-stretch:125%;color:#fff;transform:rotate(12deg)}
+.cert h3{font-size:clamp(26px,3.4vw,40px);padding-right:60px}
+.cert dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0}
+.cert dt{color:var(--g);font-size:14px}.cert dd{margin:0;font-weight:700}
+.ticks{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:34px;font-weight:600}
+.ticks li::before{content:"✓";position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900}
+.care{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.care article{background:var(--w);color:var(--k);border:3px solid var(--k);border-radius:18px;box-shadow:0 0 0 4px #fff;padding:20px}
+.care article:nth-child(2n){transform:rotate(.7deg)}.care article:nth-child(3n){transform:rotate(-.6deg)}
+.care .day{display:inline-block;background:var(--acc);color:#fff;font:900 14px Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+.care .alert{background:var(--hot);color:#fff}
+.care .alert .day{background:var(--k)}
+.care ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border:3px solid var(--k);border-radius:16px}
+.faq details[open]{box-shadow:6px 6px 0 var(--acc)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px;font:900 clamp(17px,2.2vw,24px)/1.1 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-size:24px}
+.faq details[open] summary::after{content:"−";background:var(--acc)}
+.faq details div{padding:0 20px 18px}
+.faq details p{margin:0}
+.faq a{color:var(--acc);font-weight:700}
+@media(max-width:760px){.me{max-width:240px;margin:0 auto}.about{gap:24px}.cert::after{width:72px;height:72px;font-size:17px;right:-6px;top:-20px}.care article{transform:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" id="logo">Atelier Vermillon</a>
   <nav class="scroll" aria-label="Sections" id="nav">
-    <a href="#realisations">Réalisations</a><a href="#flashs">Flashs</a><a href="#essayage">Essayage</a><a class="cta" href="#rdv">Rendez-vous</a>
+    <a href="#realisations">Réalisations</a><a href="#flashs">Flashs</a><a href="#essayage">Essayage</a><a href="#apropos">À propos</a><a href="#conseils">Conseils</a><a href="#faq">FAQ</a><a class="cta" href="#rdv">Rendez-vous</a>
   </nav>
   <button class="btn sm menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </div></header>
@@ -359,7 +400,7 @@ footer .big-name::after{content:"";position:absolute;left:30%;top:-20%;width:60%
   <div class="try">
     <div class="stagebox" id="box3d">
       <div id="stage3d"><p class="load" id="load3d">Chargement du mannequin 3D…</p></div>
-      <div class="stagebar"><div class="chips" id="cams"></div><div class="chips"><span class="chips" id="body3"></span><button type="button" class="chip" id="move3d" aria-pressed="false">Déplacer le motif</button><button type="button" class="chip" id="to2d">Vue 2D</button></div></div>
+      <div class="stagebar"><div class="chips" id="cams"></div><div class="chips"><button type="button" class="chip" id="move3d" aria-pressed="false">Déplacer le motif</button><button type="button" class="chip" id="to2d">Vue 2D</button></div></div>
       <p class="hint" id="hint3d">Glisse pour tourner, pince ou molette pour zoomer, touche le corps pour poser le motif.</p>
     </div>
     <div class="stagebox" id="box2d" hidden>
@@ -378,7 +419,7 @@ footer .big-name::after{content:"";position:absolute;left:30%;top:-20%;width:60%
       <div class="field"><label for="t-w">Largeur en cm</label><div class="ctl"><input type="range" id="t-w" min="2" max="45" step="0.5"><input type="number" id="t-wn" min="2" max="45" step="0.5" inputmode="decimal" aria-label="Largeur en centimètres"></div></div>
       <div class="field"><label for="t-rot">Rotation</label><div class="ctl"><input type="range" id="t-rot" min="-180" max="180" step="1"><output id="t-roto" for="t-rot">0°</output></div></div>
       <div class="field"><label for="t-op">Intensité de l'encre</label><input type="range" id="t-op" min="40" max="100" step="1"></div>
-      <div class="field"><label>Mannequin</label><div class="tones" id="tones"></div></div>
+      <div class="field"><label>Mannequin</label><div class="chips" id="body3" style="margin-bottom:10px"></div><div class="tones" id="tones"></div></div>
       <label class="check"><input type="checkbox" id="t-flip"> Retourner en miroir</label>
       <label class="check"><input type="checkbox" id="t-frame"> Afficher le cadre de sélection</label>
       <div class="btns" style="margin-top:10px"><button class="btn" id="t-center" type="button">Recentrer</button><button class="btn inv" id="t-book" type="button">Réserver avec ce motif</button></div>
@@ -423,11 +464,82 @@ footer .big-name::after{content:"";position:absolute;left:30%;top:-20%;width:60%
 </div></section>
 </main>
 
+
+<section class="band w page" id="apropos" hidden><div class="wrap">
+  <div class="head"><h2>À propos</h2><a class="btn sm" href="#top">Retour au site</a></div>
+  <div class="about">
+    <div class="me"><div class="photo" id="ap-photo"><span>Ta photo ici</span></div><div class="pill b" style="left:-6px;bottom:18px;transform:rotate(-6deg)">Tatoueuse ✶</div><span class="spark" style="right:-10px;top:-12px"></span></div>
+    <div>
+      <p class="kick" id="ap-name"></p>
+      <div class="bio" id="ap-bio"></div>
+      <div class="btns" style="margin-top:22px"><a class="btn p" href="#rdv">Demander un rendez-vous</a><a class="btn" href="#flashs">Voir les flashs</a></div>
+    </div>
+  </div>
+  <div class="hyg">
+    <div class="cert">
+      <p class="kick">Certifiée</p>
+      <h3>Formation hygiène et salubrité</h3>
+      <p>Formation obligatoire de 21 heures aux conditions d'hygiène et de salubrité, suivie auprès d'un organisme habilité par l'Agence régionale de santé (ARS). La certification se renouvelle tous les 5 ans.</p>
+      <dl id="ap-form"></dl>
+      <p class="note" style="margin:0">Attestation consultable au studio sur simple demande.</p>
+    </div>
+    <div>
+      <h3>Au studio</h3>
+      <ul class="ticks">
+        <li>Aiguilles et cartouches stériles à usage unique, ouvertes devant toi et jetées après la séance.</li>
+        <li>Encres en conformité avec la réglementation européenne (REACH).</li>
+        <li>Gants nitrile changés autant que nécessaire, film de protection sur le matériel.</li>
+        <li>Surfaces nettoyées et désinfectées entre chaque client.</li>
+        <li>Déchets de soins collectés par une filière agréée.</li>
+        <li>Activité déclarée auprès de l'ARS.</li>
+      </ul>
+      <p class="note">Liste à ajuster selon ta pratique.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band page" id="conseils" hidden><div class="wrap">
+  <div class="head"><h2>Conseils</h2><div class="btns" style="align-items:center"><p class="lead" style="margin:0;max-width:40ch">Un tatouage bien soigné, c'est un trait net pour toujours. Voici quoi faire, jour après jour.</p><a class="btn sm" href="#top">Retour au site</a></div></div>
+  <div class="care">
+    <article><b class="day">Avant</b><h3>Le jour J</h3><ul>
+      <li>Dors bien, mange avant de venir et bois de l'eau.</li>
+      <li>Pas d'alcool dans les 24 heures avant la séance.</li>
+      <li>Pas de coup de soleil, de griffure ou d'irritation sur la zone.</li>
+      <li>Préviens-moi de tout traitement, allergie, grossesse ou problème de santé.</li>
+      <li>Porte des vêtements confortables qui laissent la zone accessible.</li></ul></article>
+    <article><b class="day">Jour 0</b><h3>Juste après</h3><ul>
+      <li>Garde le film le temps que je t'indique : 2 à 3 heures pour un film classique, 3 à 5 jours pour un film seconde peau.</li>
+      <li>Lave-toi les mains, retire le film doucement, sous l'eau tiède si ça colle.</li>
+      <li>Nettoie avec un savon doux sans parfum (surgras, pH neutre), rince bien.</li>
+      <li>Sèche en tamponnant avec de l'essuie-tout propre, jamais avec une serviette de bain.</li></ul></article>
+    <article><b class="day">J1 → J15</b><h3>La cicatrisation</h3><ul>
+      <li>Lave 2 à 3 fois par jour, toujours avec les mains propres.</li>
+      <li>Applique une couche très fine de crème cicatrisante : la peau doit respirer, pas briller.</li>
+      <li>Ça gratte et ça pèle, c'est normal : ne gratte pas et n'arrache pas les petites croûtes.</li>
+      <li>Vêtements amples et propres, draps propres, pas d'animaux sur le tatouage.</li></ul></article>
+    <article><b class="day">3 semaines</b><h3>À éviter</h3><ul>
+      <li>Bain, piscine, mer, sauna, hammam et jacuzzi. Les douches courtes, c'est bon.</li>
+      <li>Soleil et UV. Ensuite, écran total SPF 50 sur le tatouage pour garder un noir net.</li>
+      <li>Sport qui frotte la zone ou fait beaucoup transpirer les premiers jours.</li>
+      <li>Épilation et gommage sur la zone.</li></ul></article>
+    <article class="alert"><b class="day">Attention</b><h3>Quand consulter</h3><ul>
+      <li>Rougeur qui s'étend, chaleur ou gonflement qui augmente après 48 heures.</li>
+      <li>Écoulement de pus, fièvre, douleur qui empire.</li>
+      <li>Dans ce cas, consulte un médecin ou un pharmacien sans attendre, et préviens-moi.</li></ul></article>
+  </div>
+  <p class="note" style="margin-top:22px">Ces conseils sont généraux : suis en priorité les consignes données au studio.</p>
+</div></section>
+
+<section class="band w page" id="faq" hidden><div class="wrap">
+  <div class="head"><h2>FAQ</h2><a class="btn sm" href="#top">Retour au site</a></div>
+  <div class="faq" id="faq-list"></div>
+  <div class="btns" style="margin-top:28px"><a class="btn p" href="#rdv">Poser ma question avec ma demande</a><a class="btn" href="#conseils">Conseils après tatouage</a></div>
+</div></section>
 <section class="band w" id="studio" hidden><div class="wrap" id="studio-app"></div></section>
 
 <footer class="band"><div class="wrap">
   <p class="big-name" id="f-name">Atelier Vermillon</p>
-  <div class="row"><p style="margin:0">Visuels et textes d'exemple, en attendant les vrais.</p><nav class="chips" aria-label="Pied de page"><a class="btn sm" href="#flashs">Flashs</a><a class="btn sm" href="#essayage">Essayage</a><a class="btn sm inv" href="#rdv">Rendez-vous</a><a class="btn sm" href="#studio" id="studio-link" hidden>Studio</a></nav></div>
+  <div class="row"><p style="margin:0">Visuels et textes d'exemple, en attendant les vrais.</p><nav class="chips" aria-label="Pied de page"><a class="btn sm" href="#flashs">Flashs</a><a class="btn sm" href="#essayage">Essayage</a><a class="btn sm" href="#apropos">À propos</a><a class="btn sm" href="#conseils">Conseils</a><a class="btn sm" href="#faq">FAQ</a><a class="btn sm inv" href="#rdv">Rendez-vous</a><a class="btn sm" href="#studio" id="studio-link" hidden>Studio</a></nav></div>
 </div></footer>
 
 <dialog id="lb"><div class="in"><div id="lb-img"></div><div class="bar"><div><b id="lb-t"></b><div class="note" id="lb-c"></div></div><div class="btns"><button class="btn sm" id="lb-prev" type="button" aria-label="Précédente">‹</button><button class="btn sm" id="lb-next" type="button" aria-label="Suivante">›</button><button class="btn sm inv" id="lb-x" type="button">Fermer</button></div></div></div></dialog>
@@ -443,7 +555,12 @@ const CONFIG={
   instagram:'',      // ex. @tonstudio
   adresse:'',
   horaires:'',
-  acompte:''
+  acompte:'',
+  photo:'',          // ex. assets/apropos/photo.jpg
+  bio:'',            // ta présentation, plusieurs paragraphes séparés par une ligne vide
+  formation:{organisme:'',date:'',lieu:''},   // formation hygiène et salubrité
+  retouche:'',       // ex. une retouche offerte dans les 3 mois
+  annulation:''      // ex. prévenir 48 h avant, sinon l'acompte est conservé
 };
 
 const $=s=>document.querySelector(s);
@@ -695,7 +812,7 @@ const DET={front:'M-12 31.5C-7 33.5-3 32.5 0 31.5C3 32.5 7 33.5 12 31.5M-14 44C-
 const bodySvg=(fill,stroke,extra)=>LIMBS.map(([a,b,c,d,w])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${stroke==='none'?fill:stroke}" stroke-width="${w+extra}" stroke-linecap="round"/>`).join('')+SHAPES.map(d=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${extra}"/>`).join('');
 $('#maskg').innerHTML=bodySvg('#fff','none',0);
 const ZONES={corps:['Corps entier',[-48,-4,96,178]],buste:['Buste',[-27,20,54,74]],bras:['Bras',[-37,26,30,72]],jambe:['Jambe',[-28,80,38,92]]};
-const TONES=['#f4f4f1','#efd2bd','#d9a882','#a8704b','#6e4630'];
+const TONES=['#f4f4f1','#f1d5c0','#d9a580','#a86b45','#6b3f24','#3a2113'];
 const T=Object.assign({src:'c:b-punch',x:-23.8,y:70,w:8,rot:-8,op:92,flip:false,frame:true,view:'front',zone:'bras',tone:0,mode:'3d',cam3:'bras',hit3:null,body3:'femme'},ls.get('atelier.essai3',{}));
 let img=null;
 const stage=$('#stage'),tatG=$('#tat');
@@ -748,7 +865,7 @@ function setSrc(v,resize){
 chips($('#views'),[['front','Face'],['back','Dos']],T.view,v=>{T.view=v;drawBody();persist()});
 chips($('#zones'),Object.entries(ZONES).map(([k,v])=>[k,v[0]]),T.zone,v=>{T.zone=v;view();persist()});
 $('#tones').innerHTML=TONES.map((c,i)=>`<button type="button" style="background:${c}" aria-label="${i?'Teinte de peau '+i:'Mannequin blanc'}" aria-pressed="${i===T.tone}" data-i="${i}"></button>`).join('');
-$('#tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;T.tone=+b.dataset.i;for(const c of $('#tones').children)c.setAttribute('aria-pressed',c===b);drawBody();if(V3.mat)V3.mat.color.set(TONES[T.tone]);persist()};
+$('#tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;T.tone=+b.dataset.i;for(const c of $('#tones').children)c.setAttribute('aria-pressed',c===b);drawBody();if(V3.mat)V3.mat.color.set(TONES[T.tone]).convertSRGBToLinear();persist()};
 $('#t-src').onchange=e=>setSrc(e.target.value,true);
 $('#t-file').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{img={url:rd.result,ratio:im.naturalHeight/im.naturalWidth||1};T.src='img';fillSrc();fillBookSel();drawTat();toast('Image posée sur le mannequin')};im.onerror=()=>toast('Image illisible');im.src=rd.result};rd.readAsDataURL(fl)};
 const setW=v=>{v=Math.min(45,Math.max(2,+v||2));T.w=v;syncCtl();drawTat();persist()};
@@ -823,7 +940,7 @@ function init3D(){
   const d1=new THREE.DirectionalLight(0xffffff,.7);d1.position.set(120,220,200);scene.add(d1);
   const d2=new THREE.DirectionalLight(0xffffff,.35);d2.position.set(-150,120,-200);scene.add(d2);
   const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.minDistance=30;ctl.maxDistance=450;
-  const mat=new THREE.MeshStandardMaterial({color:TONES[T.tone],roughness:.6,metalness:0});
+  const mat=new THREE.MeshStandardMaterial({color:new THREE.Color(TONES[T.tone]).convertSRGBToLinear(),roughness:.6,metalness:0});
   const body=new THREE.Mesh(new THREE.BufferGeometry(),mat);scene.add(body);
   const disc=new THREE.Mesh(new THREE.CircleGeometry(38,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.5}));disc.rotation.x=-Math.PI/2;disc.position.y=.05;scene.add(disc);
   const dmat=new THREE.MeshStandardMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,roughness:.85,metalness:0,opacity:T.op/100});
@@ -842,7 +959,7 @@ function init3D(){
   r.domElement.addEventListener('pointerup',up);r.domElement.addEventListener('pointercancel',up);
   texKey='';sync3D();
 }
-function defaultHit(){const ray=new THREE.Raycaster(new THREE.Vector3(-40,107,80),new THREE.Vector3(0,0,-1)),h=ray.intersectObject(V3.body)[0];if(h)V3.hit={p:h.point.toArray().map(f),n:h.face.normal.toArray().map(f)}}
+function defaultHit(){const ray=new THREE.Raycaster(new THREE.Vector3(-105,120,125),new THREE.Vector3(65,-13,-117).normalize()),h=ray.intersectObject(V3.body)[0];if(h)V3.hit={p:h.point.toArray().map(f),n:h.face.normal.toArray().map(f)}}
 function setCam(k,quiet){const c=CAMS[k];if(!c||!V3.on)return;V3.ctl.target.set(...c[1]);V3.cam.position.set(...c[2]);V3.ctl.update();T.cam3=k;if(!quiet)persist()}
 function schedule(){if(!dq)dq=requestAnimationFrame(()=>{dq=0;placeDecal()})}
 function cullBack(g,n){
@@ -850,24 +967,61 @@ function cullBack(g,n){
   for(let i=0;i<P.length/9;i++){const j=i*9,d=(N[j]+N[j+3]+N[j+6])*n.x+(N[j+1]+N[j+4]+N[j+7])*n.y+(N[j+2]+N[j+5]+N[j+8])*n.z;if(d/3>-.15){for(let k=0;k<9;k++){p.push(P[j+k]);nn.push(N[j+k])}for(let k=0;k<6;k++)u.push(U[i*6+k])}}
   const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(p,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.dispose();return o;
 }
+/* Placement « enroulé » : le motif est déplié sur la surface (carte exponentielle discrète),
+   il suit les courbes du corps à la bonne taille, sans étirement ni coupure aux coutures UV */
+function topoOf(g){
+  if(g.userData.topo)return g.userData.topo;
+  const P=g.attributes.position.array,N=g.attributes.normal.array,I=g.index.array,nv=P.length/3,key=new Map(),cid=new Int32Array(nv),cp=[],cn=[];
+  for(let i=0;i<nv;i++){const k=Math.round(P[i*3]*500)+','+Math.round(P[i*3+1]*500)+','+Math.round(P[i*3+2]*500);let c=key.get(k);
+    if(c===undefined){c=cp.length/3;key.set(k,c);cp.push(P[i*3],P[i*3+1],P[i*3+2]);cn.push(0,0,0)}cid[i]=c;cn[c*3]+=N[i*3];cn[c*3+1]+=N[i*3+1];cn[c*3+2]+=N[i*3+2]}
+  const nc=cp.length/3,nb=Array.from({length:nc},()=>new Set());
+  for(let t=0;t<I.length;t+=3){const a=cid[I[t]],b=cid[I[t+1]],c=cid[I[t+2]];nb[a].add(b).add(c);nb[b].add(a).add(c);nb[c].add(a).add(b)}
+  for(let c=0;c<nc;c++){const l=Math.hypot(cn[c*3],cn[c*3+1],cn[c*3+2])||1;cn[c*3]/=l;cn[c*3+1]/=l;cn[c*3+2]/=l}
+  return g.userData.topo={cid,cp:new Float32Array(cp),cn:new Float32Array(cn),nb:nb.map(x=>Int32Array.from(x))};
+}
 function placeDecal(){
   if(!V3.on||!V3.hit||!V3.tex)return;
+  const g=V3.body.geometry;if(!g.index)return;
   const p=new THREE.Vector3(...V3.hit.p),n=new THREE.Vector3(...V3.hit.n).normalize();
-  const o=new THREE.Object3D();o.position.copy(p);o.lookAt(p.clone().add(n));o.rotateZ(-T.rot*Math.PI/180);
-  const w=T.w,h=w*ratio(),g=cullBack(new THREE.DecalGeometry(V3.body,p,o.rotation,new THREE.Vector3(w,h,Math.max(w,h)*.9+4)),n);
-  if(V3.decal){V3.decal.geometry.dispose();V3.decal.geometry=g}else{V3.decal=new THREE.Mesh(g,V3.dmat);V3.scene.add(V3.decal)}
+  const hit=new THREE.Raycaster(p.clone().addScaledVector(n,3),n.clone().negate(),0,10).intersectObject(V3.body)[0];if(!hit)return;
+  const {cid,cp,cn,nb}=topoOf(g),Pa=g.attributes.position.array,Na=g.attributes.normal.array,I=g.index.array;
+  const ref=Math.abs(n.y)>.92?new THREE.Vector3(0,0,-1):new THREE.Vector3(0,1,0);
+  const R0=new THREE.Vector3().crossVectors(ref,n).normalize(),U0=new THREE.Vector3().crossVectors(n,R0);
+  const th=-T.rot*Math.PI/180,E1=R0.clone().multiplyScalar(Math.cos(th)).addScaledVector(U0,Math.sin(th)),E2=new THREE.Vector3().crossVectors(n,E1);
+  const w=T.w,hh=w*ratio(),maxD=Math.hypot(w,hh)/2+2;
+  const nc=cp.length/3,D=new Float64Array(nc).fill(Infinity),X=new Float32Array(nc),Y=new Float32Array(nc),F=new Float32Array(nc*6),done=new Uint8Array(nc);
+  const heap=[];const push=(d,c)=>{heap.push([d,c]);let i=heap.length-1;while(i){const q=(i-1)>>1;if(heap[q][0]<=heap[i][0])break;[heap[q],heap[i]]=[heap[i],heap[q]];i=q}};
+  const pop=()=>{const top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;let i=0;for(;;){const l=i*2+1,r=l+1;let m=i;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m}}return top};
+  const v=new THREE.Vector3(),u=new THREE.Vector3(),a=new THREE.Vector3(),b=new THREE.Vector3(),nn=new THREE.Vector3();
+  const setFrame=(c,e1)=>{nn.fromArray(cn,c*3);a.copy(e1).addScaledVector(nn,-e1.dot(nn));if(a.lengthSq()<1e-8)a.copy(E1);a.normalize();b.crossVectors(nn,a);F[c*6]=a.x;F[c*6+1]=a.y;F[c*6+2]=a.z;F[c*6+3]=b.x;F[c*6+4]=b.y;F[c*6+5]=b.z};
+  for(const vi of [hit.face.a,hit.face.b,hit.face.c]){const c=cid[vi];v.fromArray(cp,c*3).sub(p);X[c]=v.dot(E1);Y[c]=v.dot(E2);D[c]=v.length();setFrame(c,E1);push(D[c],c)}
+  const seeds=new Set([cid[hit.face.a],cid[hit.face.b],cid[hit.face.c]]);
+  while(heap.length){const [d,c]=pop();if(done[c]||d>D[c])continue;
+    if(!seeds.has(c)){let sx=0,sy=0,sw=0,best=-1,bd=Infinity;u.fromArray(cp,c*3);
+      for(const q of nb[c]){if(!done[q])continue;v.fromArray(cp,q*3);a.subVectors(u,v);const L=a.length();if(!L)continue;
+        const ex=a.x*F[q*6]+a.y*F[q*6+1]+a.z*F[q*6+2],ey=a.x*F[q*6+3]+a.y*F[q*6+4]+a.z*F[q*6+5],pl=Math.hypot(ex,ey)||1,wt=1/L;
+        sx+=(X[q]+ex*L/pl)*wt;sy+=(Y[q]+ey*L/pl)*wt;sw+=wt;if(D[q]<bd){bd=D[q];best=q}}
+      if(!sw)continue;X[c]=sx/sw;Y[c]=sy/sw;setFrame(c,v.set(F[best*6],F[best*6+1],F[best*6+2]))}
+    done[c]=1;if(d>maxD)continue;
+    u.fromArray(cp,c*3);for(const q of nb[c]){if(done[q])continue;v.fromArray(cp,q*3);const nd=d+u.distanceTo(v);if(nd<D[q]){D[q]=nd;if(!seeds.has(q))push(nd,q)}}}
+  const pos=[],nor=[],uv=[],sx=T.flip?-1:1;
+  for(let t=0;t<I.length;t+=3){const cs=[cid[I[t]],cid[I[t+1]],cid[I[t+2]]];if(!cs.every(c=>done[c]))continue;
+    if(cs.every(c=>X[c]<-w/2)||cs.every(c=>X[c]>w/2)||cs.every(c=>Y[c]<-hh/2)||cs.every(c=>Y[c]>hh/2))continue;
+    for(let e=0;e<3;e++){const k=I[t+e]*3,c=cs[e];pos.push(Pa[k]+Na[k]*.04,Pa[k+1]+Na[k+1]*.04,Pa[k+2]+Na[k+2]*.04);nor.push(Na[k],Na[k+1],Na[k+2]);uv.push(sx*X[c]/w+.5,Y[c]/hh+.5)}}
+  const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  if(V3.decal){V3.decal.geometry.dispose();V3.decal.geometry=o}else{V3.decal=new THREE.Mesh(o,V3.dmat);V3.scene.add(V3.decal)}
   V3.dmat.opacity=T.op/100;
 }
-function flip3D(){if(!V3.tex)return;V3.tex.repeat.x=T.flip?-1:1;V3.tex.offset.x=T.flip?1:0;V3.tex.needsUpdate=true}
+function flip3D(){placeDecal()}
 async function updateTex(){
   let url,tmp=null;
   if(T.src==='img'&&img)url=img.url;
   else{const s=srcItem();if(!s)return;if(artUrl(s))url=artUrl(s);else{tmp=URL.createObjectURL(new Blob([render(s.spec,'xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"')],{type:'image/svg+xml'}));url=tmp}}
   const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
   if(tmp)URL.revokeObjectURL(tmp);
-  const R=ratio(),c=document.createElement('canvas');c.width=R>1?Math.round(1024/R):1024;c.height=R>1?1024:Math.round(1024*R);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const R=ratio(),c=document.createElement('canvas'),W=R>1?Math.round(1024/R):1024,H=R>1?1024:Math.round(1024*R),pd=6;c.width=W+pd*2;c.height=H+pd*2;c.getContext('2d').drawImage(im,pd,pd,W,H);
   if(V3.tex)V3.tex.dispose();
-  V3.tex=new THREE.CanvasTexture(c);V3.tex.encoding=THREE.sRGBEncoding;V3.tex.anisotropy=4;V3.tex.wrapS=THREE.RepeatWrapping;flip3D();
+  V3.tex=new THREE.CanvasTexture(c);V3.tex.encoding=THREE.sRGBEncoding;V3.tex.anisotropy=4;
   V3.dmat.map=V3.tex;V3.dmat.needsUpdate=true;
 }
 function sync3D(){
@@ -920,6 +1074,27 @@ $('#form').addEventListener('submit',e=>{
   $('#res-copy').onclick=()=>copy(txt,'Demande copiée');
 });
 
+
+/* ====== Pages : à propos, FAQ ====== */
+$('#ap-name').textContent=CONFIG.artiste;
+if(CONFIG.photo)$('#ap-photo').innerHTML=`<img src="${esc(CONFIG.photo)}" alt="Portrait de ${esc(CONFIG.artiste)}">`;
+$('#ap-bio').innerHTML=CONFIG.bio?CONFIG.bio.split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join(''):`<p class="lead">Je tatoue du linework, du blackwork, du manga et du lettrage, en flashs ou en projets dessinés pour toi.</p><p>${blank('Présente-toi ici : ton parcours, comment tu as commencé, ce qui t’inspire, ton studio, ta façon de travailler avec tes clients.')}</p>`;
+$('#ap-form').innerHTML=[['Organisme',CONFIG.formation.organisme,'Nom de l’organisme à compléter'],['Obtenue le',CONFIG.formation.date,'Date à compléter'],['Lieu',CONFIG.formation.lieu,'Ville à compléter']].map(([k,v,b])=>`<dt>${k}</dt><dd>${v?esc(v):blank(b)}</dd>`).join('');
+const FAQ=[
+ ['Quel âge faut-il avoir ?','Je tatoue uniquement les personnes majeures. Une pièce d’identité peut t’être demandée le jour de la séance.'],
+ ['Comment réserver ?','Remplis le formulaire de rendez-vous avec ton idée, la zone, la taille et tes disponibilités. On échange pour ajuster le dessin, puis un acompte bloque la date.'],
+ ['Pourquoi un acompte ?','Il réserve ton créneau et couvre le temps de dessin. Il est déduit du prix final. '+(CONFIG.acompte?esc(CONFIG.acompte):blank('Montant et règle à compléter.'))],
+ ['Combien coûte un tatouage ?','Le prix dépend de la taille, de la zone, du niveau de détail et du temps de séance. Je t’envoie un devis après notre échange.'],
+ ['Est-ce que ça fait mal ?','Ça pique, plus ou moins selon la zone et la personne. Les côtes, les pieds et l’intérieur des bras sont plus sensibles, l’avant-bras ou le mollet beaucoup moins. Bien dormir et manger avant aide beaucoup.'],
+ ['Peut-on modifier un flash ?','La taille et le placement oui, et de petites adaptations selon le dessin. Chaque flash n’est tatoué qu’une seule fois.'],
+ ['Le mannequin 3D montre-t-il la taille réelle ?','Il donne une très bonne idée de la taille et du placement en centimètres. On vérifie toujours avec le stencil sur ta peau avant de commencer.'],
+ ['Y a-t-il des contre-indications ?','Parle-m’en avant : grossesse ou allaitement, traitement anticoagulant ou immunosuppresseur, diabète, troubles de la cicatrisation, problème de peau ou coup de soleil sur la zone. En cas de doute, demande l’avis de ton médecin.'],
+ ['Puis-je venir accompagné·e ?','Une personne peut t’accompagner si la place le permet. Préviens-moi à l’avance.'],
+ ['Une retouche est-elle prévue ?',CONFIG.retouche?esc(CONFIG.retouche):blank('Conditions de retouche à compléter (ex. offerte dans les 3 mois si les soins ont été respectés).')],
+ ['Et si je dois annuler ?',CONFIG.annulation?esc(CONFIG.annulation):blank('Règle d’annulation à compléter (ex. prévenir 48 h avant, sinon l’acompte est conservé).')],
+ ['Comment soigner mon tatouage ?','Tout est détaillé dans la page <a href="#conseils">Conseils</a>.']];
+$('#faq-list').innerHTML=FAQ.map(([q,a],i)=>`<details${i?'':' open'}><summary>${esc(q)}</summary><div><p>${a}</p></div></details>`).join('');
+
 /* ====== Démarrage ====== */
 drawBody();view();syncCtl();
 redrawCatalogue();
@@ -931,9 +1106,12 @@ const fireReady=()=>{if(readyDone)return;readyDone=true;readyCbs.splice(0).forEa
 window.__atelier={CONFIG,esc,toast,ls,getAdmin:()=>ADMIN,getDB:()=>DB,getAssets:()=>ASSETS,onReady:cb=>{readyDone?cb():readyCbs.push(cb)},
   fillStudioBooking:(txt,size)=>{location.hash='#rdv';setTimeout(()=>{$('#r-type').value='Un projet sur mesure';$('#r-flash').value='';$('#r-desc').value=txt;$('#r-size').value=size;saveDraft();$('#rdv').scrollIntoView();toast('Ton projet est dans le formulaire')},80)}};
 let studioLoaded=false;
+const PAGES=['studio','apropos','conseils','faq'];
 function route(){
-  const on=location.hash==='#studio';$('main').hidden=on;$('#studio').hidden=!on;
-  if(on){scrollTo(0,0);if(!studioLoaded){studioLoaded=true;const sc=document.createElement('script');sc.src='studio.js';document.body.append(sc)}}
+  const h=location.hash.slice(1),pg=PAGES.includes(h)?h:'';$('main').hidden=!!pg;for(const k of PAGES)$('#'+k).hidden=k!==pg;
+  for(const a of document.querySelectorAll('#nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+pg&&!!pg);
+  if(pg)scrollTo(0,0);
+  if(pg==='studio'){if(!studioLoaded){studioLoaded=true;const sc=document.createElement('script');sc.src='studio.js';document.body.append(sc)}}
   else if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}
 }
 addEventListener('hashchange',route);route();

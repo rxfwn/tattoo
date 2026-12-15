@@ -3,47 +3,69 @@
  "note": "Ajoute un fichier SVG dans le bon dossier puis une ligne ici. Classes reconnues : f (couleur principale), f2 (couleur secondaire), k (noir), w (blanc), l (trait), s (ombre), h (reflet).",
  "bases": [
   {
-   "id": "d-classique",
-   "name": "Mousqueton classique",
-   "file": "bases/d-classique.svg",
-   "width": 170,
+   "id": "coeur",
+   "name": "Cœur",
+   "file": "bases/coeur.svg",
+   "width": 200,
    "attach": [
-    70,
-    130,
-    238
+    90,
+    110,
+    219
    ]
   },
   {
    "id": "etoile",
-   "name": "Mousqueton étoile",
+   "name": "Étoile",
    "file": "bases/etoile.svg",
-   "width": 190,
+   "width": 210,
    "attach": [
-    52,
-    148,
-    196
+    90,
+    110,
+    185
    ]
   },
   {
-   "id": "coeur",
-   "name": "Mousqueton cœur",
-   "file": "bases/coeur.svg",
-   "width": 190,
+   "id": "mousqueton",
+   "name": "Mousqueton à vis",
+   "file": "bases/mousqueton.svg",
+   "width": 150,
    "attach": [
-    92,
-    128,
-    206
+    88,
+    112,
+    262
    ]
   },
   {
    "id": "epingle",
-   "name": "Épingle à nourrice géante",
+   "name": "Épingle à nourrice",
    "file": "bases/epingle.svg",
-   "width": 320,
+   "width": 100,
    "attach": [
-    52,
-    200,
-    90
+    42,
+    74,
+    262
+   ]
+  },
+  {
+   "id": "fermoir",
+   "name": "Fermoir mousqueton",
+   "file": "bases/fermoir.svg",
+   "width": 140,
+   "attach": [
+    66,
+    86,
+    201
+   ]
+  },
+  {
+   "id": "anneau",
+   "name": "Anneau porte-clés",
+   "file": "bases/anneau.svg",
+   "width": 190,
+   "attach": [
+    90,
+    110,
+    187
    ]
   }
  ],

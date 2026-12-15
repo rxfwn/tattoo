@@ -24,7 +24,7 @@ const LEN={court:26,moyen:62,long:108};
 const BGS={papier:'Papier grainé',blanc:'Blanc',transparent:'Transparent',peau:'Peau'};
 const W=400,H=560;
 
-const S=Object.assign({base:'d-classique',items:[],mode:'flat',sw:'moyen',color:true,palette:'signature',bg:'papier',cm:12,baseColor:null,sel:null,tab:'composer',cat:'pop-culture',seq:1},ls.get('atelier.studio',{}));
+const S=Object.assign({base:'coeur',items:[],mode:'flat',sw:'moyen',color:true,palette:'signature',bg:'papier',cm:12,baseColor:null,sel:null,tab:'composer',cat:'pop-culture',seq:1},ls.get('atelier.studio',{}));
 const save=()=>ls.set('atelier.studio',S);
 
 /* ---------- chargement des SVG ---------- */
@@ -219,7 +219,7 @@ function render(){
   box.innerHTML=build();
   const svg=$('#cbx');if(!svg)return;
   const sel=S.sel&&(S.sel==='base'?svg.querySelector('#base'):svg.querySelector('#it-'+S.sel));
-  if(sel){try{const bb=sel.getBBox();svg.insertAdjacentHTML('beforeend',`<rect x="${bb.x-6}" y="${bb.y-6}" width="${bb.width+12}" height="${bb.height+12}" rx="8" fill="none" stroke="#ff3d1f" stroke-width="1.5" stroke-dasharray="5 4" pointer-events="none"/>`)}catch(_){}}
+  if(sel){try{const bb=sel.getBBox();svg.insertAdjacentHTML('beforeend',`<rect x="${bb.x-6}" y="${bb.y-6}" width="${bb.width+12}" height="${bb.height+12}" rx="8" fill="none" stroke="#1f3dff" stroke-width="1.5" stroke-dasharray="5 4" pointer-events="none"/>`)}catch(_){}}
   try{const bb=svg.querySelector('#comp').getBBox(),r=bb.width/bb.height;$('#s-dims').textContent=`Taille du tatouage : ${fr(S.cm*r)} × ${fr(S.cm)} cm · glisse un élément pour le déplacer, touche-le pour le modifier.`}catch(_){}
 }
 const fr=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:1});

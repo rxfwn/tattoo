@@ -41,3 +41,13 @@ Source : le corps de base MakeHuman exporté par [kblood/CharacterCreator](https
 ## Direction artistique
 
 Béton, bleu électrique `#1f3dff`, stickers et graffiti : les textures et traits de bombe sont des SVG dans `assets/da/`.
+
+## Pages
+
+- `#apropos` : présentation et formation hygiène et salubrité. Remplis `CONFIG.photo`, `CONFIG.bio` et `CONFIG.formation` dans `index.html`.
+- `#conseils` : soins après tatouage.
+- `#faq` : questions fréquentes. Complète `CONFIG.retouche` et `CONFIG.annulation`.
+
+## Essayage 3D
+
+Le motif est « enroulé » sur le corps (carte exponentielle discrète calculée sur le maillage) : il garde sa taille en centimètres et suit les courbes sans étirement ni coupure aux coutures UV.
