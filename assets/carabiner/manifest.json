@@ -11,7 +11,49 @@
     90,
     110,
     219
-   ]
+   ],
+   "raster": {
+    "sticker": {
+     "file": "bases/raster/coeur-sticker.webp",
+     "w": 288,
+     "h": 420,
+     "attach": [
+      133,
+      157,
+      378
+     ]
+    },
+    "dotwork": {
+     "file": "bases/raster/coeur-dotwork.webp",
+     "w": 250,
+     "h": 392,
+     "attach": [
+      112,
+      136,
+      366
+     ]
+    },
+    "chrome": {
+     "file": "bases/raster/coeur-chrome.webp",
+     "w": 250,
+     "h": 390,
+     "attach": [
+      113,
+      137,
+      368
+     ]
+    },
+    "outline": {
+     "file": "bases/raster/coeur-outline.webp",
+     "w": 250,
+     "h": 388,
+     "attach": [
+      112,
+      136,
+      368
+     ]
+    }
+   }
   },
   {
    "id": "etoile",
@@ -22,7 +64,49 @@
     90,
     110,
     185
-   ]
+   ],
+   "raster": {
+    "sticker": {
+     "file": "bases/raster/etoile-sticker.webp",
+     "w": 306,
+     "h": 444,
+     "attach": [
+      143,
+      167,
+      388
+     ]
+    },
+    "dotwork": {
+     "file": "bases/raster/etoile-dotwork.webp",
+     "w": 272,
+     "h": 404,
+     "attach": [
+      125,
+      149,
+      378
+     ]
+    },
+    "chrome": {
+     "file": "bases/raster/etoile-chrome.webp",
+     "w": 274,
+     "h": 398,
+     "attach": [
+      126,
+      150,
+      378
+     ]
+    },
+    "outline": {
+     "file": "bases/raster/etoile-outline.webp",
+     "w": 272,
+     "h": 400,
+     "attach": [
+      125,
+      149,
+      380
+     ]
+    }
+   }
   },
   {
    "id": "mousqueton",
@@ -33,7 +117,49 @@
     88,
     112,
     262
-   ]
+   ],
+   "raster": {
+    "sticker": {
+     "file": "bases/raster/mousqueton-sticker.webp",
+     "w": 274,
+     "h": 452,
+     "attach": [
+      124,
+      148,
+      412
+     ]
+    },
+    "dotwork": {
+     "file": "bases/raster/mousqueton-dotwork.webp",
+     "w": 228,
+     "h": 416,
+     "attach": [
+      98,
+      122,
+      396
+     ]
+    },
+    "chrome": {
+     "file": "bases/raster/mousqueton-chrome.webp",
+     "w": 228,
+     "h": 422,
+     "attach": [
+      97,
+      121,
+      396
+     ]
+    },
+    "outline": {
+     "file": "bases/raster/mousqueton-outline.webp",
+     "w": 228,
+     "h": 416,
+     "attach": [
+      98,
+      122,
+      396
+     ]
+    }
+   }
   },
   {
    "id": "triangle",
@@ -44,7 +170,49 @@
     86,
     114,
     214
-   ]
+   ],
+   "raster": {
+    "sticker": {
+     "file": "bases/raster/triangle-sticker.webp",
+     "w": 316,
+     "h": 378,
+     "attach": [
+      143,
+      167,
+      336
+     ]
+    },
+    "dotwork": {
+     "file": "bases/raster/triangle-dotwork.webp",
+     "w": 278,
+     "h": 350,
+     "attach": [
+      124,
+      148,
+      330
+     ]
+    },
+    "chrome": {
+     "file": "bases/raster/triangle-chrome.webp",
+     "w": 280,
+     "h": 348,
+     "attach": [
+      125,
+      149,
+      328
+     ]
+    },
+    "outline": {
+     "file": "bases/raster/triangle-outline.webp",
+     "w": 280,
+     "h": 356,
+     "attach": [
+      124,
+      148,
+      336
+     ]
+    }
+   }
   },
   {
    "id": "fermoir",
@@ -55,7 +223,49 @@
     66,
     86,
     201
-   ]
+   ],
+   "raster": {
+    "sticker": {
+     "file": "bases/raster/fermoir-sticker.webp",
+     "w": 278,
+     "h": 386,
+     "attach": [
+      117,
+      141,
+      346
+     ]
+    },
+    "dotwork": {
+     "file": "bases/raster/fermoir-dotwork.webp",
+     "w": 202,
+     "h": 366,
+     "attach": [
+      66,
+      90,
+      346
+     ]
+    },
+    "chrome": {
+     "file": "bases/raster/fermoir-chrome.webp",
+     "w": 202,
+     "h": 374,
+     "attach": [
+      67,
+      91,
+      352
+     ]
+    },
+    "outline": {
+     "file": "bases/raster/fermoir-outline.webp",
+     "w": 202,
+     "h": 376,
+     "attach": [
+      66,
+      90,
+      354
+     ]
+    }
+   }
   },
   {
    "id": "anneau",
@@ -66,7 +276,49 @@
     84,
     116,
     201
-   ]
+   ],
+   "raster": {
+    "sticker": {
+     "file": "bases/raster/anneau-sticker.webp",
+     "w": 296,
+     "h": 362,
+     "attach": [
+      135,
+      159,
+      322
+     ]
+    },
+    "dotwork": {
+     "file": "bases/raster/anneau-dotwork.webp",
+     "w": 262,
+     "h": 332,
+     "attach": [
+      118,
+      142,
+      312
+     ]
+    },
+    "chrome": {
+     "file": "bases/raster/anneau-chrome.webp",
+     "w": 262,
+     "h": 332,
+     "attach": [
+      116,
+      140,
+      310
+     ]
+    },
+    "outline": {
+     "file": "bases/raster/anneau-outline.webp",
+     "w": 262,
+     "h": 332,
+     "attach": [
+      118,
+      142,
+      312
+     ]
+    }
+   }
   },
   {
    "id": "epingle",

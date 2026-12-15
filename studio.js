@@ -51,7 +51,11 @@ const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.text()});
 async function loadKit(){
   const m=JSON.parse(await get(BASE+'manifest.json'));
   await Promise.all([
-    ...m.bases.map(async b=>{const p=parseSVG(await get(BASE+b.file));REG.bases[b.id]={...b,...p}}),
+    ...m.bases.map(async b=>{const p=parseSVG(await get(BASE+b.file));const V={};
+      if(b.raster)await Promise.all(Object.entries(b.raster).map(async([k,r])=>{const bl=await fetch(BASE+r.file).then(x=>{if(!x.ok)throw new Error(r.file);return x.blob()});const url=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(bl)});
+        V[k]={vb:[0,0,r.w,r.h],attach:r.attach,body:`<image href="${url}" width="${r.w}" height="${r.h}"/>`,img:true}}));
+      const o=V.outline;if(o)for(const k in V)V[k].width=b.width*V[k].vb[2]/o.vb[2]*1.15;
+      REG.bases[b.id]={...b,...p,raster:null,...(o?{vb:o.vb,body:o.body,attach:o.attach}:{}),variants:V}}),
     ...m.chains.map(async c=>{const u=await Promise.all(c.files.map(async x=>parseSVG(await get(BASE+x))));REG.chains[c.id]={...c,units:u}}),
     ...m.charms.filter(c=>c.raster).map(async c=>{const R={};await Promise.all(Object.entries(c.raster).map(async([k,u])=>{const bl=await fetch(BASE+u).then(r=>{if(!r.ok)throw new Error(u);return r.blob()});const url=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(bl)});const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});R[k]={url,w:im.naturalWidth||100,h:im.naturalHeight||100}}));
       const o=R.outline||Object.values(R)[0];REG.charms[c.id]={...c,cat:c.category,raster:R,vb:[0,0,100,f(100*o.h/o.w)],hook:c.hook||[50,1],body:rasterBody(o)}}),
@@ -93,8 +97,9 @@ function letters(it){
 }
 
 /* ---------- rendu ---------- */
-function layout(){
-  const b=REG.bases[S.base]||Object.values(REG.bases)[0];if(!b)return null;
+const baseFor=(b,mode)=>b&&b.variants&&b.variants[mode]?{...b,...b.variants[mode]}:b;
+function layout(mode=S.mode){
+  const b=baseFor(REG.bases[S.base]||Object.values(REG.bases)[0],mode);if(!b)return null;
   const bs=b.width/b.vb[2],bx=W/2-b.width/2,by=24,[x1,x2,ay]=b.attach;
   const hang=S.items.filter(i=>i.kind!=='sparkle'),n=hang.length;
   const A1=bx+(x1-b.vb[0])*bs,A2=bx+(x2-b.vb[0])*bs,AY=by+(ay-b.vb[1])*bs;
@@ -105,7 +110,7 @@ function itemArt(it){if(it.kind==='letters')return letters(it);if(it.kind==='spa
 const rngS=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const spark4=(x,y,r)=>`M${f(x)} ${f(y-r)}Q${f(x+r*.12)} ${f(y-r*.12)} ${f(x+r)} ${f(y)}Q${f(x+r*.12)} ${f(y+r*.12)} ${f(x)} ${f(y+r)}Q${f(x-r*.12)} ${f(y+r*.12)} ${f(x-r)} ${f(y)}Q${f(x-r*.12)} ${f(y-r*.12)} ${f(x)} ${f(y-r)}Z`;
 function build(o={}){
-  const L=layout();if(!L)return'';
+  const L=layout(o.mode||S.mode);if(!L)return'';
   const mode=o.mode||S.mode,P=pal(),sw=SW[S.sw],bg=o.bg??S.bg,defs=[],css=[],out=[];
   const scope='#cbx ';
   css.push(`${scope}.l{fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round}`,`${scope}.f,${scope}.f2,${scope}.k,${scope}.w{stroke:#000;stroke-linejoin:round;stroke-linecap:round}`,`${scope}.k{fill:#111}`,`${scope}.w{fill:#fff}`,`${scope}.t{fill:#111;stroke:none}`);
@@ -140,8 +145,8 @@ function build(o={}){
   // base
   const b=L.b,bc=S.baseColor||P.base;
   paint('base',bc,P.f2,L.bs);
-  out.push({z:-1e3,s:`<g id="base" data-id="base"${fx?` filter="url(#${fx})"`:''}>${art(b,`translate(${f(L.bx)} ${L.by}) scale(${f(L.bs)}) translate(${-b.vb[0]} ${-b.vb[1]})`)}</g>`});
-  if(mode==='sticker'&&!o.clean){const bw=b.width,bh=b.vb[3]*L.bs,tx=L.bx+bw*.82,ty=L.by+bh*.06;
+  out.push({z:-1e3,s:`<g id="base" data-id="base"${fx&&!b.img?` filter="url(#${fx})"`:''}>${art(b,`translate(${f(L.bx)} ${L.by}) scale(${f(L.bs)}) translate(${-b.vb[0]} ${-b.vb[1]})`)}</g>`});
+  if(mode==='sticker'&&!o.clean&&!b.img){const bw=b.width,bh=b.vb[3]*L.bs,tx=L.bx+bw*.82,ty=L.by+bh*.06;
     out.push({z:1e4,s:`<g pointer-events="none"><rect x="${f(tx-26)}" y="${f(ty-9)}" width="52" height="18" fill="#fff" fill-opacity=".55" stroke="#b9b4aa" stroke-width=".8" transform="rotate(38 ${f(tx)} ${f(ty)})"/><path d="${spark4(L.bx-14,L.by+bh*.35,9)}${spark4(L.bx+bw+16,L.by+bh*.7,7)}" fill="#111"/></g>`})}
   // éléments
   const hang=S.items.filter(i=>i.kind!=='sparkle');
@@ -245,7 +250,7 @@ function drawPanels(){
   chips($('#s-tabs'),[['composer','Composer'],['style','Style'],['export','Exporter']],S.tab,v=>{S.tab=v;showTab();save()});
   showTab();
   chips($('#sb-bg'),Object.entries(BGS),S.bg,v=>{S.bg=v;save();draw()});
-  $('#s-bases').innerHTML=Object.values(REG.bases).map(b=>`<button type="button" data-b="${esc(b.id)}" aria-pressed="${b.id===S.base}" title="${esc(b.name)}">${thumb(b)}<span>${esc(b.name)}</span></button>`).join('');
+  $('#s-bases').innerHTML=Object.values(REG.bases).map(b=>`<button type="button" data-b="${esc(b.id)}" aria-pressed="${b.id===S.base}" title="${esc(b.name)}">${thumb(baseFor(b,S.mode))}<span>${esc(b.name)}</span></button>`).join('');
   const cats=[...new Set(Object.values(REG.charms).map(c=>c.cat)),'sparkles'];
   if(!cats.includes(S.cat))S.cat=cats[0];
   chips($('#s-cats'),cats.map(c=>[c,CAT_NAMES[c]||c]),S.cat,v=>{S.cat=v;save();drawCharms()});
@@ -301,7 +306,7 @@ function drawEdit(){
   $('#e-del').onclick=()=>{S.items=S.items.filter(i=>i!==it);S.sel=null;save();drawCharms();drawEdit();draw()};
 }
 function drawStyle(){
-  chips($('#s-mode'),Object.entries(MODES),S.mode,v=>{S.mode=v;save();draw()});
+  chips($('#s-mode'),Object.entries(MODES),S.mode,v=>{S.mode=v;save();draw();$('#s-bases').querySelectorAll('[data-b]').forEach(x=>{const b=REG.bases[x.dataset.b];if(b&&b.variants)x.querySelector('svg').outerHTML=thumb(baseFor(b,v))})});
   chips($('#s-sw'),[['fin','Fin'],['moyen','Moyen'],['bold','Bold']],S.sw,v=>{S.sw=v;save();draw()});
   chips($('#s-color'),[['1','Couleur'],['0','Noir et blanc']],S.color?'1':'0',v=>{S.color=v==='1';save();draw()});
   chips($('#s-pal'),Object.entries(PALETTES).map(([k,p])=>[k,p.n]),S.palette,v=>{S.palette=v;save();draw()});
