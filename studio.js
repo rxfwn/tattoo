@@ -197,6 +197,7 @@ root.innerHTML=`
       <h3>Charms <span class="note" id="s-count"></span></h3>
       <div class="chips" id="s-cats"></div>
       <div class="sthumbs" id="s-charms"></div>
+      <div id="s-placed"></div>
       <h3>Perles lettres et plaques</h3>
       <div class="catrow"><input id="s-word" maxlength="10" placeholder="HOT, CUTE, initiales, date…" aria-label="Mot pour les perles ou la plaque"><button class="btn sm inv" id="s-addword" type="button">Ajouter</button></div>
       <div class="chips" id="s-form"></div>
@@ -241,7 +242,7 @@ function render(){
   box.innerHTML=build();
   const svg=$('#cbx');if(!svg)return;
   const sel=S.sel&&(S.sel==='base'?svg.querySelector('#base'):svg.querySelector('#it-'+S.sel));
-  if(sel){try{const bb=sel.getBBox();svg.insertAdjacentHTML('beforeend',`<rect x="${bb.x-6}" y="${bb.y-6}" width="${bb.width+12}" height="${bb.height+12}" rx="8" fill="none" stroke="#1f3dff" stroke-width="1.5" stroke-dasharray="5 4" pointer-events="none"/>`)}catch(_){}}
+  if(sel){try{const bb=sel.getBBox();svg.insertAdjacentHTML('beforeend',`<rect x="${bb.x-6}" y="${bb.y-6}" width="${bb.width+12}" height="${bb.height+12}" rx="8" fill="none" stroke="#1f3dff" stroke-width="1.5" stroke-dasharray="5 4" pointer-events="none"/>`+(S.sel!=='base'?`<g data-delsel="1" style="cursor:pointer" transform="translate(${bb.x+bb.width+6} ${bb.y-6})"><circle r="13" fill="#ff4b1f" stroke="#111" stroke-width="1.5"/><path d="M-5-5L5 5M5-5L-5 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><title>Supprimer</title></g>`:''))}catch(_){}}
   try{const bb=svg.querySelector('#comp').getBBox(),r=bb.width/bb.height;$('#s-dims').textContent=`Taille du tatouage : ${fr(S.cm*r)} × ${fr(S.cm)} cm · glisse un élément pour le déplacer, touche-le pour le modifier.`}catch(_){}
 }
 const fr=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:1});
@@ -251,7 +252,7 @@ function drawPanels(){
   showTab();
   chips($('#sb-bg'),Object.entries(BGS),S.bg,v=>{S.bg=v;save();draw()});
   $('#s-bases').innerHTML=Object.values(REG.bases).map(b=>`<button type="button" data-b="${esc(b.id)}" aria-pressed="${b.id===S.base}" title="${esc(b.name)}">${thumb(baseFor(b,S.mode))}<span>${esc(b.name)}</span></button>`).join('');
-  const cats=[...new Set(Object.values(REG.charms).map(c=>c.cat)),'sparkles'];
+  const cats=[...new Set(Object.values(REG.charms).map(c=>c.cat))];
   if(!cats.includes(S.cat))S.cat=cats[0];
   chips($('#s-cats'),cats.map(c=>[c,CAT_NAMES[c]||c]),S.cat,v=>{S.cat=v;save();drawCharms()});
   chips($('#s-form'),[['perles','Perles lettres'],['plaque','Plaque gravée']],S.form||'perles',v=>{S.form=v;save()});
@@ -262,6 +263,8 @@ function drawCharms(){
   const list=S.cat==='sparkles'?Object.values(REG.sparkles):Object.values(REG.charms).filter(c=>c.cat===S.cat);
   const admin=A.getAdmin();
   $('#s-charms').innerHTML=list.map(c=>`<button type="button" data-c="${esc(c.id)}" title="${esc(c.name)}">${thumb(c)}<span>${esc(c.name)}</span>${admin&&c.upload?`<i class="x" data-del="${esc(c.upload)}" role="button" aria-label="Supprimer">×</i>`:''}</button>`).join('')||'<p class="note">Rien dans cette catégorie pour l’instant.</p>';
+  {const pl=S.items;$('#s-placed').innerHTML=pl.length?`<h3>Sur ton mousqueton</h3><div class="chips">${pl.map(i=>`<button type="button" class="chip" data-pid="${esc(i.id)}" aria-pressed="${i.id===S.sel}">${esc(i.kind==='letters'?'« '+i.text+' »':(itemArt(i)||{}).name||'Élément')} <b data-pdel="${esc(i.id)}" aria-label="Supprimer" style="color:#ff4b1f;margin-left:6px">✕</b></button>`).join('')}</div>`:'';
+   $('#s-placed').onclick=e=>{const d=e.target.closest('[data-pdel]');if(d){delItem(d.dataset.pdel);return}const b=e.target.closest('[data-pid]');if(b){S.sel=b.dataset.pid;drawCharms();drawEdit();draw()}}}
   $('#s-count').textContent=`${S.items.filter(i=>i.kind!=='sparkle').length} / ${MAX_CHARMS}`;
 }
 function addItem(it){
@@ -281,6 +284,7 @@ $('#s-charms').onclick=async e=>{
 $('#s-addword').onclick=()=>{const t=$('#s-word').value.trim();if(!t)return;addItem({kind:'letters',text:t.slice(0,10),form:S.form||'perles'});$('#s-word').value=''};
 $('#s-word').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#s-addword').click()}});
 
+function delItem(id){S.items=S.items.filter(i=>i.id!==id);if(S.sel===id)S.sel=null;save();drawCharms();drawEdit();draw()}
 function drawEdit(){
   const el=$('#s-edit'),it=S.items.find(i=>i.id===S.sel);
   if(S.sel==='base'){el.innerHTML=`<div class="sedit"><h3>Mousqueton</h3><p class="note">Choisis la base au-dessus ; sa couleur se règle dans l’onglet Style.</p></div>`;return}
@@ -292,7 +296,7 @@ function drawEdit(){
   <div class="field"><label for="e-angle">Angle</label><input type="range" id="e-angle" min="-60" max="60" step="1" value="${it.angle||0}"></div>
   <div class="field"><label for="e-scale">Taille</label><input type="range" id="e-scale" min=".4" max="1.8" step=".05" value="${it.scale||1}"></div>
   <div class="field"><label for="e-color">Couleur</label><div class="catrow"><input type="color" id="e-color" value="${esc(it.color||'#e3262b')}"><button class="btn sm" id="e-cr" type="button">Palette</button></div></div>
-  <div class="btns"><button class="btn sm" id="e-up" type="button">Devant</button><button class="btn sm" id="e-down" type="button">Derrière</button><button class="btn sm" id="e-reset" type="button">Recentrer</button><button class="btn sm" id="e-del" type="button">Retirer</button></div></div>`;
+  <div class="btns"><button class="btn sm" id="e-up" type="button">Devant</button><button class="btn sm" id="e-down" type="button">Derrière</button><button class="btn sm" id="e-reset" type="button">Recentrer</button><button class="btn sm" id="e-del" type="button" style="background:#ff4b1f;color:#fff;border-color:#111">Supprimer ✕</button></div></div>`;
   if(hang){chips($('#e-chain'),Object.values(REG.chains).map(c=>[c.id,c.name]),it.chain,v=>{it.chain=v;save();draw()});chips($('#e-len'),[['court','Court'],['moyen','Moyen'],['long','Long']],it.len,v=>{it.len=v;save();draw()})}
   const t=$('#e-text');if(t)t.oninput=()=>{it.text=t.value.slice(0,10)||'A';save();draw()};
   $('#e-angle').oninput=ev=>{it.angle=+ev.target.value;save();draw()};
@@ -303,7 +307,7 @@ function drawEdit(){
   $('#e-up').onclick=()=>{it.z=Math.max(...zs())+1;save();draw()};
   $('#e-down').onclick=()=>{it.z=Math.min(...zs())-1;save();draw()};
   $('#e-reset').onclick=()=>{it.dx=0;it.dy=0;it.angle=0;$('#e-angle').value=0;save();draw()};
-  $('#e-del').onclick=()=>{S.items=S.items.filter(i=>i!==it);S.sel=null;save();drawCharms();drawEdit();draw()};
+  $('#e-del').onclick=()=>delItem(it.id);
 }
 function drawStyle(){
   chips($('#s-mode'),Object.entries(MODES),S.mode,v=>{S.mode=v;save();draw();$('#s-bases').querySelectorAll('[data-b]').forEach(x=>{const b=REG.bases[x.dataset.b];if(b&&b.variants)x.querySelector('svg').outerHTML=thumb(baseFor(b,v))})});
@@ -320,7 +324,9 @@ function drawStyle(){
 let drag=null;
 const pt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
 $('#sbox').addEventListener('pointerdown',e=>{
-  const svg=$('#cbx');if(!svg)return;const g=e.target.closest('[data-id]');
+  const svg=$('#cbx');if(!svg)return;
+  if(e.target.closest('[data-delsel]')){delItem(S.sel);return}
+  const g=e.target.closest('[data-id]');
   if(!g){if(S.sel){S.sel=null;drawEdit();draw()}return}
   const id=g.dataset.id;S.sel=id;drawEdit();
   if(id!=='base'){const it=S.items.find(i=>i.id===id),p=pt(svg,e);drag={it,x:p.x,y:p.y,ox:it.kind==='sparkle'?it.x:it.dx||0,oy:it.kind==='sparkle'?it.y:it.dy||0};try{$('#sbox').setPointerCapture(e.pointerId)}catch(_){}}
@@ -420,7 +426,7 @@ function listenUploads(){
 /* ---------- démarrage ---------- */
 loadKit().then(()=>{
   if(!REG.bases[S.base])S.base=Object.keys(REG.bases)[0];
-  if(!S.items.length){addItem({kind:'charm',ref:'crane-cartoon',len:'moyen'});addItem({kind:'letters',text:'HOT',form:'perles',len:'long'});addItem({kind:'charm',ref:'eclair',len:'court'});addItem({kind:'sparkle',ref:'etincelle-4',x:320,y:120});S.sel=null}
+  S.items=S.items.filter(i=>i.kind==='letters'||(i.kind!=='sparkle'&&itemArt(i)));if(!S.items.length){const cs=Object.keys(REG.charms);if(cs[0])addItem({kind:'charm',ref:cs[0],len:'moyen'});addItem({kind:'letters',text:'HOT',form:'perles',len:'long'});if(cs[1])addItem({kind:'charm',ref:cs[1],len:'court'});S.sel=null}
   S.items=S.items.filter(i=>i.kind==='letters'||itemArt(i));
   drawPanels();render();
   A.onReady(()=>{listenUploads();drawPanels()});
