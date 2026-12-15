@@ -12,7 +12,7 @@ const f=n=>Math.round(n*100)/100;
 const root=$('#studio-app');
 const BASE='assets/carabiner/';
 const REG={bases:{},chains:{},charms:{},sparkles:{}};
-const CAT_NAMES={'pop-culture':'Pop culture',symboles:'Symboles',objets:'Objets',sparkles:'Sparkles'};
+const CAT_NAMES={'pop-culture':'Pop culture',kawaii:'Kawaii',symboles:'Symboles',objets:'Objets',sparkles:'Sparkles'};
 const PALETTES={
   signature:{n:'Noir et rouge signature',base:'#151515',chain:'#151515',f2:'#e3262b',charms:['#e3262b','#151515','#f4f4f1','#e3262b']},
   kawaii:{n:'Pastel kawaii',base:'#f6b7d2',chain:'#cbb5f4',f2:'#ff8fb8',charms:['#ffd1e8','#bde7ff','#fff1a8','#c9f2d0','#e2ccff']},
@@ -258,7 +258,7 @@ function drawCharms(){
 }
 function addItem(it){
   if(it.kind!=='sparkle'&&S.items.filter(i=>i.kind!=='sparkle').length>=MAX_CHARMS){toast(`${MAX_CHARMS} charms maximum`);return}
-  it.id='i'+(S.seq++);Object.assign(it,{z:it.z??S.items.length,scale:it.scale||1,angle:it.angle||0,dx:0,dy:0});
+  it.id='i'+(S.seq++);const nh=S.items.filter(i=>i.kind!=='sparkle').length;Object.assign(it,{z:it.z??S.items.length,scale:it.scale||1,angle:it.angle??(it.kind==='sparkle'?0:[0,-18,18,-30,30,-9,9][nh%7]),dx:0,dy:0});
   if(it.kind!=='sparkle'){it.chain=it.chain||Object.keys(REG.chains)[0];it.len=it.len||['moyen','long','court'][S.items.length%3]}
   S.items.push(it);S.sel=it.id;save();drawCharms();drawEdit();draw();
 }

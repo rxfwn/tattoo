@@ -211,6 +211,86 @@
     50,
     1
    ]
+  },
+  {
+   "id": "chaton",
+   "name": "Chaton kawaii",
+   "category": "kawaii",
+   "file": "charms/kawaii/chaton.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "lapin",
+   "name": "Lapin kawaii",
+   "category": "kawaii",
+   "file": "charms/kawaii/lapin.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "grenouille",
+   "name": "Grenouille",
+   "category": "kawaii",
+   "file": "charms/kawaii/grenouille.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "chiot",
+   "name": "Chiot",
+   "category": "kawaii",
+   "file": "charms/kawaii/chiot.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "ourson",
+   "name": "Ourson",
+   "category": "kawaii",
+   "file": "charms/kawaii/ourson.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "onigiri",
+   "name": "Onigiri",
+   "category": "kawaii",
+   "file": "charms/kawaii/onigiri.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "nuage",
+   "name": "Petit nuage",
+   "category": "kawaii",
+   "file": "charms/kawaii/nuage.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "diablotin",
+   "name": "Diablotin",
+   "category": "kawaii",
+   "file": "charms/kawaii/diablotin.svg",
+   "hook": [
+    50,
+    1
+   ]
   }
  ],
  "sparkles": [
