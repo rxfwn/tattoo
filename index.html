@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio tatouage</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Site de tatoueur en noir et blanc, style moderne et maximaliste : galerie de réalisations, catalogue de flashs classés par catégories avec un espace artiste pour ajouter, créer et trier ses flashs, mannequin pour essayer un motif sur le corps à la bonne taille en centimètres, générateur de flashs par thème, style et composition, et formulaire de demande de rendez-vous. Grandes lettres condensées, bandeau défilant, collages de flashs. Aussi appelé portfolio tattoo, flash sheet, essayage de tatouage virtuel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--k:#0b0b0b;--k2:#161616;--w:#f4f4f1;--g:#8d8d8a;--gl:#c9c9c5;--line:#2c2c2c;--acc:#ff3d1f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee div{animation:none!important}}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-weight:900;font-stretch:125%;line-height:.9;margin:0 0 .3em;text-transform:uppercase;letter-spacing:-.015em}
+h2{font-size:clamp(32px,8vw,112px)}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(44px,7vw,96px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.w{background:var(--w);color:var(--k)}
+.lead{font-size:19px;max-width:52ch}
+.note{font-size:13px;color:var(--g)}
+.w .note{color:#5c5c59}
+.scroll{overflow-x:auto}
+h2 sup{font:600 .24em Archivo,sans-serif;font-stretch:100%;vertical-align:top;margin-left:.2em;letter-spacing:0}
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:28px;border-bottom:2px solid currentColor;padding-bottom:20px}
+.head h2{margin:0}
+.head p{margin:0}
+header{position:sticky;top:0;z-index:20;background:var(--k);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:6px max(4vw,16px)}
+.logo{font:900 18px Archivo,"Arial Black",sans-serif;font-stretch:125%;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+header nav{display:flex;gap:2px;margin-left:auto}
+header nav a{flex:none;text-decoration:none;padding:12px;font-weight:600;font-size:15px;color:var(--gl)}
+header nav a:hover{color:var(--w)}
+header nav a.cta{color:var(--k);background:var(--w);border-radius:999px;padding:12px 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:700 15px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.inv{background:var(--w);border-color:var(--w);color:var(--k)}
+.w .btn.inv,.fl .btn.inv,.big .btn.inv{background:var(--k);border-color:var(--k);color:var(--w)}
+.btn.sm{min-height:44px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font:600 15px Archivo,sans-serif;cursor:pointer}
+.w .chip{border-color:#cfcfcb}
+.chip[aria-pressed=true]{background:var(--w);color:var(--k);border-color:var(--w)}
+.w .chip[aria-pressed=true]{background:var(--k);color:var(--w);border-color:var(--k)}
+.chip small{font-weight:400;opacity:.6;margin-left:6px;font-size:13px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input,select,textarea{width:100%;font:16px Archivo,sans-serif;min-height:46px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--k2);color:var(--w)}
+.w input,.w select,.w textarea{background:#fff;border-color:#d3d3cf;color:var(--k)}
+textarea{min-height:100px;resize:vertical}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc)}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--acc);flex:none}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px}
+.field{margin-bottom:16px}
+.two{display:grid;gap:0 12px}
+@media(min-width:560px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hero{padding-top:clamp(28px,4vw,56px)}
+.hero .kicker{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:600;color:var(--gl);border-bottom:1px solid var(--line);padding-bottom:12px}
+.hero h1{font-size:clamp(40px,10.6vw,152px);line-height:.86;margin:20px 0 0;letter-spacing:-.025em}
+.hero h1 b{display:block;font-weight:900}
+.hero h1 .o{color:transparent;-webkit-text-stroke:2px var(--w)}
+.hgrid{display:grid;gap:28px;margin-top:28px;align-items:end}
+@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.collage{position:relative;height:clamp(320px,40vw,470px)}
+.tile{position:absolute;background:var(--w);border-radius:4px;padding:10px;box-shadow:0 20px 40px -12px #000}
+.tile svg,.tile img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.sticker{position:absolute;z-index:3;width:118px;height:118px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;text-align:center;font:900 22px/1 Archivo,"Arial Black",sans-serif;font-stretch:125%;text-transform:uppercase;transform:rotate(-14deg)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:22px}
+.stats div{font-weight:600;color:var(--gl)}
+.stats b{display:block;font:900 44px/1 Archivo,"Arial Black",sans-serif;font-stretch:125%;color:var(--w)}
+.marquee{overflow:hidden;background:var(--w);color:var(--k);white-space:nowrap}
+.marquee div{display:inline-block;padding:12px 0;font:900 clamp(28px,4vw,48px)/1 Archivo,"Arial Black",sans-serif;font-stretch:125%;text-transform:uppercase;animation:mq 40s linear infinite}
+.marquee span{margin:0 .4em}
+.marquee i{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--k)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));grid-auto-rows:190px;grid-auto-flow:dense;gap:8px}
+.gal button{all:unset;cursor:pointer;position:relative;overflow:hidden;border-radius:4px;background:#000}
+.gal button.big{grid-column:span 2;grid-row:span 2}
+.gal button.tall{grid-row:span 2}
+.gal button.wide{grid-column:span 2}
+.gal svg{display:block;width:100%;height:100%}
+.gal button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.gal .cap{position:absolute;left:8px;bottom:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px}
+.gal .cap span{background:var(--k);color:var(--w);font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px}
+dialog{border:0;padding:0;background:var(--k);color:var(--w);border-radius:8px;width:min(620px,94vw);max-height:94vh}
+dialog::backdrop{background:#000d}
+dialog .in{padding:14px}
+dialog svg{display:block;width:100%;height:auto;max-height:70vh}
+dialog .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+.cats{margin-bottom:22px}
+.flashes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.fl{background:var(--w);color:var(--k);border-radius:6px;padding:12px;display:flex;flex-direction:column}
+.fl .im{aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.fl .im svg,.fl .im img{width:100%;height:100%;object-fit:contain;display:block}
+.fl h3{font-size:26px;margin:10px 0 4px}
+.fl .meta{font-size:14px;color:#5c5c59;margin-bottom:12px}
+.fl .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid var(--k);margin-right:4px;color:var(--k)}
+.fl .tag.off{background:var(--k);color:var(--w)}
+.fl .btns{margin-top:auto}
+.fl .btn{flex:1;padding:6px 12px;min-height:44px;font-size:14px}
+.fl.edit input:not([type=checkbox]),.fl.edit select{min-height:42px;padding:6px 10px;font-size:16px;margin-bottom:6px;background:#fff;border-color:#d3d3cf;color:var(--k)}
+.fl.edit label.note{margin:6px 0 2px;font-weight:600}
+.admin{border:2px dashed var(--g);border-radius:12px;padding:18px;margin-bottom:24px;display:grid;gap:24px}
+@media(min-width:900px){.admin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.admin h3{font-size:26px}
+.catrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:8px}
+.empty{grid-column:1/-1;border:2px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--gl)}
+.try{display:grid;gap:24px}
+@media(min-width:900px){.try{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.stagebox{background:var(--k);border-radius:8px;position:relative}
+#stage{display:block;width:100%;height:min(78vh,720px);touch-action:none;cursor:crosshair}
+#stage #tat{cursor:grab}
+.stagebar{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none}
+.stagebar>*{pointer-events:auto}
+.stagebar .chip{background:#0b0b0bdd;color:var(--w);border-color:#3a3a3a;min-height:44px;padding:6px 14px;font-size:14px}
+.stagebar .chip[aria-pressed=true]{background:var(--w);color:var(--k);border-color:var(--w)}
+.readout{border-bottom:2px solid var(--k);padding-bottom:14px;margin-bottom:18px}
+.readout b{font:900 clamp(40px,6.5vw,80px)/.9 Archivo,"Arial Black",sans-serif;font-stretch:125%;display:block}
+.readout span{font:500 17px Archivo,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center}
+.tones{display:flex;gap:10px;flex-wrap:wrap}
+.tones button{width:44px;height:44px;border-radius:50%;border:2px solid #bbb;cursor:pointer}
+.tones button[aria-pressed=true]{outline:3px solid var(--k);outline-offset:2px}
+.gen{display:grid;gap:28px}
+@media(min-width:960px){.gen{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.gen fieldset{border:0;padding:0;margin:0 0 18px}
+.gen legend{font-weight:700;font-size:14px;margin-bottom:8px;padding:0}
+.vars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vars button{all:unset;cursor:pointer;background:var(--w);border:3px solid var(--w);border-radius:6px;padding:4px}
+.vars button[aria-pressed=true]{border-color:var(--acc)}
+.vars button:focus-visible{outline:3px solid var(--acc)}
+.vars svg{display:block;width:100%;height:auto}
+.big{display:grid;gap:18px;margin-top:14px;background:var(--w);color:var(--k);border-radius:6px;padding:18px}
+@media(min-width:560px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.big svg{width:100%;height:auto;display:block}
+.big dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 14px;font-size:15px}
+.big dt{color:#5c5c59}.big dd{margin:0;font-weight:600}
+.big select{background:#fff;color:var(--k);border-color:#d3d3cf}
+.planche{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px}
+.planche div{position:relative;background:var(--w);border-radius:6px;padding:4px}
+.planche button.x{position:absolute;top:2px;right:2px;width:32px;height:32px;border-radius:50%;border:0;background:var(--k);color:var(--w);cursor:pointer;font-size:16px}
+.planche button.use{all:unset;cursor:pointer;display:block}
+.steps{display:flex;flex-wrap:wrap;gap:6px 0;margin:8px 0 28px;font:900 clamp(22px,4vw,52px)/1 Archivo,"Arial Black",sans-serif;font-stretch:125%;text-transform:uppercase}
+.steps span{display:inline-flex;align-items:center}
+.steps span+span::before{content:"→";font-family:Archivo,sans-serif;font-weight:300;margin:0 .3em;color:var(--g)}
+.steps .o{color:transparent;-webkit-text-stroke:1.5px var(--k)}
+.stepsx{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0 0 40px;font-size:15px;color:#4a4a47}
+.book{display:grid;gap:32px}
+@media(min-width:900px){.book{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.refs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.refs img{width:72px;height:72px;object-fit:cover;border-radius:6px}
+.info{background:var(--k);color:var(--w);border-radius:10px;padding:22px}
+.info dl{margin:0}
+.info dt{font-size:14px;color:var(--g)}
+.info dd{margin:0 0 14px;font-weight:600}
+.blank{color:var(--g);font-style:italic;font-weight:400}
+#result{margin-top:20px;background:var(--k);color:var(--w);border-radius:10px;padding:18px}
+#result pre{white-space:pre-wrap;font:15px/1.5 Archivo,sans-serif;background:var(--k2);border-radius:8px;padding:14px;max-height:320px;overflow:auto}
+footer{background:var(--k);color:var(--gl);overflow:hidden}
+footer .big-name{font:900 clamp(38px,10.4vw,150px)/.85 Archivo,"Arial Black",sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--w);margin:0 0 24px;white-space:nowrap;max-width:none}
+footer .row{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--w);color:var(--k);padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 10px 30px #0008}
+#toast.on{opacity:1}
+.sgrid{display:grid;gap:24px}
+@media(min-width:960px){.sgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.scanvas{position:sticky;top:76px;align-self:start}}
+.sbox{border-radius:8px;overflow:hidden;margin-top:10px;touch-action:none;border:2px solid var(--k);background:#fff}
+.sbox svg{display:block;width:100%;height:auto;max-height:74vh}
+.sbox.bg-transparent{background:repeating-conic-gradient(#e4e4e0 0 25%,#fff 0 50%) 0 0/22px 22px}
+.spanel h3{margin:22px 0 10px}
+.sthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.sthumbs button{all:unset;cursor:pointer;position:relative;background:#fff;border:2px solid #d3d3cf;border-radius:8px;padding:6px;text-align:center;font-size:12px;font-weight:600;line-height:1.2}
+.sthumbs button[aria-pressed=true]{border-color:var(--k)}
+.sthumbs button:focus-visible{outline:3px solid var(--acc)}
+.sthumbs svg{display:block;width:100%;height:60px;margin-bottom:4px}
+.sthumbs span{display:block}
+.sthumbs .x{position:absolute;top:2px;right:2px;width:28px;height:28px;border-radius:50%;background:var(--k);color:var(--w);font-style:normal;display:grid;place-items:center}
+.thumb .f,.thumb .f2,.thumb .k,.thumb .w,.thumb .ring{stroke:#111;stroke-width:2.5;stroke-linejoin:round}
+.thumb .f{fill:#fff}.thumb .f2{fill:#bbb}.thumb .k{fill:#111}.thumb .w{fill:#fff}.thumb .l{fill:none;stroke:#111;stroke-width:2.5;stroke-linecap:round}.thumb .s{fill:#000;opacity:.15;stroke:none}.thumb .h{display:none}.thumb .t{fill:#111}
+.sedit{border:2px solid var(--k);border-radius:10px;padding:14px;margin-top:22px}
+.sedit h3{margin-top:0}
+#studio input[type=color]{padding:4px;height:46px}
+#studio .head h2 sup{color:var(--acc)}
+.menu-btn{display:none;margin-left:auto}
+.mcta{display:none}
+#stage3d{height:min(78vh,720px);position:relative;touch-action:none;cursor:grab}
+#stage3d canvas{display:block;width:100%!important;height:100%!important}
+#stage3d .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--gl);margin:0;max-width:none;text-align:center;padding:20px}
+.hint{position:absolute;left:12px;right:12px;bottom:10px;margin:0;font-size:13px;color:var(--gl);pointer-events:none;max-width:none}
+@media(max-width:760px){
+ header nav{display:none}
+ .menu-btn{display:inline-flex}
+ header nav.open{display:flex;position:fixed;top:57px;left:0;right:0;bottom:0;background:var(--k);flex-direction:column;gap:0;padding:16px max(4vw,16px) 40px;overflow:auto;z-index:30}
+ header nav.open a{font:900 34px/1.05 Archivo,"Arial Black",sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--w);padding:14px 0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+ header nav.open a.cta{color:var(--acc);background:none;padding:14px 0}
+ .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:25;justify-content:center;box-shadow:0 10px 30px #000a}
+ body{padding-bottom:76px}
+ #toast{bottom:84px}
+ .band{padding-block:40px}
+ .hero .kicker{font-size:14px}
+ .collage{height:300px}
+ .sticker{width:84px;height:84px;font-size:16px}
+ .stats{gap:8px 22px}.stats b{font-size:34px}
+ .lead{font-size:17px}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:6px}
+ .gal button.big,.gal button.wide{grid-column:span 2}
+ .gal .cap span{font-size:12px;padding:2px 7px}
+ .flashes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .fl{padding:8px}.fl h3{font-size:16px;margin:8px 0 4px}.fl .meta{font-size:13px}
+ .fl .btns{flex-direction:column;gap:6px}
+ #stage3d,#stage{height:64vh}
+ .stagebar .chip{min-height:40px;padding:4px 11px;font-size:13px}
+ .vars{gap:6px}
+ .steps span+span::before{margin:0 .2em}
+ .head{padding-bottom:14px;margin-bottom:20px}
+ .hint{display:none}
+ .fl .meta{line-height:1.9}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" id="logo">Atelier Vermillon</a>
+  <nav class="scroll" aria-label="Sections" id="nav">
+    <a href="#realisations">Réalisations</a><a href="#flashs">Flashs</a><a href="#essayage">Essayage</a><a href="#generateur">Générateur</a><a class="cta" href="#rdv">Rendez-vous</a>
+  </nav>
+  <button class="btn sm menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="wrap">
+  <div class="kicker"><span>Tatouage noir et blanc</span><span>Flashs · projets sur mesure · sur rendez-vous</span></div>
+  <h1 id="h-name"><b>Atelier</b><b class="o">Vermillon</b></h1>
+  <div class="hgrid">
+    <div>
+      <p class="lead">Fine line, blackwork, dotwork et bold. Choisis un flash, essaie-le sur le mannequin à la bonne taille, puis envoie ta demande.</p>
+      <div class="btns"><a class="btn p" href="#rdv">Demander un rendez-vous</a><a class="btn" href="#essayage">Essayer un flash</a></div>
+      <div class="stats"><div><b id="n-flash">0</b>flashs au catalogue</div><div><b id="n-dispo">0</b>encore dispo</div><div><b id="n-cat">0</b>catégories</div></div>
+      <p class="note" style="margin-top:16px">Nom, textes et visuels d'exemple, à remplacer par les tiens.</p>
+    </div>
+    <div class="collage" id="collage" aria-hidden="true"></div>
+  </div>
+</div></section>
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band w" id="realisations"><div class="wrap">
+  <div class="head">
+    <h2>Réalisations<sup id="n-real"></sup></h2>
+    <div class="chips" id="g-filter"></div>
+  </div>
+  <div class="gal" id="gal"></div>
+  <div class="btns" style="margin-top:18px;align-items:center;justify-content:space-between"><p class="note" style="margin:0">Images aléatoires en attendant tes photos.</p><button class="btn sm" id="g-shuffle" type="button">Mélanger</button></div>
+</div></section>
+
+<section class="band" id="flashs"><div class="wrap">
+  <div class="head">
+    <h2>Flashs<sup id="n-fl"></sup></h2>
+    <div class="btns" style="align-items:center"><p class="lead" style="margin:0;max-width:36ch">Chaque flash n'est tatoué qu'une fois. Taille conseillée indiquée.</p><button class="btn inv" id="a-toggle" type="button" hidden>Gérer mes flashs</button></div>
+  </div>
+  <div class="admin" id="admin" hidden>
+    <div>
+      <h3>Ajouter des flashs</h3>
+      <p class="note" style="margin:0 0 12px">Importe une ou plusieurs images (PNG, JPG, SVG). Tu pourras renommer chaque flash et changer sa catégorie juste en dessous.</p>
+      <div class="two">
+        <div class="field"><label for="a-cat">Catégorie</label><select id="a-cat"></select></div>
+        <div class="field"><label for="a-w">Largeur conseillée (cm)</label><input id="a-w" type="number" min="2" max="45" step="0.5" value="10"></div>
+      </div>
+      <div class="field"><label for="a-files">Images</label><input id="a-files" type="file" multiple accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif"></div>
+      <p class="note" id="a-status" role="status" style="margin:0 0 10px"></p>
+      <p style="margin:0">Pour <b>créer</b> un flash, passe par le <a href="#generateur">générateur</a> : chaque idée peut être ajoutée au catalogue dans la catégorie de ton choix.</p>
+    </div>
+    <div>
+      <h3>Catégories</h3>
+      <div id="a-cats"></div>
+      <div class="catrow"><input id="a-newcat" placeholder="Nouvelle catégorie" maxlength="30" aria-label="Nouvelle catégorie"><button class="btn sm" id="a-addcat" type="button">Ajouter</button></div>
+      <p class="note" style="margin:0">Supprimer une catégorie ne supprime pas ses flashs : ils passent dans « Sans catégorie ».</p>
+    </div>
+  </div>
+  <div class="chips cats" id="f-cats"></div>
+  <p class="note" id="f-sample" style="margin:-8px 0 16px"></p>
+  <div class="flashes" id="flist"></div>
+</div></section>
+
+<section class="band w" id="essayage"><div class="wrap">
+  <div class="head"><h2>Essayage</h2><p class="lead">Tourne autour du mannequin 3D, pose le motif où tu veux et règle sa largeur en centimètres avant de réserver.</p></div>
+  <div class="try">
+    <div class="stagebox" id="box3d">
+      <div id="stage3d"><p class="load" id="load3d">Chargement du mannequin 3D…</p></div>
+      <div class="stagebar"><div class="chips" id="cams"></div><div class="chips"><button type="button" class="chip" id="move3d" aria-pressed="false">Déplacer le motif</button><button type="button" class="chip" id="to2d">Vue 2D</button></div></div>
+      <p class="hint" id="hint3d">Glisse pour tourner, pince ou molette pour zoomer, touche le corps pour poser le motif.</p>
+    </div>
+    <div class="stagebox" id="box2d" hidden>
+      <svg id="stage" viewBox="-48 -4 96 178" tabindex="0" aria-label="Mannequin. Touche pour placer le motif, flèches du clavier pour le déplacer." role="img">
+        <defs><mask id="bm" maskUnits="userSpaceOnUse" x="-80" y="-20" width="160" height="220"><g id="maskg"></g></mask></defs>
+        <g id="bodyg"></g>
+        <g mask="url(#bm)"><g id="tat"></g></g>
+        <g id="ruler"></g>
+      </svg>
+      <div class="stagebar"><div class="chips" id="views"></div><div class="chips"><span class="chips" id="zones"></span><button type="button" class="chip" id="to3d">Vue 3D</button></div></div>
+    </div>
+    <div>
+      <div class="readout"><b id="t-size">8 × 8 cm</b><span id="t-cmp"></span></div>
+      <div class="field"><label for="t-src">Motif</label><select id="t-src"></select></div>
+      <div class="field"><label for="t-file">Ou importe ton dessin ou une référence</label><input type="file" id="t-file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><p class="note" style="margin:6px 0 0">Une image sur fond transparent (PNG) rend le mieux. Elle reste sur ton appareil.</p></div>
+      <div class="field"><label for="t-w">Largeur en cm</label><div class="ctl"><input type="range" id="t-w" min="2" max="45" step="0.5"><input type="number" id="t-wn" min="2" max="45" step="0.5" inputmode="decimal" aria-label="Largeur en centimètres"></div></div>
+      <div class="field"><label for="t-rot">Rotation</label><div class="ctl"><input type="range" id="t-rot" min="-180" max="180" step="1"><output id="t-roto" for="t-rot">0°</output></div></div>
+      <div class="field"><label for="t-op">Intensité de l'encre</label><input type="range" id="t-op" min="40" max="100" step="1"></div>
+      <div class="field"><label>Mannequin</label><div class="tones" id="tones"></div></div>
+      <label class="check"><input type="checkbox" id="t-flip"> Retourner en miroir</label>
+      <label class="check"><input type="checkbox" id="t-frame"> Afficher le cadre de sélection</label>
+      <div class="btns" style="margin-top:10px"><button class="btn" id="t-center" type="button">Recentrer</button><button class="btn inv" id="t-book" type="button">Réserver avec ce motif</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="generateur"><div class="wrap">
+  <div class="head"><h2>Générateur</h2><p class="lead">Croise un thème, un style et une composition pour faire naître des idées de flashs.</p></div>
+  <div class="gen">
+    <div>
+      <fieldset><legend>Thème</legend><div class="chips" id="g-theme"></div></fieldset>
+      <fieldset><legend>Style</legend><div class="chips" id="g-style"></div></fieldset>
+      <fieldset><legend>Composition</legend><div class="chips" id="g-compo"></div></fieldset>
+      <div class="two">
+        <div class="field"><label for="g-motif">Motif principal</label><select id="g-motif"></select></div>
+        <div class="field"><label for="g-word">Mot pour la bannière</label><input id="g-word" maxlength="16" placeholder="Au hasard si vide"></div>
+      </div>
+      <div class="btns"><button class="btn p" id="g-go" type="button">Générer 6 idées</button><button class="btn" id="g-rand" type="button">Surprends-moi</button></div>
+      <h3 style="margin-top:32px">Ma planche</h3>
+      <p class="note" id="pl-empty" style="margin:0">Aucune idée gardée pour l'instant. Elles restent enregistrées sur cet appareil.</p>
+      <div class="planche" id="planche"></div>
+    </div>
+    <div>
+      <div class="vars" id="vars"></div>
+      <div class="big" id="big"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band w" id="rdv"><div class="wrap">
+  <div class="head"><h2>Rendez-vous</h2><p class="lead">Remplis ta demande : elle se met en forme toute seule, tu n'as plus qu'à l'envoyer.</p></div>
+  <div class="steps" aria-label="Étapes"><span>Demande</span><span class="o">Échange</span><span>Acompte</span><span class="o">Séance</span><span>Soins</span></div>
+  <div class="stepsx"><div><b>Demande.</b> Ton idée, la zone, la taille, tes disponibilités.</div><div><b>Échange.</b> On ajuste le dessin et je t'envoie un devis.</div><div><b>Acompte.</b> Il bloque la date et le temps de dessin.</div><div><b>Séance et soins.</b> Arrive reposé·e et après avoir mangé ; je te donne les consignes de cicatrisation.</div></div>
+  <div class="book">
+    <form id="form" novalidate>
+      <div class="two">
+        <div class="field"><label for="r-name">Prénom</label><input id="r-name" autocomplete="given-name" required></div>
+        <div class="field"><label for="r-mail">E-mail</label><input id="r-mail" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="r-insta">Instagram (facultatif)</label><input id="r-insta" placeholder="@ton.compte"></div>
+        <div class="field"><label for="r-type">Type de projet</label><select id="r-type"><option>Un flash du catalogue</option><option>Une idée du générateur</option><option>Un projet sur mesure</option><option>Un recouvrement</option><option>Une retouche</option></select></div>
+        <div class="field"><label for="r-flash">Flash ou idée choisie</label><select id="r-flash"></select></div>
+        <div class="field"><label for="r-zone">Zone du corps</label><select id="r-zone"><option value="">Choisir</option><option>Avant-bras</option><option>Haut du bras</option><option>Poignet</option><option>Main</option><option>Épaule</option><option>Clavicule</option><option>Poitrine</option><option>Côtes</option><option>Ventre</option><option>Dos</option><option>Omoplate</option><option>Nuque</option><option>Cuisse</option><option>Mollet</option><option>Cheville</option><option>Autre</option></select></div>
+        <div class="field"><label for="r-size">Taille souhaitée</label><input id="r-size" placeholder="ex. 10 cm de large"></div>
+        <div class="field"><label for="r-dispo">Disponibilités</label><input id="r-dispo" placeholder="ex. mardis et samedis matin"></div>
+      </div>
+      <div class="field"><label for="r-desc">Ton projet</label><textarea id="r-desc" placeholder="Raconte ton idée, ce qu'elle représente pour toi..."></textarea></div>
+      <div class="field"><label for="r-refs">Images de référence</label><input id="r-refs" type="file" accept="image/*" multiple><div class="refs" id="r-prev"></div><p class="note" style="margin:6px 0 0">Elles ne partent pas avec le formulaire : joins-les à ton e-mail ou ton message.</p></div>
+      <label class="check"><input type="checkbox" id="r-age" required> J'ai 18 ans ou plus</label>
+      <p class="note" id="r-err" role="alert" style="color:var(--acc);min-height:1.5em;margin:6px 0"></p>
+      <button class="btn p" type="submit">Préparer ma demande</button>
+      <div id="result" hidden>
+        <h3>Ta demande est prête</h3>
+        <p>Elle n'est pas encore envoyée. Copie-la puis envoie-la <span id="res-to"></span>.</p>
+        <pre id="res-text"></pre>
+        <div class="btns"><button class="btn p" id="res-copy" type="button">Copier la demande</button><a class="btn" id="res-mail" href="#rdv" hidden>Ouvrir dans ma messagerie</a></div>
+      </div>
+    </form>
+    <aside class="info">
+      <h3>Infos pratiques</h3>
+      <dl id="infos"></dl>
+      <p class="note" style="margin:0">Tatouage réservé aux personnes majeures. Une pièce d'identité peut t'être demandée le jour de la séance.</p>
+    </aside>
+  </div>
+</div></section>
+</main>
+
+<section class="band w" id="studio" hidden><div class="wrap" id="studio-app"></div></section>
+
+<footer class="band"><div class="wrap">
+  <p class="big-name" id="f-name">Atelier Vermillon</p>
+  <div class="row"><p style="margin:0">Visuels et textes d'exemple, en attendant les vrais.</p><nav class="chips" aria-label="Pied de page"><a class="btn sm" href="#flashs">Flashs</a><a class="btn sm" href="#essayage">Essayage</a><a class="btn sm inv" href="#rdv">Rendez-vous</a><a class="btn sm" href="#studio" id="studio-link" hidden>Studio</a></nav></div>
+</div></footer>
+
+<dialog id="lb"><div class="in"><div id="lb-img"></div><div class="bar"><div><b id="lb-t"></b><div class="note" id="lb-c"></div></div><div class="btns"><button class="btn sm" id="lb-prev" type="button" aria-label="Précédente">‹</button><button class="btn sm" id="lb-next" type="button" aria-label="Suivante">›</button><button class="btn sm inv" id="lb-x" type="button">Fermer</button></div></div></div></dialog>
+<a class="btn p mcta" href="#rdv">Prendre rendez-vous</a>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ====== À personnaliser ====== */
+const CONFIG={
+  artiste:'Atelier Vermillon',
+  email:'',          // ex. contact@tonstudio.fr
+  instagram:'',      // ex. @tonstudio
+  adresse:'',
+  horaires:'',
+  acompte:''
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const f=n=>+n.toFixed(2);
+const pick=(a,r)=>a[Math.floor(r()*a.length)];
+const circ=(x,y,r)=>`M${f(x-r)} ${f(y)}a${r} ${r} 0 1 0 ${f(2*r)} 0a${r} ${r} 0 1 0 ${f(-2*r)} 0Z`;
+const ell=(x,y,rx,ry)=>`M${f(x-rx)} ${f(y)}a${rx} ${ry} 0 1 0 ${f(2*rx)} 0a${rx} ${ry} 0 1 0 ${f(-2*rx)} 0Z`;
+const star=(x,y,r,ri,n)=>{let d='';for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,q=i%2?ri:r;d+=(i?'L':'M')+f(x+q*Math.cos(a))+' '+f(y+q*Math.sin(a))}return d+'Z'};
+let toastT;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2800)};
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?msg:'Copie bloquée ici : sélectionne le texte à la main.')}}
+
+/* ====== Motifs (boîte 100 × 100) ======
+   rôles : m principal, a secondaire, l feuillage, w clair, k noir plein, n trait de détail */
+const fern=(()=>{const p=[['M50 96C49 70 51 40 57 8','n']];for(let i=0;i<5;i++){const t=.12+i*.16,x=50+7*t*t,y=90-78*t,k=1-t*.45;for(const s of[-1,1])p.push([`M${f(x)} ${f(y)}C${f(x+s*9*k)} ${f(y-2)} ${f(x+s*20*k)} ${f(y-8*k)} ${f(x+s*25*k)} ${f(y-18*k)}C${f(x+s*12*k)} ${f(y-19*k)} ${f(x+s*3*k)} ${f(y-11*k)} ${f(x)} ${f(y)}Z`,'l'])}p.push([ell(57,8,3,5),'l']);return p})();
+const sun=(()=>{const p=[];for(let i=0;i<12;i++){const a=i*Math.PI/6,c=Math.cos,s=Math.sin,r1=23,r2=i%2?38:46,w=.17;p.push([`M${f(50+r1*c(a-w))} ${f(50+r1*s(a-w))}L${f(50+r2*c(a))} ${f(50+r2*s(a))}L${f(50+r1*c(a+w))} ${f(50+r1*s(a+w))}Z`,'a'])}p.push([circ(50,50,22),'m'],['M40 46q4-4 8 0M52 46q4-4 8 0M41 57q9 7 18 0','n']);return p})();
+const spider=(()=>{const p=[['M50 2L50 34','n']];for(const s of[-1,1])for(let i=0;i<4;i++)p.push([`M50 ${48+i*3}L${50+s*(15+i*3)} ${28+i*12}L${50+s*(24+i*4)} ${38+i*15}`,'n']);p.push([circ(50,40,6),'k'],[ell(50,58,11,13),'k'],['M47 53L53 53L50 58L53 63L47 63L50 58Z','w']);return p})();
+const M={
+ rose:{n:'Rose',c:'Floral',p:[['M26 66C14 64 8 74 6 84C16 84 26 79 26 66Z','l'],['M74 66C86 64 92 74 94 84C84 84 74 79 74 66Z','l'],['M50 72L50 97','n'],['M50 20C68 18 81 33 77 50C73 65 61 73 50 73C38 73 24 65 23 50C21 33 33 20 50 20Z','m'],['M50 33C61 32 65 42 61 50C57 57 46 57 43 50C40 43 45 38 51 40','n'],['M29 44C35 55 43 61 50 61C58 61 66 55 71 44','n'],['M35 28C41 35 46 39 50 40C55 38 60 33 64 27','n']]},
+ poignard:{n:'Poignard',c:'Ornemental',p:[['M50 6L58 22L58 62L42 62L42 22Z','w'],['M50 12L50 60','n'],['M26 61Q50 56 74 61L74 68Q50 64 26 68Z','a'],['M45 67L55 67L55 86L45 86Z','m'],['M45 72L55 75M45 78L55 81','n'],[circ(50,90,6),'a']]},
+ hirondelle:{n:'Hirondelle',c:'Animaux',p:[['M66 58L92 94L74 66L99 76L70 56Z','m'],['M52 60C62 70 78 80 98 84C86 72 76 62 66 56Z','m'],['M14 46C22 36 40 36 56 44C68 50 74 56 72 62C66 70 50 68 38 62C28 58 20 52 14 46Z','m'],['M16 47C24 53 36 60 50 64C40 67 28 62 21 55Z','w'],['M44 44C50 26 66 12 95 8C85 18 76 30 64 46Z','m'],['M15 46C17 42 22 41 26 43C26 47 24 50 20 51Z','a'],[circ(24,43,1.8),'k'],['M14 45L5 46L14 49Z','k']]},
+ coeur:{n:'Cœur',c:'Ornemental',p:[['M50 88C30 72 12 58 12 38C12 24 22 16 33 16C42 16 48 22 50 28C52 22 58 16 67 16C78 16 88 24 88 38C88 58 70 72 50 88Z','m'],['M22 36C22 29 27 24 33 24','n'],['M50 28L50 34M44 40L56 40','n']]},
+ serpent:{n:'Serpent',c:'Animaux',p:[['M15 94C12 76 28 66 44 56C58 47 70 42 68 33C67 27 62 25 58 27L66 18C78 18 86 32 80 43C73 56 58 63 46 69C34 76 26 83 27 95Z','m'],['M22 86l7 3M29 74l6 4M40 64l5 5M53 55l4 6M65 46l6 4M72 34l6 1','n'],['M58 27C52 21 54 11 62 10C70 9 76 15 72 22C69 27 63 29 58 27Z','m'],[circ(65,16,1.7),'k'],['M56 14L49 11M49 11L45 7M49 11L45 13','n'],['M27 95C24 98 18 98 15 94','n']]},
+ lune:{n:'Lune',c:'Mystique',p:[['M64 10C38 12 21 31 21 52C21 75 40 92 64 92C47 84 38 69 38 52C38 34 47 19 64 10Z','a'],['M28 54Q31 58 34 54','n'],[star(76,32,10,4,5),'a'],[star(72,68,6,2.4,5),'a'],[circ(86,52,1.6),'k'],[circ(58,24,1.4),'k']]},
+ oeil:{n:'Œil',c:'Mystique',p:[['M20 36L13 27M35 30L32 19M50 28L50 16M65 30L68 19M80 36L87 27','n'],['M7 52C26 27 74 27 93 52C74 77 26 77 7 52Z','w'],[circ(50,52,15),'m'],[circ(50,52,7),'k'],[circ(54,47,2.6),'w'],['M50 80L50 92M44 86L56 86','n']]},
+ papillon:{n:'Papillon',c:'Animaux',p:[['M50 48C40 24 20 13 10 23C2 33 15 50 50 52Z','m'],['M50 48C60 24 80 13 90 23C98 33 85 50 50 52Z','m'],['M50 54C36 56 22 66 26 78C32 89 44 77 50 58Z','a'],['M50 54C64 56 78 66 74 78C68 89 56 77 50 58Z','a'],[circ(24,30,4),'w'],[circ(76,30,4),'w'],[circ(34,70,2.6),'w'],[circ(66,70,2.6),'w'],['M50 37C46 27 42 21 37 19M50 37C54 27 58 21 63 19','n'],['M50 35C53 35 53 70 50 73C47 70 47 35 50 35Z','k']]},
+ flamme:{n:'Flamme',c:'Ornemental',p:[['M50 95C27 95 17 79 21 62C25 48 36 44 34 27C46 35 50 46 48 56C56 50 58 39 56 28C71 41 81 58 77 75C73 89 62 95 50 95Z','a'],['M50 91C40 91 34 83 36 73C38 65 44 62 46 54C52 62 57 66 59 73C62 83 58 91 50 91Z','m']]},
+ crane:{n:'Crâne',c:'Mystique',p:[['M50 12C30 12 18 26 18 44C18 56 24 62 30 66L30 78L70 78L70 66C76 62 82 56 82 44C82 26 70 12 50 12Z','w'],[ell(37,46,8,7),'k'],[ell(63,46,8,7),'k'],['M50 55L45 64L55 64Z','k'],['M38 71L38 78M44 71L44 78M50 71L50 78M56 71L56 78M62 71L62 78','n'],['M30 78C34 90 66 90 70 78','n'],['M30 24C34 20 40 18 44 18','n']]},
+ fougere:{n:'Fougère',c:'Floral',p:fern},
+ champignon:{n:'Champignon',c:'Floral',p:[['M40 56C38 70 36 84 40 92L60 92C64 84 62 70 60 56Z','w'],['M14 55C14 31 32 16 50 16C68 16 86 31 86 55C70 60 30 60 14 55Z','m'],[circ(32,37,4.5),'w'],[circ(50,26,5),'w'],[circ(68,39,4.5),'w'],[circ(47,46,3),'w'],['M22 93L78 93','n'],['M46 66L46 86','n']]},
+ ancre:{n:'Ancre',c:'Ornemental',p:[['M50 4a8 8 0 1 0 0.01 0ZM50 9a3 3 0 1 0 0.01 0Z','m'],['M46 19L54 19L54 84L46 84Z','m'],['M32 24L68 24L68 31L32 31Z','m'],['M16 60C18 82 36 92 50 92C64 92 82 82 84 60L76 66C74 78 62 85 50 85C38 85 26 78 24 66Z','m'],['M16 60L9 72L25 68ZM84 60L91 72L75 68Z','m']]},
+ vague:{n:'Vague',c:'Ornemental',p:[['M4 88C9 54 33 27 62 28C84 29 95 49 83 62C73 72 56 66 58 54C60 46 70 46 72 52C70 40 58 36 46 42C30 51 25 70 30 88Z','m'],['M30 88L4 88','n'],['M38 70C42 58 50 50 60 48','n'],[circ(86,30,2.4),'w'],[circ(92,40,1.6),'w']]},
+ etoile:{n:'Étoile',c:'Ornemental',p:[[star(50,50,46,18,5),'a'],['M50 4L60.6 35.4L50 50ZM93.7 35.8L67.1 55.6L50 50ZM77 87.2L50 68L50 50ZM23 87.2L32.9 55.6L50 50ZM6.3 35.8L39.4 35.4L50 50Z','k'],['M50 4L50 50M93.7 35.8L50 50M77 87.2L50 50M23 87.2L50 50M6.3 35.8L50 50','n']]},
+ soleil:{n:'Soleil',c:'Mystique',p:sun},
+ cristal:{n:'Cristal',c:'Mystique',p:[['M50 6L72 32L62 92L38 92L28 32Z','m'],['M28 32L50 44L72 32M50 44L50 92M50 6L50 44M38 92L50 44L62 92','n'],[star(82,18,7,2,4),'a'],[star(18,72,6,1.8,4),'a'],[star(84,76,4,1.3,4),'a']]},
+ araignee:{n:'Araignée',c:'Animaux',p:spider}
+};
+const ST={old:{n:'Bold',o:3.2},fine:{n:'Fine line',o:1.1},black:{n:'Blackwork',o:2.6},dot:{n:'Dotwork',o:1.4}};
+const TH={
+ old:{n:'Classique',mo:['poignard','coeur','hirondelle','rose','crane','flamme','ancre'],w:['Fidèle','True love','Mom','Libre']},
+ nature:{n:'Nature',mo:['rose','papillon','fougere','champignon','serpent'],w:['Racines','Sauvage','Bloom','Éclore']},
+ marin:{n:'Marin',mo:['ancre','hirondelle','vague','etoile','coeur'],w:['Ahoy','Liberté','Homeward','Cap']},
+ mystique:{n:'Mystique',mo:['oeil','lune','cristal','araignee','crane','serpent'],w:['Memento','Destin','Augure','Nyx']},
+ celeste:{n:'Céleste',mo:['lune','soleil','etoile','cristal','oeil','flamme'],w:['Cosmos','Infini','Astre','Nova']}
+};
+const CO={seul:{n:'Motif seul',cm:[6,10]},banniere:{n:'Avec bannière',cm:[10,14]},medaillon:{n:'Médaillon',cm:[8,12]},duo:{n:'Duo',cm:[12,16]},orne:{n:'Ornements',cm:[8,12]}};
+const K='#111',P='#fff',GR={m:'#3b3b3b',a:'#bdbdbd',l:'#7b7b7b',w:P};
+let uid=0;
+
+function motif(key,st,u){
+  const o=ST[st].o;
+  const fill=r=>{
+    if(r==='k')return K;
+    if(st==='old')return GR[r];
+    if(st==='black')return r==='w'?P:K;
+    if(st==='dot')return r==='w'?'none':`url(#${u}${r==='a'?'b':'a'})`;
+    return 'none';
+  };
+  return M[key].p.map(([d,r])=>{
+    if(r==='n')return st==='black'?`<path d="${d}" fill="none" stroke="${K}" stroke-width="3.2"/><path d="${d}" fill="none" stroke="${P}" stroke-width="1.1"/>`:`<path d="${d}" fill="none" stroke="${K}" stroke-width="${st==='old'?2:o}"/>`;
+    return `<path d="${d}" fill="${fill(r)}" stroke="${K}" stroke-width="${o}"/>`;
+  }).join('');
+}
+function render(sp,attrs){
+  const u='u'+(uid++),st=ST[sp.style]?sp.style:'fine',o=ST[st].o,r=rng((sp.seed||7)*131);
+  const g=(k,x,y,s)=>M[k]?`<g transform="translate(${x} ${y}) scale(${s})">${motif(k,st,u)}</g>`:'';
+  let b='';
+  if(sp.compo==='banniere'){
+    const bf=st==='black'?K:P,tf=st==='black'?P:K,ef=st==='old'?GR.m:bf;
+    b=g(sp.motif,23,2,.74)+`<path d="M20 90L6 92L12 99L6 106L20 104Z" fill="${ef}" stroke="${K}" stroke-width="${o}"/><path d="M100 90L114 92L108 99L114 106L100 104Z" fill="${ef}" stroke="${K}" stroke-width="${o}"/><path d="M16 88Q60 78 104 88L104 104Q60 94 16 104Z" fill="${bf}" stroke="${K}" stroke-width="${o}"/><path id="${u}t" d="M20 99Q60 89 100 99" fill="none"/><text font-family="Archivo,Arial Black,sans-serif" font-weight="900" font-stretch="expanded" font-size="11" letter-spacing=".5" fill="${tf}" text-anchor="middle"><textPath href="#${u}t" startOffset="50%">${esc(String(sp.word||'').toUpperCase())}</textPath></text>`;
+  }else if(sp.compo==='medaillon'){
+    b=(st==='black'?`<circle cx="60" cy="60" r="51" fill="none" stroke="${K}" stroke-width="8"/>`:`<circle cx="60" cy="60" r="55" fill="${st==='old'?P:'none'}" stroke="${K}" stroke-width="${o}"/><circle cx="60" cy="60" r="47" fill="none" stroke="${K}" stroke-width="${f(o*.7)}"/>`);
+    for(let i=0;i<24;i++){const a=i*Math.PI/12;b+=`<circle cx="${f(60+51*Math.cos(a))}" cy="${f(60+51*Math.sin(a))}" r="${st==='fine'?.8:1.3}" fill="${st==='black'?P:K}"/>`}
+    b+=g(sp.motif,29,27,.62);
+  }else if(sp.compo==='duo'){
+    b=g(sp.motif2||'rose',2,18,.7)+g(sp.motif,40,4,.58);
+  }else if(sp.compo==='orne'){
+    const pos=[[12,14],[106,12],[10,104],[108,106],[60,5],[113,60],[7,60]].sort(()=>r()-.5).slice(0,4);
+    b=g(sp.motif,14,14,.92)+pos.map(([x,y])=>{const s=3+r()*4;return `<path d="M${f(x)} ${f(y-s)}Q${x} ${y} ${f(x+s)} ${y}Q${x} ${y} ${x} ${f(y+s)}Q${x} ${y} ${f(x-s)} ${y}Q${x} ${y} ${x} ${f(y-s)}Z" fill="${K}"/><circle cx="${f(x+s+3)}" cy="${f(y+s)}" r="1" fill="${K}"/>`}).join('');
+  }else b=g(sp.motif,10,10,1);
+  return `<svg viewBox="0 0 120 120" ${attrs||''}><defs><pattern id="${u}a" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r=".75" fill="${K}"/></pattern><pattern id="${u}b" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".6" fill="${K}"/></pattern></defs><g stroke-linejoin="round" stroke-linecap="round">${b}</g></svg>`;
+}
+const nomSpec=sp=>sp.nom||(M[sp.motif]?.n||'Flash')+(sp.compo==='duo'&&M[sp.motif2]?' et '+M[sp.motif2].n.toLowerCase():'');
+const descSpec=sp=>`${ST[sp.style]?.n||''} · ${(CO[sp.compo]?.n||'').toLowerCase()}`;
+const catOf=sp=>sp.compo==='banniere'?'Lettrage':M[sp.motif]?.c||'Ornemental';
+
+/* ====== Flashs d'exemple (aléatoires) ====== */
+const DEFAULT_CATS=['Floral','Animaux','Mystique','Ornemental','Lettrage'];
+const SAMPLES=(()=>{const r=rng(2026),keys=Object.keys(M),out=[],used=new Set();
+  for(let i=0;i<12;i++){let mo;do mo=pick(keys,r);while(used.has(mo));used.add(mo);
+    const compo=i%5===1?'banniere':pick(['seul','seul','medaillon','orne','duo'],r),style=pick(Object.keys(ST),r),th=Object.values(TH).find(t=>t.mo.includes(mo))||TH.old;
+    const spec={theme:'old',style,compo,motif:mo,motif2:pick(th.mo.filter(x=>x!==mo),r),word:pick(th.w,r),seed:i+3};
+    out.push({id:'s'+i,nom:nomSpec(spec),cat:catOf(spec),w:Math.round(CO[compo].cm[0]+r()*(CO[compo].cm[1]-CO[compo].cm[0])),dispo:r()>.2,spec});}
+  return out})();
+
+/* ====== État du catalogue (base partagée si disponible) ====== */
+let ROWS=null,CATS=null,catsLive=false,DB=null,ASSETS=null,ADMIN=false;
+const catalogue=()=>ROWS&&ROWS.length?ROWS:SAMPLES;
+const cats=()=>CATS||DEFAULT_CATS;
+const flashById=id=>catalogue().find(x=>x.id===id);
+const flashArt=x=>x.img?`<img src="/_blob/${encodeURIComponent(x.img)}" alt="${esc(x.nom)}" loading="lazy">`:render(x.spec);
+
+/* ====== Nom, infos, bandeau ====== */
+$('#h-name').innerHTML=CONFIG.artiste.split(' ').map((p,i)=>`<b${i%2?' class="o"':''}>${esc(p)}</b>`).join('');
+for(const id of['#logo','#f-name'])$(id).textContent=CONFIG.artiste;
+const blank=t=>`<span class="blank">${t}</span>`;
+$('#infos').innerHTML=[['Studio',CONFIG.adresse,'Adresse à compléter'],['Horaires',CONFIG.horaires,'Jours et heures à compléter'],['Acompte',CONFIG.acompte,'Règle de l’acompte à compléter'],['E-mail',CONFIG.email,'Adresse à compléter'],['Instagram',CONFIG.instagram,'Compte à compléter']].map(([k,v,b])=>`<dt>${k}</dt><dd>${v?esc(v):blank(b)}</dd>`).join('');
+{const s='<span>Flash dispo</span><span>✶</span><span><i>fine line</i></span><span>✶</span><span>Blackwork</span><span>✶</span><span><i>dotwork</i></span><span>✶</span><span>Sur rendez-vous</span><span>✶</span><span><i>projets sur mesure</i></span><span>✶</span>';$('#mq').innerHTML=s+s+s+s;}
+
+function drawHero(){
+  const list=catalogue().slice(0,5),pos=[[2,8,34,-7],[30,0,30,5],[60,10,33,-3],[14,48,30,9],[46,50,32,-10]];
+  $('#collage').innerHTML=list.map((x,i)=>{const [l,t,w,r]=pos[i];return `<div class="tile" style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg);z-index:${i%2+1}">${flashArt(x)}</div>`}).join('')+`<div class="sticker" style="right:2%;top:-4%">Flash<br>dispo</div>`;
+  const c=catalogue();$('#n-flash').textContent=c.length;$('#n-dispo').textContent=c.filter(x=>x.dispo).length;$('#n-cat').textContent=cats().length;
+}
+
+function chips(el,opts,cur,on){
+  el.innerHTML=opts.map(([v,l,n])=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(l)}${n!=null?`<small>${n}</small>`:''}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const c of el.children)c.setAttribute('aria-pressed',c===b);on(b.dataset.v)};
+}
+
+/* ====== Réalisations : images aléatoires ====== */
+const GREYS=['#e6e3df','#cfcac5','#b3ada7','#948e88','#6f6a65'];
+const ZONESN=['Avant-bras','Mollet','Haut du bras','Cheville','Clavicule','Côtes','Nuque','Poignet','Omoplate','Cuisse','Main','Dos'];
+let GSEED=Math.floor(Math.random()*1e6),GAL=[];
+function makeGal(){
+  const r=rng(GSEED),keys=Object.keys(M),shapes=['big','','tall','','wide','','','tall','','big','','wide','',''];
+  GAL=shapes.map((sh,i)=>{const compo=pick(['seul','seul','orne','medaillon','banniere','duo'],r),mo=pick(keys,r),th=Object.values(TH).find(t=>t.mo.includes(mo))||TH.old;
+    const spec={style:pick(Object.keys(ST),r),compo,motif:mo,motif2:pick(keys.filter(k=>k!==mo),r),word:pick(th.w,r),seed:i+Math.floor(r()*999)};
+    const cm=Math.round(CO[compo].cm[0]+r()*(CO[compo].cm[1]-CO[compo].cm[0]));
+    return{spec,sh,kind:pick(['macro','bras','dos'],r),g:pick(GREYS,r),rot:Math.round(r()*50-25),s:.55+r()*.35,zone:pick(ZONESN,r),cm}});
+}
+function photo(it){
+  const u='p'+(uid++),s=it.s*100,tat=render(it.spec,`x="${f(50-s/2)}" y="${f(50-s/2)}" width="${f(s)}" height="${f(s)}"`);
+  let body;
+  if(it.kind==='bras')body=`<rect width="100" height="100" fill="#0d0d0d"/><g transform="rotate(${it.rot} 50 50)"><rect x="-30" y="${f(50-s*.62)}" width="160" height="${f(s*1.24)}" rx="${f(s*.62)}" fill="${it.g}"/><rect x="-30" y="${f(50-s*.62)}" width="160" height="${f(s*1.24)}" rx="${f(s*.62)}" fill="url(#${u}c)"/><g opacity=".9">${tat}</g></g>`;
+  else if(it.kind==='dos')body=`<rect width="100" height="100" fill="${it.g}"/><rect x="44" width="12" height="100" fill="url(#${u}s)"/><path d="M-5 14C20 4 34 10 50 10C66 10 80 4 105 14" stroke="#000" stroke-opacity=".12" stroke-width="5" fill="none"/><g opacity=".9">${tat}</g>`;
+  else body=`<rect width="100" height="100" fill="${it.g}"/><g opacity=".9" transform="rotate(${it.rot} 50 50) translate(50 50) scale(1.45) translate(-50 -50)">${tat}</g>`;
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(nomSpec(it.spec))}"><defs><linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><linearGradient id="${u}s"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><radialGradient id="${u}v" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><filter id="${u}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0"/></filter></defs>${body}<rect width="100" height="100" fill="url(#${u}v)"/><rect width="100" height="100" filter="url(#${u}n)"/></svg>`;
+}
+let gf='all',gl=[],gi=0;
+function drawGal(){
+  gl=GAL.filter(x=>gf==='all'||x.spec.style===gf);
+  $('#n-real').textContent=`(${gl.length})`;
+  $('#gal').innerHTML=gl.map((x,i)=>`<button type="button" data-i="${i}" class="${x.sh}">${photo(x)}<div class="cap"><span>${esc(x.zone)}</span><span>${x.cm} cm</span></div></button>`).join('');
+}
+chips($('#g-filter'),[['all','Tous'],...Object.entries(ST).map(([k,v])=>[k,v.n])],'all',v=>{gf=v;drawGal()});
+makeGal();drawGal();
+$('#g-shuffle').onclick=()=>{GSEED=Math.floor(Math.random()*1e6);makeGal();drawGal()};
+const lb=$('#lb');
+const showLb=()=>{const x=gl[gi];$('#lb-img').innerHTML=photo(x);$('#lb-t').textContent=nomSpec(x.spec);$('#lb-c').textContent=`${x.zone} · ${x.cm} cm · ${ST[x.spec.style].n}`};
+$('#gal').onclick=e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.i;showLb();try{lb.showModal()}catch(_){lb.setAttribute('open','')}};
+$('#lb-prev').onclick=()=>{gi=(gi-1+gl.length)%gl.length;showLb()};
+$('#lb-next').onclick=()=>{gi=(gi+1)%gl.length;showLb()};
+$('#lb-x').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#lb-prev').click();if(e.key==='ArrowRight')$('#lb-next').click()});
+
+/* ====== Flashs ====== */
+let fcat='all',adminOpen=false,pendingDraw=false;
+function drawCats(){
+  const c=catalogue(),count=k=>c.filter(x=>(x.cat||'')===k).length,none=count('');
+  const extra=[...new Set(c.map(x=>x.cat).filter(k=>k&&!cats().includes(k)))];
+  const opts=[['all','Tout',c.length],...cats().map(k=>[k,k,count(k)]),...extra.map(k=>[k,k,count(k)]),...(none?[['','Sans catégorie',none]]:[])];
+  if(fcat!=='all'&&!opts.some(o=>o[0]===fcat))fcat='all';
+  chips($('#f-cats'),opts,fcat,v=>{fcat=v;drawFlash()});
+}
+const catSelect=cur=>`<option value="">Sans catégorie</option>`+cats().map(k=>`<option value="${esc(k)}"${k===cur?' selected':''}>${esc(k)}</option>`).join('');
+function drawFlash(){
+  const ae=document.activeElement;
+  if(ae&&$('#flist').contains(ae)&&/INPUT|SELECT/.test(ae.tagName)){pendingDraw=true;return}
+  pendingDraw=false;
+  const c=catalogue(),list=c.filter(x=>fcat==='all'||(x.cat||'')===fcat),edit=ADMIN&&adminOpen&&c!==SAMPLES;
+  $('#n-fl').textContent=`(${c.length})`;
+  $('#f-sample').textContent=c===SAMPLES?(ADMIN?'Ce sont des flashs d’exemple générés au hasard : ils disparaissent dès que tu ajoutes ton premier flash.':'Flashs d’exemple, en attendant les vrais.'):'';
+  $('#flist').innerHTML=list.length?list.map(x=>edit?`<article class="fl edit" data-id="${esc(x.id)}"><div class="im">${flashArt(x)}</div>
+    <label class="note">Nom</label><input data-k="nom" value="${esc(x.nom)}" maxlength="40" aria-label="Nom du flash">
+    <div class="two"><div><label class="note">Catégorie</label><select data-k="cat" aria-label="Catégorie">${catSelect(x.cat||'')}</select></div><div><label class="note">Largeur (cm)</label><input data-k="w" type="number" min="2" max="45" step="0.5" value="${esc(x.w)}" aria-label="Largeur en cm"></div></div>
+    <label class="check"><input type="checkbox" data-k="dispo"${x.dispo?' checked':''}> Disponible</label>
+    <div class="btns"><button class="btn sm" type="button" data-del="${esc(x.id)}">Supprimer</button></div></article>`
+    :`<article class="fl"><div class="im">${flashArt(x)}</div><h3>${esc(x.nom)}</h3><div class="meta">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:''}<span class="tag${x.dispo?'':' off'}">${x.dispo?'Dispo':'Déjà tatoué'}</span> ${esc(x.w)} cm</div><div class="btns"><button class="btn sm" type="button" data-try="${esc(x.id)}">Essayer</button>${x.dispo?`<button class="btn sm inv" type="button" data-book="${esc(x.id)}">Réserver</button>`:''}</div></article>`).join('')
+    :`<div class="empty">Aucun flash dans cette catégorie pour l'instant.</div>`;
+}
+function redrawCatalogue(){drawCats();drawFlash();drawHero();fillSrc();fillBookSel();drawAdminCats();fillAddCat();drawTat()}
+$('#flist').addEventListener('focusout',()=>setTimeout(()=>{if(pendingDraw)drawFlash()},0));
+$('#flist').addEventListener('click',e=>{
+  const t=e.target.closest('[data-try]'),b=e.target.closest('[data-book]'),d=e.target.closest('[data-del]');
+  if(t){setSrc('c:'+t.dataset.try,true);$('#essayage').scrollIntoView()}
+  if(b){const x=flashById(b.dataset.book);if(x)fillBook('c:'+x.id,x.w+' cm de large')}
+  if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Confirmer la suppression';return}delRow(d.dataset.del)}
+});
+$('#flist').addEventListener('change',e=>{
+  const el=e.target.closest('[data-k]');if(!el)return;const id=el.closest('[data-id]').dataset.id,k=el.dataset.k;
+  let v=k==='dispo'?el.checked:el.value;if(k==='w')v=Math.min(45,Math.max(2,+v||10));if(k==='nom')v=String(v).trim().slice(0,40)||'Flash';
+  saveRow(id,{[k]:v});
+});
+
+/* ====== Espace artiste : écriture ====== */
+async function saveRow(id,patch){try{await DB.doc('flashs/'+id).update(patch)}catch(e){toast(e?.code==='invalid_argument'?'Seule l’artiste peut modifier le catalogue.':'Enregistrement impossible pour le moment.')}}
+async function delRow(id){const x=(ROWS||[]).find(r=>r.id===id);try{await DB.doc('flashs/'+id).delete();if(x?.img&&ASSETS){try{await ASSETS.delete(x.img)}catch(_){}}toast('Flash supprimé')}catch(e){toast('Suppression impossible pour le moment.')}}
+async function addRow(data){
+  if(!DB){toast('Le catalogue partagé n’est pas disponible ici.');return false}
+  try{await DB.collection('flashs').add({...data,t:Date.now()});return true}catch(e){toast(e?.code==='quota_exceeded'?'Le catalogue est plein : supprime des flashs avant d’en ajouter.':'Ajout impossible pour le moment.');return false}
+}
+async function setCats(list){
+  if(!catsLive){toast('Le catalogue charge encore, réessaie dans un instant.');return false}
+  try{await DB.doc('config/cats').set({list});return true}catch(e){toast('Enregistrement impossible pour le moment.');return false}
+}
+function fillAddCat(){const s=$('#a-cat'),cur=s.value;s.innerHTML=catSelect(cur);s.value=cur}
+function drawAdminCats(){
+  if($('#a-cats').contains(document.activeElement))return;
+  $('#a-cats').innerHTML=cats().map((k,i)=>`<div class="catrow"><input value="${esc(k)}" data-ci="${i}" maxlength="30" aria-label="Nom de la catégorie ${esc(k)}"><button class="btn sm" type="button" data-cdel="${i}">Supprimer</button></div>`).join('');
+}
+$('#a-cats').addEventListener('change',async e=>{const el=e.target.closest('[data-ci]');if(!el)return;const i=+el.dataset.ci,old=cats()[i],nv=el.value.trim().slice(0,30);
+  if(!nv||nv===old||cats().includes(nv)){el.value=old;if(nv&&nv!==old)toast('Cette catégorie existe déjà');return}
+  const list=[...cats()];list[i]=nv;el.blur();if(!await setCats(list))return;
+  for(const x of (ROWS||[]).filter(r=>r.cat===old))await saveRow(x.id,{cat:nv});
+  if(fcat===old)fcat=nv;toast('Catégorie renommée')});
+$('#a-cats').addEventListener('click',async e=>{const b=e.target.closest('[data-cdel]');if(!b)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Confirmer';return}
+  const i=+b.dataset.cdel,old=cats()[i];if(!await setCats(cats().filter((_,j)=>j!==i)))return;
+  for(const x of (ROWS||[]).filter(r=>r.cat===old))await saveRow(x.id,{cat:''});toast('Catégorie supprimée')});
+$('#a-addcat').onclick=async()=>{const v=$('#a-newcat').value.trim().slice(0,30);if(!v)return;if(cats().includes(v)){toast('Cette catégorie existe déjà');return}if(await setCats([...cats(),v])){$('#a-newcat').value='';toast('Catégorie ajoutée')}};
+$('#a-newcat').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#a-addcat').click()}});
+$('#a-toggle').onclick=()=>{adminOpen=!adminOpen;$('#admin').hidden=!adminOpen;$('#a-toggle').textContent=adminOpen?'Fermer la gestion':'Gérer mes flashs';drawFlash()};
+const ratioOf=file=>new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{res(im.naturalWidth?im.naturalHeight/im.naturalWidth:1);URL.revokeObjectURL(u)};im.onerror=()=>{res(1);URL.revokeObjectURL(u)};im.src=u});
+$('#a-files').onchange=async e=>{
+  const files=[...e.target.files],st=$('#a-status');if(!files.length)return;
+  if(!ASSETS||!DB){st.textContent='L’envoi d’images n’est pas disponible ici. Ouvre le site depuis ton compte pour ajouter des flashs.';return}
+  const cat=$('#a-cat').value,w=Math.min(45,Math.max(2,+$('#a-w').value||10));let ok=0,last='';
+  for(const [i,file] of files.entries()){
+    st.textContent=`Envoi ${i+1} sur ${files.length} : ${file.name}`;
+    try{const ratio=await ratioOf(file),up=await ASSETS.upload(file);
+      if(await addRow({nom:file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim().slice(0,40)||'Flash',cat,w,dispo:true,img:up.id,ratio}))ok++;
+    }catch(err){last=`${file.name} : ${err?.message||'envoi refusé'}`}
+  }
+  st.textContent=`${ok} flash${ok>1?'s':''} ajouté${ok>1?'s':''} sur ${files.length}.`+(last?' '+last:'');e.target.value='';
+};
+
+/* ====== Mannequin (unités : cm, 170 cm de haut) ====== */
+const LIMBS=[[-17.5,33,-22,58,9.5],[-22,58,-25.5,83,7.5],[17.5,33,22,58,9.5],[22,58,25.5,83,7.5],[-9,86,-10,125,15.5],[-10,125,-9.5,162,10.5],[9,86,10,125,15.5],[10,125,9.5,162,10.5]];
+const SHAPES=[ell(0,12,8.5,11.5),'M-4.6 19L4.6 19L5.2 31L-5.2 31Z','M-19 31C-21 40-17 52-14 62C-15 70-17.5 76-17.5 82L-17 90L17 90L17.5 82C17.5 76 15 70 14 62C17 52 21 40 19 31C12 27.5-12 27.5-19 31Z',ell(-26.6,90,3.6,7),ell(26.6,90,3.6,7),ell(-10,166,4.6,3.4),ell(10,166,4.6,3.4)];
+const DET={front:'M-12 31.5C-7 33.5-3 32.5 0 31.5C3 32.5 7 33.5 12 31.5M-14 44C-9 48.5-4 48.5-1 45M14 44C9 48.5 4 48.5 1 45M0 50L0 57M-6.5 125q3 2 6 0M7 125q-3 2-6 0M-13 125q3 2 6 0M13 125q-3 2-6 0M-6 86L0 89L6 86',back:'M0 27C.5 45-.5 65 0 82M-14 37C-8 39-6 45-9 51M14 37C8 39 6 45 9 51M0 82L0 90M-13 93C-8 95-4 95 0 90M13 93C8 95 4 95 0 90M-13 128q3-1.6 6 0M7 128q3-1.6 6 0M-6 18.5q6 1.5 12 0'};
+const bodySvg=(fill,stroke,extra)=>LIMBS.map(([a,b,c,d,w])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${stroke==='none'?fill:stroke}" stroke-width="${w+extra}" stroke-linecap="round"/>`).join('')+SHAPES.map(d=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${extra}"/>`).join('');
+$('#maskg').innerHTML=bodySvg('#fff','none',0);
+const ZONES={corps:['Corps entier',[-48,-4,96,178]],buste:['Buste',[-27,20,54,74]],bras:['Bras',[-37,26,30,72]],jambe:['Jambe',[-28,80,38,92]]};
+const TONES=['#f4f4f1','#efd2bd','#d9a882','#a8704b','#6e4630'];
+const T=Object.assign({src:'c:s0',x:-23.8,y:70,w:8,rot:-8,op:92,flip:false,frame:true,view:'front',zone:'bras',tone:0,mode:'3d',cam3:'bras',hit3:null},ls.get('atelier.essai2',{}));
+let img=null;
+const stage=$('#stage'),tatG=$('#tat');
+let planche=ls.get('atelier.planche',[]).filter(x=>x&&M[x.motif]&&ST[x.style]&&CO[x.compo]);
+function drawBody(){
+  const t=TONES[T.tone],line=T.tone>2?'#2a1d16':'#8d8d8a';
+  $('#bodyg').innerHTML=bodySvg(line,line,.7)+bodySvg(t,'none',0)+`<path d="${DET[T.view]}" fill="none" stroke="${line}" stroke-opacity=".5" stroke-width=".35" stroke-linecap="round"/>`;
+}
+function view(){
+  const [x,y,w,h]=ZONES[T.zone][1];stage.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);
+  const L=w>60?20:w>34?10:5,rx=x+2.5,ry=y+h-3,fs=f(w/24);
+  let tk='';for(let i=0;i<=L;i++)tk+=`<line x1="${rx+i}" y1="${ry}" x2="${rx+i}" y2="${f(ry-(i%5?.5:1)*(w/60))}" stroke="#f4f4f1" stroke-width="${f(w/400)}"/>`;
+  $('#ruler').innerHTML=`<line x1="${rx}" y1="${ry}" x2="${rx+L}" y2="${ry}" stroke="#f4f4f1" stroke-width="${f(w/300)}"/>${tk}<text x="${rx}" y="${f(ry-w/22)}" fill="#f4f4f1" font-size="${fs}" font-family="Archivo,Arial Black,sans-serif" font-weight="900">${L} CM</text>`;
+}
+function srcItem(){
+  if(T.src.startsWith('c:'))return flashById(T.src.slice(2))||null;
+  if(T.src.startsWith('p:')){const s=planche[+T.src.slice(2)];return s?{spec:s,w:Math.round((CO[s.compo].cm[0]+CO[s.compo].cm[1])/2)}:null}
+  return null;
+}
+const ratio=()=>{if(T.src==='img'&&img)return img.ratio;const s=srcItem();return s?.img?(s.ratio||1):1};
+function place(){tatG.setAttribute('transform',`translate(${f(T.x)} ${f(T.y)}) rotate(${T.rot}) scale(${T.flip?-1:1} 1)`)}
+const REF=[['une pièce de 2 €',2.6],['une carte bancaire',8.6],['un smartphone',15],['une feuille A5',21],['une feuille A4',29.7],['un écran de portable 15 pouces',38]];
+const fr=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:1});
+function readout(){
+  const h=T.w*ratio(),m=Math.max(T.w,h),best=REF.reduce((a,b)=>Math.abs(b[1]-m)<Math.abs(a[1]-m)?b:a);
+  $('#t-size').textContent=`${fr(T.w)} × ${fr(h)} cm`;
+  $('#t-cmp').textContent=`Comparable à ${best[0]} (${fr(best[1])} cm)`;
+}
+function drawTat(){
+  if(!(T.src==='img'&&img)&&!srcItem())T.src='c:'+catalogue()[0].id;
+  const w=T.w,h=w*ratio(),a=`x="${f(-w/2)}" y="${f(-h/2)}" width="${w}" height="${f(h)}"`;
+  let inner;
+  if(T.src==='img'&&img)inner=`<image href="${esc(img.url)}" ${a} preserveAspectRatio="xMidYMid meet"/>`;
+  else{const s=srcItem();inner=s.img?`<image href="/_blob/${encodeURIComponent(s.img)}" ${a} preserveAspectRatio="xMidYMid meet"/>`:render(s.spec,a)}
+  tatG.innerHTML=inner+(T.frame?`<rect ${a} fill="none" stroke="#ff3d1f" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`:'')+`<rect ${a} fill="transparent"/>`;
+  tatG.setAttribute('opacity',T.op/100);
+  place();readout();sync3D();
+}
+const persist=()=>{const {src,x,y,w,rot,op,flip,frame,view,zone,tone,mode,cam3,hit3}=T;ls.set('atelier.essai2',{src:src==='img'?'c:s0':src,x,y,w,rot,op,flip,frame,view,zone,tone,mode,cam3,hit3})};
+function syncCtl(){$('#t-w').value=T.w;$('#t-wn').value=T.w;$('#t-rot').value=T.rot;$('#t-roto').textContent=T.rot+'°';$('#t-op').value=T.op;$('#t-flip').checked=T.flip;$('#t-frame').checked=T.frame}
+function fillSrc(){
+  const sel=$('#t-src'),c=catalogue(),keys=[...cats(),...new Set(c.map(x=>x.cat).filter(k=>k&&!cats().includes(k))),''];
+  const groups=keys.map(k=>{const l=c.filter(x=>(x.cat||'')===k);return l.length?`<optgroup label="${esc(k||'Sans catégorie')}">${l.map(x=>`<option value="c:${esc(x.id)}">${esc(x.nom)}</option>`).join('')}</optgroup>`:''}).join('');
+  sel.innerHTML=groups+(planche.length?`<optgroup label="Ma planche">${planche.map((x,i)=>`<option value="p:${i}">${esc(nomSpec(x))} (idée)</option>`).join('')}</optgroup>`:'')+(img?'<option value="img">Mon image importée</option>':'');
+  sel.value=T.src;
+}
+function setSrc(v,resize){
+  T.src=v;
+  if(resize){const s=srcItem();if(s){T.w=+s.w||10;T.rot=0}}
+  fillSrc();syncCtl();drawTat();persist();
+}
+chips($('#views'),[['front','Face'],['back','Dos']],T.view,v=>{T.view=v;drawBody();persist()});
+chips($('#zones'),Object.entries(ZONES).map(([k,v])=>[k,v[0]]),T.zone,v=>{T.zone=v;view();persist()});
+$('#tones').innerHTML=TONES.map((c,i)=>`<button type="button" style="background:${c}" aria-label="${i?'Teinte de peau '+i:'Mannequin blanc'}" aria-pressed="${i===T.tone}" data-i="${i}"></button>`).join('');
+$('#tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;T.tone=+b.dataset.i;for(const c of $('#tones').children)c.setAttribute('aria-pressed',c===b);drawBody();if(V3.mat)V3.mat.color.set(TONES[T.tone]);persist()};
+$('#t-src').onchange=e=>setSrc(e.target.value,true);
+$('#t-file').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{img={url:rd.result,ratio:im.naturalHeight/im.naturalWidth||1};T.src='img';fillSrc();fillBookSel();drawTat();toast('Image posée sur le mannequin')};im.onerror=()=>toast('Image illisible');im.src=rd.result};rd.readAsDataURL(fl)};
+const setW=v=>{v=Math.min(45,Math.max(2,+v||2));T.w=v;syncCtl();drawTat();persist()};
+$('#t-w').oninput=e=>setW(e.target.value);
+$('#t-wn').onchange=e=>setW(e.target.value);
+$('#t-rot').oninput=e=>{T.rot=+e.target.value;$('#t-roto').textContent=T.rot+'°';place();sync3D();persist()};
+$('#t-op').oninput=e=>{T.op=+e.target.value;tatG.setAttribute('opacity',T.op/100);if(V3.dmat)V3.dmat.opacity=T.op/100;persist()};
+$('#t-flip').onchange=e=>{T.flip=e.target.checked;place();flip3D();persist()};
+$('#t-frame').onchange=e=>{T.frame=e.target.checked;drawTat();persist()};
+$('#t-center').onclick=()=>{if(V3.on&&T.mode==='3d'){V3.hit=null;T.hit3=null;defaultHit();placeDecal();persist();return}const [x,y,w,h]=ZONES[T.zone][1];T.x=x+w/2;T.y=y+h/2;place();persist()};
+$('#t-book').onclick=()=>fillBook(T.src,`${fr(T.w)} cm de large`);
+const pt=e=>{const p=stage.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(stage.getScreenCTM().inverse())};
+let drag=null;
+stage.addEventListener('pointerdown',e=>{const p=pt(e);if(e.target.closest('#tat'))drag={dx:T.x-p.x,dy:T.y-p.y};else{T.x=p.x;T.y=p.y;drag={dx:0,dy:0};place()}try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);T.x=p.x+drag.dx;T.y=p.y+drag.dy;place()});
+const end=()=>{if(drag){drag=null;persist()}};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('keydown',e=>{const s=e.shiftKey?2:.5,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(!m)return;e.preventDefault();T.x+=m[0];T.y+=m[1];place();persist()});
+
+/* ====== Mannequin 3D (three.js, unités : cm) ====== */
+const V3={on:false};
+let texKey='',dq=0;
+const CAMS={face:['Face',[0,92,0],[0,105,285]],dos:['Dos',[0,92,0],[0,105,-285]],profil:['Profil',[0,92,0],[285,105,0]],buste:['Buste',[0,122,0],[0,128,150]],bras:['Bras',[-24,104,0],[-120,118,175]],jambe:['Jambe',[-8,48,0],[-60,60,170]]};
+const loadScript=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.append(sc)});
+const CDN='https://cdn.jsdelivr.net/npm/three@0.147.0/';
+let loading3=false;
+async function start3D(){
+  if(V3.on||loading3)return;loading3=true;
+  try{
+    if(!window.THREE)await loadScript(CDN+'build/three.min.js');
+    await Promise.all(['examples/js/controls/OrbitControls.js','examples/js/geometries/DecalGeometry.js','examples/js/utils/BufferGeometryUtils.js'].filter(f=>!(f.includes('Orbit')?THREE.OrbitControls:f.includes('Decal')?THREE.DecalGeometry:THREE.BufferGeometryUtils)).map(f=>loadScript(CDN+f)));
+    init3D();
+  }catch(e){show2D('Le mannequin 3D ne peut pas se charger ici : voici la vue 2D.')}
+  loading3=false;
+}
+function show2D(msg){T.mode='2d';$('#box3d').hidden=true;$('#box2d').hidden=false;if(msg)toast(msg);persist()}
+function show3D(){T.mode='3d';$('#box2d').hidden=true;$('#box3d').hidden=false;persist();if(!V3.on)start3D();else{V3.resize();sync3D()}}
+function buildBody(){
+  const G=[],V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
+  const ball=(p,r,sc=[1,1,1])=>{const g=new THREE.SphereGeometry(r,32,22);g.scale(...sc);g.translate(p.x,p.y,p.z);G.push(g)};
+  const limb=(a,b,r1,r2)=>{const dir=new THREE.Vector3().subVectors(a,b),h=dir.length();const g=new THREE.CylinderGeometry(r1,r2,h,32,8,true);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),dir.normalize()));g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);G.push(g);ball(a,r1);ball(b,r2)};
+  const prof=[[0,84],[11,85],[16,90],[17,96],[15.5,104],[13.8,110],[14.5,118],[16.5,127],[18,134],[17.5,140],[13,144.5],[6,146.5],[0,147]].map(([x,y])=>new THREE.Vector2(x,y));
+  const t=new THREE.LatheGeometry(prof,56);t.scale(1,1,.62);G.push(t);
+  ball(V(0,159,.5),9.2,[.86,1.13,1]);limb(V(0,151),V(0,142),5,5.8);
+  for(const s of[-1,1]){
+    ball(V(s*16,139),6.2,[1,1,.9]);ball(V(s*7,89,-3),8.5,[1,1,.85]);
+    limb(V(s*18.5,138),V(s*25,112),4.6,3.9);limb(V(s*25,112),V(s*30,88,1),3.9,2.8);ball(V(s*31.2,81.5,1.2),2.7,[.8,1.7,.75]);
+    limb(V(s*9,88),V(s*10,48,.5),8,5.4);limb(V(s*10,48,.5),V(s*10,8,-1),5.4,3.4);ball(V(s*10,3.5,3),3.6,[1,.8,2.6]);
+  }
+  const m=THREE.BufferGeometryUtils.mergeBufferGeometries(G,false);G.forEach(g=>g.dispose());return m;
+}
+function init3D(){
+  const box=$('#stage3d');let r;
+  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){show2D('La 3D n’est pas disponible sur cet appareil : voici la vue 2D.');return}
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.outputEncoding=THREE.sRGBEncoding;
+  box.innerHTML='';box.append(r.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,3000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x3a3a3a,.8));
+  const d1=new THREE.DirectionalLight(0xffffff,.7);d1.position.set(120,220,200);scene.add(d1);
+  const d2=new THREE.DirectionalLight(0xffffff,.35);d2.position.set(-150,120,-200);scene.add(d2);
+  const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.minDistance=30;ctl.maxDistance=450;
+  const mat=new THREE.MeshStandardMaterial({color:TONES[T.tone],roughness:.78,metalness:0});
+  const body=new THREE.Mesh(buildBody(),mat);scene.add(body);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(38,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.5}));disc.rotation.x=-Math.PI/2;disc.position.y=.05;scene.add(disc);
+  const dmat=new THREE.MeshStandardMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,roughness:.85,metalness:0,opacity:T.op/100});
+  Object.assign(V3,{on:true,r,scene,cam,ctl,body,mat,dmat,decal:null,tex:null,hit:T.hit3,move:false,visible:true});
+  V3.resize=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  const ro3=new ResizeObserver(V3.resize);ro3.observe(box);V3.resize();
+  const io3=new IntersectionObserver(es=>{for(const x of es)V3.visible=x.isIntersecting},{rootMargin:'200px'});io3.observe(box);
+  setCam(CAMS[T.cam3]?T.cam3:'bras',true);
+  const loop=()=>{if(V3.visible&&!$('#box3d').hidden){ctl.update();r.render(scene,cam)}requestAnimationFrame(loop)};loop();
+  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+  const hitAt=e=>{const b=r.domElement.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObject(body)[0];return h?{p:h.point.toArray().map(f),n:h.face.normal.toArray().map(f)}:null};
+  let down=null;
+  r.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};if(V3.move){const h=hitAt(e);if(h){ctl.enabled=false;V3.dragging=true;V3.hit=h;schedule()}}});
+  r.domElement.addEventListener('pointermove',e=>{if(!V3.dragging)return;const h=hitAt(e);if(h){V3.hit=h;schedule()}});
+  const up=e=>{if(V3.dragging){V3.dragging=false;ctl.enabled=true;T.hit3=V3.hit;persist()}else if(down&&e.type==='pointerup'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6){const h=hitAt(e);if(h){V3.hit=h;T.hit3=h;placeDecal();persist()}}down=null};
+  r.domElement.addEventListener('pointerup',up);r.domElement.addEventListener('pointercancel',up);
+  if(!V3.hit)defaultHit();
+  texKey='';sync3D();
+}
+function defaultHit(){const ray=new THREE.Raycaster(new THREE.Vector3(-27.6,100,80),new THREE.Vector3(0,0,-1)),h=ray.intersectObject(V3.body)[0];if(h)V3.hit={p:h.point.toArray().map(f),n:h.face.normal.toArray().map(f)}}
+function setCam(k,quiet){const c=CAMS[k];if(!c||!V3.on)return;V3.ctl.target.set(...c[1]);V3.cam.position.set(...c[2]);V3.ctl.update();T.cam3=k;if(!quiet)persist()}
+function schedule(){if(!dq)dq=requestAnimationFrame(()=>{dq=0;placeDecal()})}
+function cullBack(g,n){
+  const P=g.attributes.position.array,N=g.attributes.normal.array,U=g.attributes.uv.array,p=[],nn=[],u=[];
+  for(let i=0;i<P.length/9;i++){const j=i*9,d=(N[j]+N[j+3]+N[j+6])*n.x+(N[j+1]+N[j+4]+N[j+7])*n.y+(N[j+2]+N[j+5]+N[j+8])*n.z;if(d/3>-.15){for(let k=0;k<9;k++){p.push(P[j+k]);nn.push(N[j+k])}for(let k=0;k<6;k++)u.push(U[i*6+k])}}
+  const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(p,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.dispose();return o;
+}
+function placeDecal(){
+  if(!V3.on||!V3.hit||!V3.tex)return;
+  const p=new THREE.Vector3(...V3.hit.p),n=new THREE.Vector3(...V3.hit.n).normalize();
+  const o=new THREE.Object3D();o.position.copy(p);o.lookAt(p.clone().add(n));o.rotateZ(-T.rot*Math.PI/180);
+  const w=T.w,h=w*ratio(),g=cullBack(new THREE.DecalGeometry(V3.body,p,o.rotation,new THREE.Vector3(w,h,Math.max(w,h)*.9+4)),n);
+  if(V3.decal){V3.decal.geometry.dispose();V3.decal.geometry=g}else{V3.decal=new THREE.Mesh(g,V3.dmat);V3.scene.add(V3.decal)}
+  V3.dmat.opacity=T.op/100;
+}
+function flip3D(){if(!V3.tex)return;V3.tex.repeat.x=T.flip?-1:1;V3.tex.offset.x=T.flip?1:0;V3.tex.needsUpdate=true}
+async function updateTex(){
+  let url,tmp=null;
+  if(T.src==='img'&&img)url=img.url;
+  else{const s=srcItem();if(!s)return;if(s.img)url='/_blob/'+encodeURIComponent(s.img);else{tmp=URL.createObjectURL(new Blob([render(s.spec,'xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"')],{type:'image/svg+xml'}));url=tmp}}
+  const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  if(tmp)URL.revokeObjectURL(tmp);
+  const R=ratio(),c=document.createElement('canvas');c.width=R>1?Math.round(1024/R):1024;c.height=R>1?1024:Math.round(1024*R);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  if(V3.tex)V3.tex.dispose();
+  V3.tex=new THREE.CanvasTexture(c);V3.tex.encoding=THREE.sRGBEncoding;V3.tex.anisotropy=4;V3.tex.wrapS=THREE.RepeatWrapping;flip3D();
+  V3.dmat.map=V3.tex;V3.dmat.needsUpdate=true;
+}
+function sync3D(){
+  if(!V3.on)return;
+  const k=T.src+'|'+(T.src==='img'&&img?img.url.length:'')+'|'+(srcItem()?.img||'');
+  if(k!==texKey){texKey=k;updateTex().then(placeDecal).catch(()=>toast('Ce motif ne peut pas s’afficher en 3D'))}else schedule();
+}
+chips($('#cams'),Object.entries(CAMS).map(([k,v])=>[k,v[0]]),T.cam3,v=>setCam(v));
+$('#move3d').onclick=e=>{V3.move=!V3.move;e.currentTarget.setAttribute('aria-pressed',V3.move);$('#hint3d').textContent=V3.move?'Glisse ton doigt sur le corps pour déplacer le motif.':'Glisse pour tourner, pince ou molette pour zoomer, touche le corps pour poser le motif.'};
+$('#to2d').onclick=()=>show2D();
+$('#to3d').onclick=()=>show3D();
+if(T.mode==='2d')show2D();
+else{const io4=new IntersectionObserver(es=>{if(es[0].isIntersecting){io4.disconnect();start3D()}},{rootMargin:'800px'});io4.observe($('#box3d'))}
+$('#menu-btn').onclick=()=>{const n=$('#nav'),o=!n.classList.contains('open');n.classList.toggle('open',o);$('#menu-btn').setAttribute('aria-expanded',o);$('#menu-btn').textContent=o?'Fermer':'Menu'};
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a')&&$('#nav').classList.contains('open'))$('#menu-btn').click()});
+
+/* ====== Générateur ====== */
+const G=Object.assign({theme:'old',style:'mix',compo:'mix',motif:'auto',seed:1},ls.get('atelier.gen',{}));
+if(!TH[G.theme])G.theme='old';
+if(G.style!=='mix'&&!ST[G.style])G.style='mix';
+let vars=[],vi=0;
+function fillMotifs(){
+  const s=$('#g-motif');s.innerHTML='<option value="auto">Au hasard dans le thème</option>'+Object.entries(M).map(([k,v])=>`<option value="${k}">${v.n}${TH[G.theme].mo.includes(k)?'':' (hors thème)'}</option>`).join('');
+  s.value=G.motif;if(s.value!==G.motif){G.motif='auto';s.value='auto'}
+}
+function makeVars(){
+  const th=TH[G.theme],word=$('#g-word').value.trim();
+  const order=[...th.mo].sort(()=>rng(G.seed)()-.5);
+  vars=Array.from({length:6},(_,i)=>{const r=rng(G.seed*97+i*13+1);
+    const mo=G.motif==='auto'?order[i%order.length]:G.motif,others=th.mo.filter(x=>x!==mo);
+    const compo=G.compo==='mix'?pick(Object.keys(CO),r):G.compo,style=G.style==='mix'?pick(Object.keys(ST),r):G.style;
+    return {theme:G.theme,style,compo,motif:mo,motif2:pick(others.length?others:th.mo,r),word:word||pick(th.w,r),seed:G.seed*10+i};
+  });
+  vi=0;drawVars();ls.set('atelier.gen',G);
+}
+function drawVars(){
+  $('#vars').innerHTML=vars.map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===vi}" aria-label="Idée : ${esc(nomSpec(v))}">${render(v)}</button>`).join('');
+  drawBig();
+}
+function idea(sp){const c=CO[sp.compo].cm,z=c[1]<=10?['poignet','cheville','nuque','avant-bras']:c[1]<=14?['avant-bras','mollet','haut du bras','omoplate']:['cuisse','haut du dos','mollet','avant-bras'];const r=rng(sp.seed);const a=pick(z,r);let b=pick(z,r);if(b===a)b=z[(z.indexOf(a)+1)%z.length];return{cm:c,z:[a,b]}}
+function drawBig(){
+  const v=vars[vi];if(!v)return;const id=idea(v);
+  $('#big').innerHTML=`<div>${render(v)}</div><div><h3>${esc(nomSpec(v))}</h3><dl><dt>Thème</dt><dd>${TH[v.theme].n}</dd><dt>Style</dt><dd>${ST[v.style].n}</dd><dt>Composition</dt><dd>${CO[v.compo].n}${v.compo==='banniere'?' « '+esc(v.word)+' »':''}</dd><dt>Taille conseillée</dt><dd>${id.cm[0]} à ${id.cm[1]} cm</dd><dt>Zones idéales</dt><dd>${id.z[0]}, ${id.z[1]}</dd></dl>
+  ${ADMIN&&DB?`<div class="catrow"><select id="b-cat" aria-label="Catégorie du nouveau flash">${catSelect(catOf(v))}</select><button class="btn sm inv" type="button" id="b-add">Ajouter au catalogue</button></div>`:''}
+  <div class="btns"><button class="btn sm p" type="button" id="b-try">Essayer sur le mannequin</button><button class="btn sm" type="button" id="b-keep">Garder sur ma planche</button><button class="btn sm" type="button" id="b-svg">Copier le SVG</button></div></div>`;
+  $('#b-try').onclick=()=>{const i=keep(v,true);setSrc('p:'+i,true);$('#essayage').scrollIntoView()};
+  $('#b-keep').onclick=()=>keep(v);
+  $('#b-svg').onclick=()=>copy(render(v,'xmlns="http://www.w3.org/2000/svg" width="600" height="600"'),'SVG copié');
+  const ba=$('#b-add');if(ba)ba.onclick=async()=>{ba.disabled=true;if(await addRow({nom:nomSpec(v),cat:$('#b-cat').value,w:Math.round((id.cm[0]+id.cm[1])/2),dispo:true,spec:{...v}}))toast('Ajouté au catalogue');ba.disabled=false};
+}
+function keep(v,quiet){
+  let i=planche.findIndex(x=>JSON.stringify(x)===JSON.stringify(v));
+  if(i<0){planche.push({...v});i=planche.length-1;ls.set('atelier.planche',planche);drawPlanche();fillSrc();fillBookSel();if(!quiet)toast('Ajouté à ta planche')}else if(!quiet)toast('Déjà sur ta planche');
+  return i;
+}
+function drawPlanche(){
+  $('#pl-empty').hidden=planche.length>0;
+  $('#planche').innerHTML=planche.map((x,i)=>`<div><button class="use" type="button" data-i="${i}" aria-label="Essayer ${esc(nomSpec(x))}">${render(x)}</button><button class="x" type="button" data-del="${i}" aria-label="Retirer">×</button></div>`).join('');
+}
+$('#planche').onclick=e=>{const d=e.target.closest('[data-del]'),u=e.target.closest('.use');
+  if(d){const i=+d.dataset.del;planche.splice(i,1);ls.set('atelier.planche',planche);if(T.src.startsWith('p:')){const j=+T.src.slice(2);T.src=j===i?'c:'+catalogue()[0].id:j>i?'p:'+(j-1):T.src}drawPlanche();fillSrc();fillBookSel();drawTat();persist()}
+  else if(u){setSrc('p:'+u.dataset.i,true);$('#essayage').scrollIntoView()}};
+$('#vars').onclick=e=>{const b=e.target.closest('button');if(!b)return;vi=+b.dataset.i;for(const c of $('#vars').children)c.setAttribute('aria-pressed',c===b);drawBig()};
+chips($('#g-theme'),Object.entries(TH).map(([k,v])=>[k,v.n]),G.theme,v=>{G.theme=v;G.motif='auto';fillMotifs();makeVars()});
+const mix=[['mix','Au hasard']];
+chips($('#g-style'),[...mix,...Object.entries(ST).map(([k,v])=>[k,v.n])],G.style,v=>{G.style=v;makeVars()});
+chips($('#g-compo'),[...mix,...Object.entries(CO).map(([k,v])=>[k,v.n])],G.compo,v=>{G.compo=v;makeVars()});
+$('#g-motif').onchange=e=>{G.motif=e.target.value;makeVars()};
+$('#g-word').onchange=()=>makeVars();
+$('#g-go').onclick=()=>{G.seed=(G.seed%99991)+1;makeVars()};
+$('#g-rand').onclick=()=>{const r=rng(Date.now()%1e6);G.theme=pick(Object.keys(TH),r);G.style='mix';G.compo='mix';G.motif='auto';G.seed=Math.floor(r()*9e4)+1;
+  for(const[el,val]of[['#g-theme',G.theme],['#g-style','mix'],['#g-compo','mix']])for(const c of $(el).children)c.setAttribute('aria-pressed',c.dataset.v===val);fillMotifs();makeVars()};
+
+/* ====== Rendez-vous ====== */
+function fillBookSel(){
+  const s=$('#r-flash'),cur=s.value;
+  s.innerHTML='<option value="">Aucun pour l\'instant</option>'+`<optgroup label="Flashs">${catalogue().filter(x=>x.dispo).map(x=>`<option value="c:${esc(x.id)}">${esc(x.nom)}${x.cat?' · '+esc(x.cat):''}</option>`).join('')}</optgroup>`+(planche.length?`<optgroup label="Ma planche">${planche.map((x,i)=>`<option value="p:${i}">${esc(nomSpec(x))} · ${esc(descSpec(x))}</option>`).join('')}</optgroup>`:'')+(img?'<option value="img">Mon image importée</option>':'');
+  s.value=cur;
+}
+function fillBook(src,size){
+  fillBookSel();const s=$('#r-flash');s.value=src;if(s.value!==src)s.value='';
+  $('#r-type').value=src.startsWith('c:')?'Un flash du catalogue':src.startsWith('p:')?'Une idée du générateur':'Un projet sur mesure';
+  if(size)$('#r-size').value=size;
+  saveDraft();$('#rdv').scrollIntoView();toast('Motif ajouté à ta demande');
+}
+const FIELDS=['r-name','r-mail','r-insta','r-type','r-flash','r-zone','r-size','r-dispo','r-desc'];
+const saveDraft=()=>{const d={};for(const k of FIELDS)d[k]=$('#'+k).value;ls.set('atelier.rdv',d)};
+$('#form').addEventListener('input',saveDraft);
+$('#r-refs').onchange=e=>{const p=$('#r-prev');p.innerHTML='';for(const fl of[...e.target.files].slice(0,6)){const im=document.createElement('img');im.alt=fl.name;im.src=URL.createObjectURL(fl);p.append(im)}};
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=k=>$('#'+k).value.trim(),err=$('#r-err');
+  if(!v('r-name'))return err.textContent='Indique ton prénom.';
+  if(!/^\S+@\S+\.\S+$/.test(v('r-mail')))return err.textContent='Vérifie ton adresse e-mail.';
+  if(!$('#r-age').checked)return err.textContent='Le tatouage est réservé aux personnes majeures.';
+  err.textContent='';
+  const fs=$('#r-flash'),flash=fs.value?fs.options[fs.selectedIndex].text:'';
+  const nref=$('#r-refs').files.length;
+  const lines=[['Prénom',v('r-name')],['E-mail',v('r-mail')],['Instagram',v('r-insta')],['Projet',v('r-type')],['Flash ou idée',flash],['Zone',v('r-zone')],['Taille',v('r-size')],['Disponibilités',v('r-dispo')],['Description',v('r-desc')],['Images de référence',nref?nref+' (jointes au message)':'']].filter(x=>x[1]).map(([k,x])=>`${k} : ${x}`);
+  const txt=`Demande de rendez-vous tatouage\n\n${lines.join('\n')}\n\nJe confirme avoir 18 ans ou plus.`;
+  $('#res-text').textContent=txt;
+  const to=[CONFIG.email&&('par e-mail à '+CONFIG.email),CONFIG.instagram&&('en message privé sur Instagram ('+CONFIG.instagram+')')].filter(Boolean);
+  $('#res-to').textContent=to.length?to.join(' ou '):'par e-mail ou en message privé (coordonnées à venir)';
+  const ml=$('#res-mail');ml.hidden=!CONFIG.email;if(CONFIG.email)ml.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Demande de rendez-vous tatouage')}&body=${encodeURIComponent(txt)}`;
+  $('#result').hidden=false;$('#result').scrollIntoView({block:'nearest'});
+  $('#res-copy').onclick=()=>copy(txt,'Demande copiée');
+});
+
+/* ====== Démarrage ====== */
+fillMotifs();
+drawPlanche();
+makeVars();
+drawBody();view();syncCtl();
+redrawCatalogue();
+{const d=ls.get('atelier.rdv',{});for(const k of FIELDS)if(d[k]!=null)$('#'+k).value=d[k]}
+
+/* ====== Studio (vue cachée #studio) ====== */
+const readyCbs=[];let readyDone=false;
+const fireReady=()=>{if(readyDone)return;readyDone=true;readyCbs.splice(0).forEach(c=>{try{c()}catch(_){}})};
+window.__atelier={CONFIG,esc,toast,ls,getAdmin:()=>ADMIN,getDB:()=>DB,getAssets:()=>ASSETS,onReady:cb=>{readyDone?cb():readyCbs.push(cb)},
+  fillStudioBooking:(txt,size)=>{location.hash='#rdv';setTimeout(()=>{$('#r-type').value='Un projet sur mesure';$('#r-flash').value='';$('#r-desc').value=txt;$('#r-size').value=size;saveDraft();$('#rdv').scrollIntoView();toast('Ton projet est dans le formulaire')},80)}};
+let studioLoaded=false;
+function route(){
+  const on=location.hash==='#studio';$('main').hidden=on;$('#studio').hidden=!on;
+  if(on){scrollTo(0,0);if(!studioLoaded){studioLoaded=true;const sc=document.createElement('script');sc.src='studio.js';document.body.append(sc)}}
+  else if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}
+}
+addEventListener('hashchange',route);route();
+
+/* ====== Catalogue partagé : lecture pour tous, écriture pour l'artiste ====== */
+(async()=>{
+  const cl=window.claude;if(!cl||!cl.use){fireReady();return}
+  const [db,user,assets]=await Promise.all([cl.use('db').catch(()=>null),cl.use('user').catch(()=>null),cl.use('assets').catch(()=>null)]);
+  DB=db;ASSETS=assets;
+  if(!db){fireReady();return}
+  ADMIN=!!(user&&await user.canEdit().catch(()=>false));
+  if(ADMIN){$('#a-toggle').hidden=false;$('#studio-link').hidden=false;drawBig()}
+  fireReady();
+  db.doc('config/cats').onSnapshot(s=>{if(!s.metadata.fromCache)catsLive=true;const l=s.exists?s.data().list:null;CATS=Array.isArray(l)?l.map(String):null;redrawCatalogue()},()=>{});
+  db.collection('flashs').orderBy('t','desc').onSnapshot(s=>{ROWS=s.docs.map(d=>{const x=d.data();return{id:d.id,nom:String(x.nom||'Flash'),cat:String(x.cat||''),w:+x.w||10,dispo:x.dispo!==false,img:x.img?String(x.img):'',ratio:+x.ratio||1,spec:x.spec&&M[x.spec.motif]?x.spec:null}}).filter(x=>x.img||x.spec);redrawCatalogue()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

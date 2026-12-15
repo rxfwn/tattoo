@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "note": "Ajoute un fichier SVG dans le bon dossier puis une ligne ici. Classes reconnues : f (couleur principale), f2 (couleur secondaire), k (noir), w (blanc), l (trait), s (ombre), h (reflet).",
+ "bases": [
+  {
+   "id": "d-classique",
+   "name": "Mousqueton classique",
+   "file": "bases/d-classique.svg",
+   "width": 170,
+   "attach": [
+    70,
+    130,
+    238
+   ]
+  },
+  {
+   "id": "etoile",
+   "name": "Mousqueton étoile",
+   "file": "bases/etoile.svg",
+   "width": 190,
+   "attach": [
+    52,
+    148,
+    196
+   ]
+  },
+  {
+   "id": "coeur",
+   "name": "Mousqueton cœur",
+   "file": "bases/coeur.svg",
+   "width": 190,
+   "attach": [
+    92,
+    128,
+    206
+   ]
+  },
+  {
+   "id": "epingle",
+   "name": "Épingle à nourrice géante",
+   "file": "bases/epingle.svg",
+   "width": 320,
+   "attach": [
+    52,
+    200,
+    90
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "id": "ovales",
+   "name": "Maillons ovales",
+   "files": [
+    "chains/maillons-ovales.svg",
+    "chains/maillons-ovales-profil.svg"
+   ],
+   "step": 20,
+   "width": 9
+  },
+  {
+   "id": "billes",
+   "name": "Chaîne à billes",
+   "files": [
+    "chains/billes.svg"
+   ],
+   "step": 12,
+   "width": 9
+  },
+  {
+   "id": "perles",
+   "name": "Fil de perles",
+   "files": [
+    "chains/perle-ronde.svg",
+    "chains/perle-etoile.svg"
+   ],
+   "step": 15,
+   "width": 11
+  }
+ ],
+ "charms": [
+  {
+   "id": "crane-cartoon",
+   "name": "Crâne cartoon",
+   "category": "pop-culture",
+   "file": "charms/pop-culture/crane-cartoon.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "cle-vintage",
+   "name": "Clé vintage",
+   "category": "objets",
+   "file": "charms/objets/cle-vintage.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "coeur-fleche",
+   "name": "Cœur fléché",
+   "category": "symboles",
+   "file": "charms/symboles/coeur-fleche.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "etoile-filante",
+   "name": "Étoile filante",
+   "category": "symboles",
+   "file": "charms/symboles/etoile-filante.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "oeil-mystique",
+   "name": "Œil mystique",
+   "category": "symboles",
+   "file": "charms/symboles/oeil-mystique.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "pomme-croquee",
+   "name": "Pomme croquée",
+   "category": "objets",
+   "file": "charms/objets/pomme-croquee.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "glace-cornet",
+   "name": "Glace cornet",
+   "category": "objets",
+   "file": "charms/objets/glace-cornet.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "fleur-retro",
+   "name": "Fleur rétro",
+   "category": "pop-culture",
+   "file": "charms/pop-culture/fleur-retro.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "eclair",
+   "name": "Éclair",
+   "category": "symboles",
+   "file": "charms/symboles/eclair.svg",
+   "hook": [
+    50,
+    1
+   ]
+  },
+  {
+   "id": "fantome",
+   "name": "Petit fantôme",
+   "category": "pop-culture",
+   "file": "charms/pop-culture/fantome.svg",
+   "hook": [
+    50,
+    1
+   ]
+  }
+ ],
+ "sparkles": [
+  {
+   "id": "etincelle-4",
+   "name": "Étincelle",
+   "category": "sparkles",
+   "file": "charms/sparkles/etincelle-4.svg"
+  },
+  {
+   "id": "etincelle-8",
+   "name": "Étincelle double",
+   "category": "sparkles",
+   "file": "charms/sparkles/etincelle-8.svg"
+  },
+  {
+   "id": "eclat-rayons",
+   "name": "Éclat",
+   "category": "sparkles",
+   "file": "charms/sparkles/eclat-rayons.svg"
+  },
+  {
+   "id": "trio-etoiles",
+   "name": "Trio d’étoiles",
+   "category": "sparkles",
+   "file": "charms/sparkles/trio-etoiles.svg"
+  }
+ ]
+}
