@@ -18,13 +18,14 @@ const PALETTES={
   kawaii:{n:'Pastel kawaii',base:'#f6b7d2',chain:'#cbb5f4',f2:'#ff8fb8',charms:['#ffd1e8','#bde7ff','#fff1a8','#c9f2d0','#e2ccff']},
   chrome:{n:'Chrome Y2K',base:'#c4c8d0',chain:'#a9aeb8',f2:'#8fd3ff',charms:['#d9dde4','#8fd3ff','#c0c4cc','#ff9de2']}
 };
-const MODES={outline:'Outline',flat:'Flat',gradient:'Chrome / résine',sticker:'Sticker'};
+const MODES={sticker:'Sticker',dotwork:'Dotwork',chrome:'Métal / chrome',outline:'Contour simple'};
 const SW={fin:1.2,moyen:2.2,bold:3.6};
 const LEN={court:26,moyen:62,long:108};
 const BGS={papier:'Papier grainé',blanc:'Blanc',transparent:'Transparent',peau:'Peau'};
 const W=400,H=560;
 
-const S=Object.assign({base:'coeur',items:[],mode:'flat',sw:'moyen',color:true,palette:'signature',bg:'papier',cm:12,baseColor:null,sel:null,tab:'composer',cat:'pop-culture',seq:1},ls.get('atelier.studio',{}));
+const S=Object.assign({base:'coeur',items:[],mode:'sticker',sw:'moyen',color:false,palette:'signature',bg:'papier',cm:12,baseColor:null,sel:null,tab:'composer',cat:'pop-culture',seq:1},ls.get('atelier.studio',{}));
+if(!MODES[S.mode])S.mode='sticker';
 const save=()=>ls.set('atelier.studio',S);
 
 /* ---------- chargement des SVG ---------- */
@@ -98,34 +99,47 @@ function layout(){
   return{b,bs,bx,by,anchors};
 }
 function itemArt(it){if(it.kind==='letters')return letters(it);if(it.kind==='sparkle')return REG.sparkles[it.ref];return REG.charms[it.ref]}
+const rngS=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const spark4=(x,y,r)=>`M${f(x)} ${f(y-r)}Q${f(x+r*.12)} ${f(y-r*.12)} ${f(x+r)} ${f(y)}Q${f(x+r*.12)} ${f(y+r*.12)} ${f(x)} ${f(y+r)}Q${f(x-r*.12)} ${f(y+r*.12)} ${f(x-r)} ${f(y)}Q${f(x-r*.12)} ${f(y-r*.12)} ${f(x)} ${f(y-r)}Z`;
 function build(o={}){
   const L=layout();if(!L)return'';
   const mode=o.mode||S.mode,P=pal(),sw=SW[S.sw],bg=o.bg??S.bg,defs=[],css=[],out=[];
   const scope='#cbx ';
   css.push(`${scope}.l{fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round}`,`${scope}.f,${scope}.f2,${scope}.k,${scope}.w{stroke:#000;stroke-linejoin:round;stroke-linecap:round}`,`${scope}.k{fill:#111}`,`${scope}.w{fill:#fff}`,`${scope}.t{fill:#111;stroke:none}`);
   if(mode==='outline')css.push(`${scope}.f,${scope}.f2{fill:#fff}`,`${scope}.s,${scope}.h{display:none}`,`${scope}.k{fill:#000}`,`${scope}.t{fill:#000}`);
-  else if(mode==='gradient')css.push(`${scope}.s{fill:#000;fill-opacity:.2;stroke:none}`,`${scope}.h{fill:#fff;fill-opacity:.92;stroke:none}`);
-  else css.push(`${scope}.s{fill:#000;fill-opacity:.25;stroke:none}`,`${scope}.h{fill:#fff;fill-opacity:.8;stroke:none}`);
-  const fx=mode==='flat'?'fx-flat':mode==='sticker'?'fx-sticker':mode==='gradient'?'fx-soft':'';
-  defs.push(`<filter id="fx-flat" x="-30%" y="-30%" width="160%" height="160%"><feOffset in="SourceAlpha" dx="4" dy="5" result="o"/><feFlood flood-color="#000" flood-opacity=".28"/><feComposite in2="o" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`,
-    `<filter id="fx-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dx="2" dy="5" result="b"/><feFlood flood-color="#000" flood-opacity=".3"/><feComposite in2="b" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`,
-    `<filter id="fx-sticker" x="-40%" y="-40%" width="180%" height="180%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="wb"/><feOffset in="d" dx="2" dy="4" result="od"/><feGaussianBlur in="od" stdDeviation="2" result="bd"/><feFlood flood-color="#000" flood-opacity=".3"/><feComposite in2="bd" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="wb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`,
+  else if(mode==='dotwork')css.push(`${scope}.h{fill:#fff;stroke:none}`,`${scope}.k{fill:#111}`);
+  else css.push(`${scope}.s{fill:#000;fill-opacity:.22;stroke:none}`,`${scope}.h{fill:#fff;fill-opacity:.95;stroke:none}`);
+  const fx=mode==='sticker'?'fx-sticker':mode==='chrome'?'fx-soft':'';
+  defs.push(`<filter id="fx-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/><feOffset dx="2" dy="4" result="b"/><feFlood flood-color="#000" flood-opacity=".22"/><feComposite in2="b" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`,
+    `<filter id="fx-sticker" x="-40%" y="-40%" width="180%" height="180%"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="wb"/><feMorphology in="SourceAlpha" operator="dilate" radius="7.6" result="d2"/><feFlood flood-color="#c9c4ba"/><feComposite in2="d2" operator="in" result="edge"/><feOffset in="d" dx="2" dy="4" result="od"/><feGaussianBlur in="od" stdDeviation="2.5" result="bd"/><feFlood flood-color="#000" flood-opacity=".22"/><feComposite in2="bd" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="edge"/><feMergeNode in="wb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`,
     `<filter id="fx-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .14 0"/></filter>`);
+  /* motif de points pour le dotwork : semé une fois, dense ou léger */
+  const dots=(id,scale,dens,ink,paper)=>{const t=f(9/scale),r=rngS(id.length*97+dens*13);let c='';const n=Math.round(dens);
+    for(let k=0;k<n;k++)c+=`<circle cx="${f(r()*t)}" cy="${f(r()*t)}" r="${f((.45+r()*.35)/scale)}"/>`;
+    return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${t}" height="${t}"><rect width="${t}" height="${t}" fill="${paper}"/><g fill="${ink}">${c}</g></pattern>`};
   const paint=(gid,c1,c2,scale)=>{
     const a=col(c1),b2=col(c2),w=f(sw/scale);
-    css.push(`${scope}#${gid} *{stroke-width:${mode==='gradient'?f(w*.65):w}}`);
+    css.push(`${scope}#${gid} *{stroke-width:${mode==='chrome'||mode==='sticker'?f(w*.8):w}}`);
     if(mode==='outline')return;
-    if(mode==='gradient'){
-      defs.push(`<linearGradient id="${gid}-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(a,'#fff',.65)}"/><stop offset=".45" stop-color="${a}"/><stop offset="1" stop-color="${mix(a,'#000',.45)}"/></linearGradient><linearGradient id="${gid}-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(b2,'#fff',.65)}"/><stop offset=".45" stop-color="${b2}"/><stop offset="1" stop-color="${mix(b2,'#000',.45)}"/></linearGradient>`);
-      css.push(`${scope}#${gid} .f{fill:url(#${gid}-g1);stroke:${mix(a,'#000',.6)}}`,`${scope}#${gid} .f2{fill:url(#${gid}-g2);stroke:${mix(b2,'#000',.6)}}`);
-    }else css.push(`${scope}#${gid} .f{fill:${a}}`,`${scope}#${gid} .f2{fill:${b2}}`);
-    if(mode!=='outline'&&hex(a).reduce((x,y)=>x+y)<120)css.push(`${scope}#${gid} .t{fill:#fff}`);
+    if(mode==='dotwork'){
+      const ink=S.color?mix(a,'#000',.55):'#111',paper=S.color?mix(a,'#fff',.82):'#fbfaf6';
+      defs.push(dots(gid+'-d1',scale,16,ink,paper),dots(gid+'-d2',scale,30,ink,S.color?mix(b2,'#fff',.7):'#f1efe9'),dots(gid+'-d3',scale,46,ink,'none'));
+      css.push(`${scope}#${gid} .f{fill:url(#${gid}-d1)}`,`${scope}#${gid} .f2{fill:url(#${gid}-d2)}`,`${scope}#${gid} .s{fill:url(#${gid}-d3);stroke:none}`);
+    }else{
+      /* métal : bandes claires et sombres comme un reflet chromé */
+      const m=S.color?a:'#9a9da3',m2=S.color?b2:'#7d8087';
+      defs.push(`<linearGradient id="${gid}-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(m,'#fff',.85)}"/><stop offset=".22" stop-color="${mix(m,'#fff',.35)}"/><stop offset=".4" stop-color="${mix(m,'#000',.35)}"/><stop offset=".55" stop-color="${mix(m,'#fff',.7)}"/><stop offset=".78" stop-color="${m}"/><stop offset="1" stop-color="${mix(m,'#000',.55)}"/></linearGradient><linearGradient id="${gid}-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(m2,'#fff',.8)}"/><stop offset=".35" stop-color="${mix(m2,'#000',.3)}"/><stop offset=".6" stop-color="${mix(m2,'#fff',.6)}"/><stop offset="1" stop-color="${mix(m2,'#000',.5)}"/></linearGradient>`);
+      css.push(`${scope}#${gid} .f{fill:url(#${gid}-g1);stroke:#141414}`,`${scope}#${gid} .f2{fill:url(#${gid}-g2);stroke:#141414}`);
+    }
+    if(S.color&&hex(a).reduce((x,y)=>x+y)<120)css.push(`${scope}#${gid} .t{fill:#fff}`);
   };
   const art=(e,x)=>`<g transform="${x}">${e.body}</g>`;
   // base
   const b=L.b,bc=S.baseColor||P.base;
   paint('base',bc,P.f2,L.bs);
   out.push({z:-1e3,s:`<g id="base" data-id="base"${fx?` filter="url(#${fx})"`:''}>${art(b,`translate(${f(L.bx)} ${L.by}) scale(${f(L.bs)}) translate(${-b.vb[0]} ${-b.vb[1]})`)}</g>`});
+  if(mode==='sticker'&&!o.clean){const bw=b.width,bh=b.vb[3]*L.bs,tx=L.bx+bw*.82,ty=L.by+bh*.06;
+    out.push({z:1e4,s:`<g pointer-events="none"><rect x="${f(tx-26)}" y="${f(ty-9)}" width="52" height="18" fill="#fff" fill-opacity=".55" stroke="#b9b4aa" stroke-width=".8" transform="rotate(38 ${f(tx)} ${f(ty)})"/><path d="${spark4(L.bx-14,L.by+bh*.35,9)}${spark4(L.bx+bw+16,L.by+bh*.7,7)}" fill="#111"/></g>`})}
   // éléments
   const hang=S.items.filter(i=>i.kind!=='sparkle');
   S.items.forEach((it,idx)=>{

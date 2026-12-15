@@ -36,14 +36,14 @@
    ]
   },
   {
-   "id": "epingle",
-   "name": "Épingle à nourrice",
-   "file": "bases/epingle.svg",
-   "width": 100,
+   "id": "triangle",
+   "name": "Triangle",
+   "file": "bases/triangle.svg",
+   "width": 180,
    "attach": [
-    42,
-    74,
-    262
+    86,
+    114,
+    214
    ]
   },
   {
@@ -59,13 +59,24 @@
   },
   {
    "id": "anneau",
-   "name": "Anneau porte-clés",
+   "name": "Anneau trois anneaux",
    "file": "bases/anneau.svg",
    "width": 190,
    "attach": [
-    90,
-    110,
-    187
+    84,
+    116,
+    201
+   ]
+  },
+  {
+   "id": "epingle",
+   "name": "Épingle à nourrice",
+   "file": "bases/epingle.svg",
+   "width": 100,
+   "attach": [
+    42,
+    74,
+    262
    ]
   }
  ],
