@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portfolio tatouage</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Site de tatoueur en noir et blanc, style moderne et maximaliste : galerie de réalisations, catalogue de flashs classés par catégories avec un espace artiste pour ajouter, créer et trier ses flashs, mannequin pour essayer un motif sur le corps à la bonne taille en centimètres, générateur de flashs par thème, style et composition, et formulaire de demande de rendez-vous. Grandes lettres condensées, bandeau défilant, collages de flashs. Aussi appelé portfolio tattoo, flash sheet, essayage de tatouage virtuel.">
+<meta name="claude:search" content="Site de tatoueur, style street maximaliste noir, béton et bleu électrique avec stickers et graffiti : galerie de réalisations, catalogue de flashs classés par catégories avec un espace artiste pour ajouter, créer et trier ses flashs, mannequin pour essayer un motif sur le corps à la bonne taille en centimètres, modèle 3D réaliste, et formulaire de demande de rendez-vous. Grandes lettres condensées, bandeau défilant, collages de flashs. Aussi appelé portfolio tattoo, flash sheet, essayage de tatouage virtuel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--k:#0b0b0b;--k2:#161616;--w:#f4f4f1;--g:#8d8d8a;--gl:#c9c9c5;--line:#2c2c2c;--acc:#ff3d1f}
+:root{color-scheme:dark;--k:#0b0b0b;--k2:#161616;--w:#f4f4f1;--g:#8d8d8a;--gl:#c9c9c5;--line:#2c2c2c;--acc:#1f3dff;--hot:#ff4b1f;--con:#e4e6e9}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
@@ -131,25 +131,6 @@ dialog .bar{display:flex;gap:10px;align-items:center;justify-content:space-betwe
 .tones{display:flex;gap:10px;flex-wrap:wrap}
 .tones button{width:44px;height:44px;border-radius:50%;border:2px solid #bbb;cursor:pointer}
 .tones button[aria-pressed=true]{outline:3px solid var(--k);outline-offset:2px}
-.gen{display:grid;gap:28px}
-@media(min-width:960px){.gen{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
-.gen fieldset{border:0;padding:0;margin:0 0 18px}
-.gen legend{font-weight:700;font-size:14px;margin-bottom:8px;padding:0}
-.vars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.vars button{all:unset;cursor:pointer;background:var(--w);border:3px solid var(--w);border-radius:6px;padding:4px}
-.vars button[aria-pressed=true]{border-color:var(--acc)}
-.vars button:focus-visible{outline:3px solid var(--acc)}
-.vars svg{display:block;width:100%;height:auto}
-.big{display:grid;gap:18px;margin-top:14px;background:var(--w);color:var(--k);border-radius:6px;padding:18px}
-@media(min-width:560px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.big svg{width:100%;height:auto;display:block}
-.big dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 14px;font-size:15px}
-.big dt{color:#5c5c59}.big dd{margin:0;font-weight:600}
-.big select{background:#fff;color:var(--k);border-color:#d3d3cf}
-.planche{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px}
-.planche div{position:relative;background:var(--w);border-radius:6px;padding:4px}
-.planche button.x{position:absolute;top:2px;right:2px;width:32px;height:32px;border-radius:50%;border:0;background:var(--k);color:var(--w);cursor:pointer;font-size:16px}
-.planche button.use{all:unset;cursor:pointer;display:block}
 .steps{display:flex;flex-wrap:wrap;gap:6px 0;margin:8px 0 28px;font:900 clamp(22px,4vw,52px)/1 Archivo,"Arial Black",sans-serif;font-stretch:125%;text-transform:uppercase}
 .steps span{display:inline-flex;align-items:center}
 .steps span+span::before{content:"→";font-family:Archivo,sans-serif;font-weight:300;margin:0 .3em;color:var(--g)}
@@ -219,30 +200,113 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betw
  .fl .btns{flex-direction:column;gap:6px}
  #stage3d,#stage{height:64vh}
  .stagebar .chip{min-height:40px;padding:4px 11px;font-size:13px}
- .vars{gap:6px}
  .steps span+span::before{margin:0 .2em}
  .head{padding-bottom:14px;margin-bottom:20px}
  .hint{display:none}
  .fl .meta{line-height:1.9}
 }
+
+/* ===== DA street : béton, bleu électrique, stickers, graffiti ===== */
+.w{background:var(--con) url(assets/da/beton.svg) 0 0/420px 420px;color:var(--k)}
+.w input,.w select,.w textarea{border-color:#0b0b0b}
+.chip[aria-pressed=true],.w .chip[aria-pressed=true],.stagebar .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.w .chip{border-color:#0b0b0b}
+header nav a.cta{background:var(--acc);color:#fff}
+header nav a.cta::after,a.btn.p::after{content:"↗";font-weight:900;margin-left:2px}
+.btn{border-radius:12px;text-transform:uppercase;font-stretch:112%;letter-spacing:.01em}
+.btn.p{box-shadow:4px 4px 0 var(--k)}
+.w .btn.p{box-shadow:4px 4px 0 var(--k)}
+.btn.p:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--k)}
+.head{position:relative;border-bottom-width:3px}
+.head h2{position:relative;z-index:0}
+.head h2::before{content:"";position:absolute;z-index:-1;left:-3%;right:-14%;top:38%;height:85%;background:url(assets/da/swoosh.svg) center/100% 100% no-repeat;pointer-events:none}
+#flashs .head h2::before{background-image:url(assets/da/circle.svg);top:-18%;height:140%;left:-8%;right:-10%}
+#essayage .head h2::before{background-image:url(assets/da/swoosh.svg);transform:scaleX(-1)}
+.blue .head h2::before{background-image:url(assets/da/swoosh-noir.svg)}
+.spark{position:absolute;width:44px;height:44px;background:url(assets/da/sparkle.svg) center/contain no-repeat;pointer-events:none}
+.spark.b{background-image:url(assets/da/sparkle-bleu.svg)}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 auto auto 0;width:min(560px,70vw);height:560px;background:url(assets/da/fissures.svg) 0 0/contain no-repeat;pointer-events:none;opacity:.8}
+.hero .wrap{position:relative}
+.hero .kicker{color:#2a2a2a;border-color:#0b0b0b;text-transform:uppercase;font-size:13px;letter-spacing:.06em}
+.hero h1{position:relative;z-index:0;font-size:clamp(46px,12vw,176px)}
+.hero h1 .o{-webkit-text-stroke:2.5px var(--k)}
+.hero h1::after{content:"";position:absolute;z-index:1;left:12%;top:-6%;width:min(980px,86%);height:118%;background:url(assets/da/loop.svg) center/100% 100% no-repeat;mix-blend-mode:multiply;pointer-events:none}
+.hero h1::before{content:"";position:absolute;z-index:-1;right:2%;top:10%;width:min(620px,52%);height:90%;background:url(assets/da/tag-noir.svg) center/100% 100% no-repeat;opacity:.16;pointer-events:none}
+.hero .stats div{color:#3a3a3a}
+.hero .stats b{color:var(--k)}
+.hero .note{color:#4a4a47}
+.tile{border:3px solid var(--k);border-radius:20px;padding:12px;box-shadow:0 0 0 5px #fff,8px 12px 0 5px #0b0b0b33}
+.sticker{width:132px;height:132px;border-radius:0;background:url(assets/da/burst.svg) center/contain no-repeat;color:#fff;font-size:20px}
+.pill{position:absolute;z-index:4;background:var(--k);color:#fff;border:3px solid #fff;outline:3px solid var(--k);border-radius:999px;padding:8px 16px;font:900 15px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;white-space:nowrap}
+.pill.b{background:var(--acc)}
+.pill.h{background:var(--hot)}
+/* marquee bleu */
+.marquee{background:var(--acc);color:#fff;border-block:3px solid var(--k);transform:rotate(-1.2deg);margin:18px -2vw;position:relative;z-index:2}
+.marquee i{-webkit-text-stroke:1.5px #fff}
+/* flashs : cartes stickers */
+#flashs{background:var(--k) radial-gradient(circle at 85% 0,#1f3dff33,transparent 45%)}
+.fl{border-radius:18px;border:3px solid var(--k);box-shadow:0 0 0 4px #fff;transition:transform .15s}
+.fl:not(.edit):hover{transform:rotate(-1.2deg) scale(1.02)}
+.fl:nth-child(4n+2):not(.edit){transform:rotate(.8deg)}
+.fl:nth-child(4n+3):not(.edit){transform:rotate(-.6deg)}
+.fl h3{font-size:24px}
+.fl .tag{border-radius:6px}
+.fl .tag.on{background:var(--acc);border-color:var(--acc);color:#fff}
+/* réalisations */
+.gal button{border-radius:14px;border:3px solid var(--k)}
+.gal .cap span{background:var(--acc);color:#fff}
+/* essayage */
+.stagebox{border-radius:20px;border:3px solid var(--k);background:radial-gradient(ellipse at 50% 35%,#24262b,#0b0b0b 70%);overflow:hidden}
+.readout b{color:var(--k)}
+.readout{border-bottom-width:3px}
+/* rendez-vous bleu */
+.blue{background:var(--acc);color:#fff}
+.blue .head{border-color:#fff}
+.blue input,.blue select,.blue textarea{background:#fff;color:var(--k);border-color:var(--k)}
+.blue .note{color:#dfe4ff}
+.blue .btn.p{background:var(--k);border-color:var(--k);box-shadow:4px 4px 0 #fff}
+.blue .steps .o{-webkit-text-stroke:1.5px #fff}
+.blue .steps span+span::before{color:#fff}
+.blue .stepsx{color:#e8ebff}
+.blue .chip{border-color:#fff}
+.blue input[type=checkbox]{accent-color:var(--k)}
+.blue #r-err{color:#fff!important;font-weight:700}
+.info{border:3px solid #fff;border-radius:18px;transform:rotate(1deg)}
+footer{position:relative}
+footer .big-name{position:relative;z-index:0}
+footer .big-name::after{content:"";position:absolute;left:30%;top:-20%;width:60%;height:150%;background:url(assets/da/loop.svg) center/100% 100% no-repeat;z-index:-1;opacity:.9}
+@media(max-width:760px){
+ .hero h1::after{left:0;width:100%}
+ .sticker{width:96px;height:96px;font-size:15px}
+ .pill{font-size:12px;padding:6px 12px}
+ .marquee{margin:12px -4vw}
+ .fl{box-shadow:0 0 0 3px #fff}
+}
+@media (prefers-reduced-motion:reduce){.fl{transition:none}}
+.fl .im{position:relative}
+.fl .im img{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero .kicker span+span{display:none}.hero>.wrap>.spark.b{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" id="logo">Atelier Vermillon</a>
   <nav class="scroll" aria-label="Sections" id="nav">
-    <a href="#realisations">Réalisations</a><a href="#flashs">Flashs</a><a href="#essayage">Essayage</a><a href="#generateur">Générateur</a><a class="cta" href="#rdv">Rendez-vous</a>
+    <a href="#realisations">Réalisations</a><a href="#flashs">Flashs</a><a href="#essayage">Essayage</a><a class="cta" href="#rdv">Rendez-vous</a>
   </nav>
   <button class="btn sm menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </div></header>
 
 <main id="top">
-<section class="band hero"><div class="wrap">
-  <div class="kicker"><span>Tatouage noir et blanc</span><span>Flashs · projets sur mesure · sur rendez-vous</span></div>
+<section class="band hero w"><div class="wrap">
+  <span class="spark" style="right:3%;top:2%"></span><span class="spark b" style="left:44%;top:36%;width:30px;height:30px"></span>
+  <div class="kicker"><span>Tatouage · flashs · sur mesure</span><span>Flashs · projets sur mesure · sur rendez-vous</span></div>
   <h1 id="h-name"><b>Atelier</b><b class="o">Vermillon</b></h1>
   <div class="hgrid">
     <div>
-      <p class="lead">Fine line, blackwork, dotwork et bold. Choisis un flash, essaie-le sur le mannequin à la bonne taille, puis envoie ta demande.</p>
+      <p class="lead">Linework, blackwork, manga, lettrage. Choisis un flash, essaie-le sur le mannequin à la bonne taille, puis envoie ta demande.</p>
       <div class="btns"><a class="btn p" href="#rdv">Demander un rendez-vous</a><a class="btn" href="#essayage">Essayer un flash</a></div>
       <div class="stats"><div><b id="n-flash">0</b>flashs au catalogue</div><div><b id="n-dispo">0</b>encore dispo</div><div><b id="n-cat">0</b>catégories</div></div>
       <p class="note" style="margin-top:16px">Nom, textes et visuels d'exemple, à remplacer par les tiens.</p>
@@ -276,7 +340,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betw
       </div>
       <div class="field"><label for="a-files">Images</label><input id="a-files" type="file" multiple accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif"></div>
       <p class="note" id="a-status" role="status" style="margin:0 0 10px"></p>
-      <p style="margin:0">Pour <b>créer</b> un flash, passe par le <a href="#generateur">générateur</a> : chaque idée peut être ajoutée au catalogue dans la catégorie de ton choix.</p>
+      <p style="margin:0">Pour <b>créer</b> un flash mousqueton, passe par le <a href="#studio">Studio</a>.</p>
     </div>
     <div>
       <h3>Catégories</h3>
@@ -295,7 +359,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betw
   <div class="try">
     <div class="stagebox" id="box3d">
       <div id="stage3d"><p class="load" id="load3d">Chargement du mannequin 3D…</p></div>
-      <div class="stagebar"><div class="chips" id="cams"></div><div class="chips"><button type="button" class="chip" id="move3d" aria-pressed="false">Déplacer le motif</button><button type="button" class="chip" id="to2d">Vue 2D</button></div></div>
+      <div class="stagebar"><div class="chips" id="cams"></div><div class="chips"><span class="chips" id="body3"></span><button type="button" class="chip" id="move3d" aria-pressed="false">Déplacer le motif</button><button type="button" class="chip" id="to2d">Vue 2D</button></div></div>
       <p class="hint" id="hint3d">Glisse pour tourner, pince ou molette pour zoomer, touche le corps pour poser le motif.</p>
     </div>
     <div class="stagebox" id="box2d" hidden>
@@ -322,30 +386,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betw
   </div>
 </div></section>
 
-<section class="band" id="generateur"><div class="wrap">
-  <div class="head"><h2>Générateur</h2><p class="lead">Croise un thème, un style et une composition pour faire naître des idées de flashs.</p></div>
-  <div class="gen">
-    <div>
-      <fieldset><legend>Thème</legend><div class="chips" id="g-theme"></div></fieldset>
-      <fieldset><legend>Style</legend><div class="chips" id="g-style"></div></fieldset>
-      <fieldset><legend>Composition</legend><div class="chips" id="g-compo"></div></fieldset>
-      <div class="two">
-        <div class="field"><label for="g-motif">Motif principal</label><select id="g-motif"></select></div>
-        <div class="field"><label for="g-word">Mot pour la bannière</label><input id="g-word" maxlength="16" placeholder="Au hasard si vide"></div>
-      </div>
-      <div class="btns"><button class="btn p" id="g-go" type="button">Générer 6 idées</button><button class="btn" id="g-rand" type="button">Surprends-moi</button></div>
-      <h3 style="margin-top:32px">Ma planche</h3>
-      <p class="note" id="pl-empty" style="margin:0">Aucune idée gardée pour l'instant. Elles restent enregistrées sur cet appareil.</p>
-      <div class="planche" id="planche"></div>
-    </div>
-    <div>
-      <div class="vars" id="vars"></div>
-      <div class="big" id="big"></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="band w" id="rdv"><div class="wrap">
+<section class="band blue" id="rdv"><div class="wrap">
   <div class="head"><h2>Rendez-vous</h2><p class="lead">Remplis ta demande : elle se met en forme toute seule, tu n'as plus qu'à l'envoyer.</p></div>
   <div class="steps" aria-label="Étapes"><span>Demande</span><span class="o">Échange</span><span>Acompte</span><span class="o">Séance</span><span>Soins</span></div>
   <div class="stepsx"><div><b>Demande.</b> Ton idée, la zone, la taille, tes disponibilités.</div><div><b>Échange.</b> On ajuste le dessin et je t'envoie un devis.</div><div><b>Acompte.</b> Il bloque la date et le temps de dessin.</div><div><b>Séance et soins.</b> Arrive reposé·e et après avoir mangé ; je te donne les consignes de cicatrisation.</div></div>
@@ -355,8 +396,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betw
         <div class="field"><label for="r-name">Prénom</label><input id="r-name" autocomplete="given-name" required></div>
         <div class="field"><label for="r-mail">E-mail</label><input id="r-mail" type="email" autocomplete="email" required></div>
         <div class="field"><label for="r-insta">Instagram (facultatif)</label><input id="r-insta" placeholder="@ton.compte"></div>
-        <div class="field"><label for="r-type">Type de projet</label><select id="r-type"><option>Un flash du catalogue</option><option>Une idée du générateur</option><option>Un projet sur mesure</option><option>Un recouvrement</option><option>Une retouche</option></select></div>
-        <div class="field"><label for="r-flash">Flash ou idée choisie</label><select id="r-flash"></select></div>
+        <div class="field"><label for="r-type">Type de projet</label><select id="r-type"><option>Un flash du catalogue</option><option>Un projet sur mesure</option><option>Un recouvrement</option><option>Une retouche</option></select></div>
+        <div class="field"><label for="r-flash">Flash choisi</label><select id="r-flash"></select></div>
         <div class="field"><label for="r-zone">Zone du corps</label><select id="r-zone"><option value="">Choisir</option><option>Avant-bras</option><option>Haut du bras</option><option>Poignet</option><option>Main</option><option>Épaule</option><option>Clavicule</option><option>Poitrine</option><option>Côtes</option><option>Ventre</option><option>Dos</option><option>Omoplate</option><option>Nuque</option><option>Cuisse</option><option>Mollet</option><option>Cheville</option><option>Autre</option></select></div>
         <div class="field"><label for="r-size">Taille souhaitée</label><input id="r-size" placeholder="ex. 10 cm de large"></div>
         <div class="field"><label for="r-dispo">Disponibilités</label><input id="r-dispo" placeholder="ex. mardis et samedis matin"></div>
@@ -492,32 +533,35 @@ const nomSpec=sp=>sp.nom||(M[sp.motif]?.n||'Flash')+(sp.compo==='duo'&&M[sp.moti
 const descSpec=sp=>`${ST[sp.style]?.n||''} · ${(CO[sp.compo]?.n||'').toLowerCase()}`;
 const catOf=sp=>sp.compo==='banniere'?'Lettrage':M[sp.motif]?.c||'Ornemental';
 
-/* ====== Flashs d'exemple (aléatoires) ====== */
-const DEFAULT_CATS=['Floral','Animaux','Mystique','Ornemental','Lettrage'];
-const SAMPLES=(()=>{const r=rng(2026),keys=Object.keys(M),out=[],used=new Set();
-  for(let i=0;i<12;i++){let mo;do mo=pick(keys,r);while(used.has(mo));used.add(mo);
-    const compo=i%5===1?'banniere':pick(['seul','seul','medaillon','orne','duo'],r),style=pick(Object.keys(ST),r),th=Object.values(TH).find(t=>t.mo.includes(mo))||TH.old;
-    const spec={theme:'old',style,compo,motif:mo,motif2:pick(th.mo.filter(x=>x!==mo),r),word:pick(th.w,r),seed:i+3};
-    out.push({id:'s'+i,nom:nomSpec(spec),cat:catOf(spec),w:Math.round(CO[compo].cm[0]+r()*(CO[compo].cm[1]-CO[compo].cm[0])),dispo:r()>.2,spec});}
-  return out})();
+/* ====== Flashs intégrés au site (dossier assets/flashs) ====== */
+const DEFAULT_CATS=['Animaux','Manga','Asiatique','Lettrage','Old school','Linework'];
+const BUILTIN=[
+  {id:'b-punch',nom:'Punch',cat:'Animaux',w:12,dispo:true,src:'assets/flashs/punch.webp',ratio:1.154},
+  {id:'b-neon',nom:'Neon',cat:'Manga',w:16,dispo:true,src:'assets/flashs/neon.webp',ratio:1.125},
+  {id:'b-dragon',nom:'Dragon',cat:'Asiatique',w:14,dispo:true,src:'assets/flashs/dragon.webp',ratio:1.314},
+  {id:'b-meyrna',nom:'Meyrna',cat:'Lettrage',w:6,dispo:true,src:'assets/flashs/meyrna.webp',ratio:3.095},
+  {id:'b-six',nom:'Six de cœur',cat:'Old school',w:11,dispo:true,src:'assets/flashs/six-de-coeur.webp',ratio:1.457},
+  {id:'b-pinkie',nom:'Pinkie promise',cat:'Linework',w:15,dispo:true,src:'assets/flashs/pinkie-promise.webp',ratio:1.126}
+];
 
 /* ====== État du catalogue (base partagée si disponible) ====== */
 let ROWS=null,CATS=null,catsLive=false,DB=null,ASSETS=null,ADMIN=false;
-const catalogue=()=>ROWS&&ROWS.length?ROWS:SAMPLES;
+const catalogue=()=>[...BUILTIN,...(ROWS||[])];
 const cats=()=>CATS||DEFAULT_CATS;
 const flashById=id=>catalogue().find(x=>x.id===id);
-const flashArt=x=>x.img?`<img src="/_blob/${encodeURIComponent(x.img)}" alt="${esc(x.nom)}" loading="lazy">`:render(x.spec);
+const artUrl=x=>x.src||(x.img?'/_blob/'+encodeURIComponent(x.img):'');
+const flashArt=x=>artUrl(x)?`<img src="${esc(artUrl(x))}" alt="${esc(x.nom)}" loading="lazy">`:render(x.spec);
 
 /* ====== Nom, infos, bandeau ====== */
 $('#h-name').innerHTML=CONFIG.artiste.split(' ').map((p,i)=>`<b${i%2?' class="o"':''}>${esc(p)}</b>`).join('');
 for(const id of['#logo','#f-name'])$(id).textContent=CONFIG.artiste;
 const blank=t=>`<span class="blank">${t}</span>`;
 $('#infos').innerHTML=[['Studio',CONFIG.adresse,'Adresse à compléter'],['Horaires',CONFIG.horaires,'Jours et heures à compléter'],['Acompte',CONFIG.acompte,'Règle de l’acompte à compléter'],['E-mail',CONFIG.email,'Adresse à compléter'],['Instagram',CONFIG.instagram,'Compte à compléter']].map(([k,v,b])=>`<dt>${k}</dt><dd>${v?esc(v):blank(b)}</dd>`).join('');
-{const s='<span>Flash dispo</span><span>✶</span><span><i>fine line</i></span><span>✶</span><span>Blackwork</span><span>✶</span><span><i>dotwork</i></span><span>✶</span><span>Sur rendez-vous</span><span>✶</span><span><i>projets sur mesure</i></span><span>✶</span>';$('#mq').innerHTML=s+s+s+s;}
+{const s='<span>Flash dispo</span><span>✦</span><span><i>linework</i></span><span>✦</span><span>Blackwork</span><span>✦</span><span><i>manga</i></span><span>✦</span><span>Sur rendez-vous</span><span>✦</span><span><i>projets sur mesure</i></span><span>✦</span>';$('#mq').innerHTML=s+s+s+s;}
 
 function drawHero(){
   const list=catalogue().slice(0,5),pos=[[2,8,34,-7],[30,0,30,5],[60,10,33,-3],[14,48,30,9],[46,50,32,-10]];
-  $('#collage').innerHTML=list.map((x,i)=>{const [l,t,w,r]=pos[i];return `<div class="tile" style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg);z-index:${i%2+1}">${flashArt(x)}</div>`}).join('')+`<div class="sticker" style="right:2%;top:-4%">Flash<br>dispo</div>`;
+  $('#collage').innerHTML=list.map((x,i)=>{const [l,t,w,r]=pos[i];return `<div class="tile" style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg);z-index:${i%2+1}">${flashArt(x)}</div>`}).join('')+`<div class="sticker" style="right:0;top:-6%">Flash<br>dispo</div><div class="pill b" style="left:0;bottom:6%;transform:rotate(-8deg)">Sur rdv ↗</div><div class="pill" style="right:6%;bottom:0;transform:rotate(5deg)">Fait main ✶</div><span class="spark" style="left:48%;top:42%"></span><span class="spark b" style="right:30%;top:-2%;width:34px;height:34px"></span>`;
   const c=catalogue();$('#n-flash').textContent=c.length;$('#n-dispo').textContent=c.filter(x=>x.dispo).length;$('#n-cat').textContent=cats().length;
 }
 
@@ -577,15 +621,15 @@ function drawFlash(){
   const ae=document.activeElement;
   if(ae&&$('#flist').contains(ae)&&/INPUT|SELECT/.test(ae.tagName)){pendingDraw=true;return}
   pendingDraw=false;
-  const c=catalogue(),list=c.filter(x=>fcat==='all'||(x.cat||'')===fcat),edit=ADMIN&&adminOpen&&c!==SAMPLES;
+  const c=catalogue(),list=c.filter(x=>fcat==='all'||(x.cat||'')===fcat),edit=ADMIN&&adminOpen;
   $('#n-fl').textContent=`(${c.length})`;
-  $('#f-sample').textContent=c===SAMPLES?(ADMIN?'Ce sont des flashs d’exemple générés au hasard : ils disparaissent dès que tu ajoutes ton premier flash.':'Flashs d’exemple, en attendant les vrais.'):'';
-  $('#flist').innerHTML=list.length?list.map(x=>edit?`<article class="fl edit" data-id="${esc(x.id)}"><div class="im">${flashArt(x)}</div>
+  $('#f-sample').textContent=ADMIN&&adminOpen?'Tes 6 premiers flashs sont intégrés au site (dossier assets/flashs). Ceux que tu ajoutes ici s’affichent à la suite.':'';
+  $('#flist').innerHTML=list.length?list.map(x=>edit&&!x.src?`<article class="fl edit" data-id="${esc(x.id)}"><div class="im">${flashArt(x)}</div>
     <label class="note">Nom</label><input data-k="nom" value="${esc(x.nom)}" maxlength="40" aria-label="Nom du flash">
     <div class="two"><div><label class="note">Catégorie</label><select data-k="cat" aria-label="Catégorie">${catSelect(x.cat||'')}</select></div><div><label class="note">Largeur (cm)</label><input data-k="w" type="number" min="2" max="45" step="0.5" value="${esc(x.w)}" aria-label="Largeur en cm"></div></div>
     <label class="check"><input type="checkbox" data-k="dispo"${x.dispo?' checked':''}> Disponible</label>
     <div class="btns"><button class="btn sm" type="button" data-del="${esc(x.id)}">Supprimer</button></div></article>`
-    :`<article class="fl"><div class="im">${flashArt(x)}</div><h3>${esc(x.nom)}</h3><div class="meta">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:''}<span class="tag${x.dispo?'':' off'}">${x.dispo?'Dispo':'Déjà tatoué'}</span> ${esc(x.w)} cm</div><div class="btns"><button class="btn sm" type="button" data-try="${esc(x.id)}">Essayer</button>${x.dispo?`<button class="btn sm inv" type="button" data-book="${esc(x.id)}">Réserver</button>`:''}</div></article>`).join('')
+    :`<article class="fl"><div class="im">${flashArt(x)}</div><h3>${esc(x.nom)}</h3><div class="meta">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:''}<span class="tag${x.dispo?' on':' off'}">${x.dispo?'Dispo':'Déjà tatoué'}</span> ${esc(x.w)} cm</div><div class="btns"><button class="btn sm" type="button" data-try="${esc(x.id)}">Essayer</button>${x.dispo?`<button class="btn sm inv" type="button" data-book="${esc(x.id)}">Réserver</button>`:''}</div></article>`).join('')
     :`<div class="empty">Aucun flash dans cette catégorie pour l'instant.</div>`;
 }
 function redrawCatalogue(){drawCats();drawFlash();drawHero();fillSrc();fillBookSel();drawAdminCats();fillAddCat();drawTat()}
@@ -652,10 +696,9 @@ const bodySvg=(fill,stroke,extra)=>LIMBS.map(([a,b,c,d,w])=>`<line x1="${a}" y1=
 $('#maskg').innerHTML=bodySvg('#fff','none',0);
 const ZONES={corps:['Corps entier',[-48,-4,96,178]],buste:['Buste',[-27,20,54,74]],bras:['Bras',[-37,26,30,72]],jambe:['Jambe',[-28,80,38,92]]};
 const TONES=['#f4f4f1','#efd2bd','#d9a882','#a8704b','#6e4630'];
-const T=Object.assign({src:'c:s0',x:-23.8,y:70,w:8,rot:-8,op:92,flip:false,frame:true,view:'front',zone:'bras',tone:0,mode:'3d',cam3:'bras',hit3:null},ls.get('atelier.essai2',{}));
+const T=Object.assign({src:'c:b-punch',x:-23.8,y:70,w:8,rot:-8,op:92,flip:false,frame:true,view:'front',zone:'bras',tone:0,mode:'3d',cam3:'bras',hit3:null,body3:'femme'},ls.get('atelier.essai3',{}));
 let img=null;
 const stage=$('#stage'),tatG=$('#tat');
-let planche=ls.get('atelier.planche',[]).filter(x=>x&&M[x.motif]&&ST[x.style]&&CO[x.compo]);
 function drawBody(){
   const t=TONES[T.tone],line=T.tone>2?'#2a1d16':'#8d8d8a';
   $('#bodyg').innerHTML=bodySvg(line,line,.7)+bodySvg(t,'none',0)+`<path d="${DET[T.view]}" fill="none" stroke="${line}" stroke-opacity=".5" stroke-width=".35" stroke-linecap="round"/>`;
@@ -668,10 +711,9 @@ function view(){
 }
 function srcItem(){
   if(T.src.startsWith('c:'))return flashById(T.src.slice(2))||null;
-  if(T.src.startsWith('p:')){const s=planche[+T.src.slice(2)];return s?{spec:s,w:Math.round((CO[s.compo].cm[0]+CO[s.compo].cm[1])/2)}:null}
   return null;
 }
-const ratio=()=>{if(T.src==='img'&&img)return img.ratio;const s=srcItem();return s?.img?(s.ratio||1):1};
+const ratio=()=>{if(T.src==='img'&&img)return img.ratio;const s=srcItem();return s&&artUrl(s)?(s.ratio||1):1};
 function place(){tatG.setAttribute('transform',`translate(${f(T.x)} ${f(T.y)}) rotate(${T.rot}) scale(${T.flip?-1:1} 1)`)}
 const REF=[['une pièce de 2 €',2.6],['une carte bancaire',8.6],['un smartphone',15],['une feuille A5',21],['une feuille A4',29.7],['un écran de portable 15 pouces',38]];
 const fr=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:1});
@@ -685,17 +727,17 @@ function drawTat(){
   const w=T.w,h=w*ratio(),a=`x="${f(-w/2)}" y="${f(-h/2)}" width="${w}" height="${f(h)}"`;
   let inner;
   if(T.src==='img'&&img)inner=`<image href="${esc(img.url)}" ${a} preserveAspectRatio="xMidYMid meet"/>`;
-  else{const s=srcItem();inner=s.img?`<image href="/_blob/${encodeURIComponent(s.img)}" ${a} preserveAspectRatio="xMidYMid meet"/>`:render(s.spec,a)}
+  else{const s=srcItem();inner=artUrl(s)?`<image href="${esc(artUrl(s))}" ${a} preserveAspectRatio="xMidYMid meet"/>`:render(s.spec,a)}
   tatG.innerHTML=inner+(T.frame?`<rect ${a} fill="none" stroke="#ff3d1f" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`:'')+`<rect ${a} fill="transparent"/>`;
   tatG.setAttribute('opacity',T.op/100);
   place();readout();sync3D();
 }
-const persist=()=>{const {src,x,y,w,rot,op,flip,frame,view,zone,tone,mode,cam3,hit3}=T;ls.set('atelier.essai2',{src:src==='img'?'c:s0':src,x,y,w,rot,op,flip,frame,view,zone,tone,mode,cam3,hit3})};
+const persist=()=>{const {src,x,y,w,rot,op,flip,frame,view,zone,tone,mode,cam3,hit3,body3}=T;ls.set('atelier.essai3',{src:src==='img'?'c:b-punch':src,x,y,w,rot,op,flip,frame,view,zone,tone,mode,cam3,hit3,body3})};
 function syncCtl(){$('#t-w').value=T.w;$('#t-wn').value=T.w;$('#t-rot').value=T.rot;$('#t-roto').textContent=T.rot+'°';$('#t-op').value=T.op;$('#t-flip').checked=T.flip;$('#t-frame').checked=T.frame}
 function fillSrc(){
   const sel=$('#t-src'),c=catalogue(),keys=[...cats(),...new Set(c.map(x=>x.cat).filter(k=>k&&!cats().includes(k))),''];
   const groups=keys.map(k=>{const l=c.filter(x=>(x.cat||'')===k);return l.length?`<optgroup label="${esc(k||'Sans catégorie')}">${l.map(x=>`<option value="c:${esc(x.id)}">${esc(x.nom)}</option>`).join('')}</optgroup>`:''}).join('');
-  sel.innerHTML=groups+(planche.length?`<optgroup label="Ma planche">${planche.map((x,i)=>`<option value="p:${i}">${esc(nomSpec(x))} (idée)</option>`).join('')}</optgroup>`:'')+(img?'<option value="img">Mon image importée</option>':'');
+  sel.innerHTML=groups+(img?'<option value="img">Mon image importée</option>':'');
   sel.value=T.src;
 }
 function setSrc(v,resize){
@@ -729,7 +771,7 @@ stage.addEventListener('keydown',e=>{const s=e.shiftKey?2:.5,m={ArrowLeft:[-s,0]
 /* ====== Mannequin 3D (three.js, unités : cm) ====== */
 const V3={on:false};
 let texKey='',dq=0;
-const CAMS={face:['Face',[0,92,0],[0,105,285]],dos:['Dos',[0,92,0],[0,105,-285]],profil:['Profil',[0,92,0],[285,105,0]],buste:['Buste',[0,122,0],[0,128,150]],bras:['Bras',[-24,104,0],[-120,118,175]],jambe:['Jambe',[-8,48,0],[-60,60,170]]};
+const CAMS={face:['Face',[0,88,0],[0,98,345]],dos:['Dos',[0,88,0],[0,98,-345]],profil:['Profil',[0,88,0],[345,98,0]],buste:['Buste',[0,126,4],[0,132,150]],bras:['Bras',[-40,107,8],[-105,120,125]],jambe:['Jambe',[-11,50,4],[-55,62,175]]};
 const loadScript=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.append(sc)});
 const CDN='https://cdn.jsdelivr.net/npm/three@0.147.0/';
 let loading3=false;
@@ -737,26 +779,39 @@ async function start3D(){
   if(V3.on||loading3)return;loading3=true;
   try{
     if(!window.THREE)await loadScript(CDN+'build/three.min.js');
-    await Promise.all(['examples/js/controls/OrbitControls.js','examples/js/geometries/DecalGeometry.js','examples/js/utils/BufferGeometryUtils.js'].filter(f=>!(f.includes('Orbit')?THREE.OrbitControls:f.includes('Decal')?THREE.DecalGeometry:THREE.BufferGeometryUtils)).map(f=>loadScript(CDN+f)));
+    await Promise.all(['examples/js/controls/OrbitControls.js','examples/js/geometries/DecalGeometry.js','examples/js/utils/BufferGeometryUtils.js','examples/js/loaders/GLTFLoader.js'].filter(f=>!(f.includes('Orbit')?THREE.OrbitControls:f.includes('Decal')?THREE.DecalGeometry:f.includes('GLTF')?THREE.GLTFLoader:THREE.BufferGeometryUtils)).map(f=>loadScript(CDN+f)));
     init3D();
+    await setBody(T.body3,true);
   }catch(e){show2D('Le mannequin 3D ne peut pas se charger ici : voici la vue 2D.')}
   loading3=false;
 }
 function show2D(msg){T.mode='2d';$('#box3d').hidden=true;$('#box2d').hidden=false;if(msg)toast(msg);persist()}
 function show3D(){T.mode='3d';$('#box2d').hidden=true;$('#box3d').hidden=false;persist();if(!V3.on)start3D();else{V3.resize();sync3D()}}
-function buildBody(){
-  const G=[],V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
-  const ball=(p,r,sc=[1,1,1])=>{const g=new THREE.SphereGeometry(r,32,22);g.scale(...sc);g.translate(p.x,p.y,p.z);G.push(g)};
-  const limb=(a,b,r1,r2)=>{const dir=new THREE.Vector3().subVectors(a,b),h=dir.length();const g=new THREE.CylinderGeometry(r1,r2,h,32,8,true);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),dir.normalize()));g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);G.push(g);ball(a,r1);ball(b,r2)};
-  const prof=[[0,84],[11,85],[16,90],[17,96],[15.5,104],[13.8,110],[14.5,118],[16.5,127],[18,134],[17.5,140],[13,144.5],[6,146.5],[0,147]].map(([x,y])=>new THREE.Vector2(x,y));
-  const t=new THREE.LatheGeometry(prof,56);t.scale(1,1,.62);G.push(t);
-  ball(V(0,159,.5),9.2,[.86,1.13,1]);limb(V(0,151),V(0,142),5,5.8);
-  for(const s of[-1,1]){
-    ball(V(s*16,139),6.2,[1,1,.9]);ball(V(s*7,89,-3),8.5,[1,1,.85]);
-    limb(V(s*18.5,138),V(s*25,112),4.6,3.9);limb(V(s*25,112),V(s*30,88,1),3.9,2.8);ball(V(s*31.2,81.5,1.2),2.7,[.8,1.7,.75]);
-    limb(V(s*9,88),V(s*10,48,.5),8,5.4);limb(V(s*10,48,.5),V(s*10,8,-1),5.4,3.4);ball(V(s*10,3.5,3),3.6,[1,.8,2.6]);
-  }
-  const m=THREE.BufferGeometryUtils.mergeBufferGeometries(G,false);G.forEach(g=>g.dispose());return m;
+const BODY3={femme:'Femme',homme:'Homme'};
+const geoCache={};
+async function loadBody(k){
+  if(geoCache[k])return geoCache[k];
+  const j=await (await fetch('assets/mannequin/'+k+'.json')).json(),bin=atob(j.glb),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+  const gltf=await new Promise((res,rej)=>new THREE.GLTFLoader().parse(buf.buffer,'',res,rej));
+  gltf.scene.updateMatrixWorld(true);
+  const parts=[];let nmap=null;
+  gltf.scene.traverse(o=>{if(!o.isMesh)return;const src=o.geometry,g=new THREE.BufferGeometry();
+    for(const [n,sz] of [['position',3],['normal',3],['uv',2]]){const a=src.attributes[n];if(!a)return;const out=new Float32Array(a.count*sz);
+      for(let i=0;i<a.count;i++){out[i*sz]=a.getX(i);out[i*sz+1]=a.getY(i);if(sz===3)out[i*sz+2]=a.getZ(i)}g.setAttribute(n,new THREE.BufferAttribute(out,sz))}
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(src.index.array),1));g.applyMatrix4(o.matrixWorld);parts.push(g);
+    if(!nmap&&o.material&&o.material.normalMap)nmap=o.material.normalMap});
+  const m=parts.length>1?THREE.BufferGeometryUtils.mergeBufferGeometries(parts,false):parts[0];
+  m.computeBoundingBox();let bb=m.boundingBox;const sc=170/(bb.max.y-bb.min.y);
+  m.translate(-(bb.min.x+bb.max.x)/2,-bb.min.y,0);m.scale(sc,sc,sc);m.computeBoundingBox();m.computeBoundingSphere();
+  return geoCache[k]={geo:m,nmap};
+}
+async function setBody(k,quiet){
+  if(!BODY3[k])k='femme';T.body3=k;
+  const {geo,nmap}=await loadBody(k);if(!V3.on)return;
+  const old=V3.hit;V3.body.geometry=geo;if(nmap&&V3.mat.normalMap!==nmap){V3.mat.normalMap=nmap;V3.mat.normalScale.set(.6,.6);V3.mat.needsUpdate=true}
+  $('#load3d')?.remove();
+  if(old){const p=new THREE.Vector3(...old.p),n=new THREE.Vector3(...old.n);const h=new THREE.Raycaster(p.clone().addScaledVector(n,25),n.clone().negate()).intersectObject(V3.body)[0];V3.hit=h?{p:h.point.toArray().map(f),n:h.face.normal.toArray().map(f)}:null}
+  if(!V3.hit)defaultHit();T.hit3=V3.hit;placeDecal();if(!quiet)persist();
 }
 function init3D(){
   const box=$('#stage3d');let r;
@@ -768,8 +823,8 @@ function init3D(){
   const d1=new THREE.DirectionalLight(0xffffff,.7);d1.position.set(120,220,200);scene.add(d1);
   const d2=new THREE.DirectionalLight(0xffffff,.35);d2.position.set(-150,120,-200);scene.add(d2);
   const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.minDistance=30;ctl.maxDistance=450;
-  const mat=new THREE.MeshStandardMaterial({color:TONES[T.tone],roughness:.78,metalness:0});
-  const body=new THREE.Mesh(buildBody(),mat);scene.add(body);
+  const mat=new THREE.MeshStandardMaterial({color:TONES[T.tone],roughness:.6,metalness:0});
+  const body=new THREE.Mesh(new THREE.BufferGeometry(),mat);scene.add(body);
   const disc=new THREE.Mesh(new THREE.CircleGeometry(38,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.5}));disc.rotation.x=-Math.PI/2;disc.position.y=.05;scene.add(disc);
   const dmat=new THREE.MeshStandardMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,roughness:.85,metalness:0,opacity:T.op/100});
   Object.assign(V3,{on:true,r,scene,cam,ctl,body,mat,dmat,decal:null,tex:null,hit:T.hit3,move:false,visible:true});
@@ -785,10 +840,9 @@ function init3D(){
   r.domElement.addEventListener('pointermove',e=>{if(!V3.dragging)return;const h=hitAt(e);if(h){V3.hit=h;schedule()}});
   const up=e=>{if(V3.dragging){V3.dragging=false;ctl.enabled=true;T.hit3=V3.hit;persist()}else if(down&&e.type==='pointerup'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6){const h=hitAt(e);if(h){V3.hit=h;T.hit3=h;placeDecal();persist()}}down=null};
   r.domElement.addEventListener('pointerup',up);r.domElement.addEventListener('pointercancel',up);
-  if(!V3.hit)defaultHit();
   texKey='';sync3D();
 }
-function defaultHit(){const ray=new THREE.Raycaster(new THREE.Vector3(-27.6,100,80),new THREE.Vector3(0,0,-1)),h=ray.intersectObject(V3.body)[0];if(h)V3.hit={p:h.point.toArray().map(f),n:h.face.normal.toArray().map(f)}}
+function defaultHit(){const ray=new THREE.Raycaster(new THREE.Vector3(-40,107,80),new THREE.Vector3(0,0,-1)),h=ray.intersectObject(V3.body)[0];if(h)V3.hit={p:h.point.toArray().map(f),n:h.face.normal.toArray().map(f)}}
 function setCam(k,quiet){const c=CAMS[k];if(!c||!V3.on)return;V3.ctl.target.set(...c[1]);V3.cam.position.set(...c[2]);V3.ctl.update();T.cam3=k;if(!quiet)persist()}
 function schedule(){if(!dq)dq=requestAnimationFrame(()=>{dq=0;placeDecal()})}
 function cullBack(g,n){
@@ -808,7 +862,7 @@ function flip3D(){if(!V3.tex)return;V3.tex.repeat.x=T.flip?-1:1;V3.tex.offset.x=
 async function updateTex(){
   let url,tmp=null;
   if(T.src==='img'&&img)url=img.url;
-  else{const s=srcItem();if(!s)return;if(s.img)url='/_blob/'+encodeURIComponent(s.img);else{tmp=URL.createObjectURL(new Blob([render(s.spec,'xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"')],{type:'image/svg+xml'}));url=tmp}}
+  else{const s=srcItem();if(!s)return;if(artUrl(s))url=artUrl(s);else{tmp=URL.createObjectURL(new Blob([render(s.spec,'xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"')],{type:'image/svg+xml'}));url=tmp}}
   const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
   if(tmp)URL.revokeObjectURL(tmp);
   const R=ratio(),c=document.createElement('canvas');c.width=R>1?Math.round(1024/R):1024;c.height=R>1?1024:Math.round(1024*R);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
@@ -818,10 +872,11 @@ async function updateTex(){
 }
 function sync3D(){
   if(!V3.on)return;
-  const k=T.src+'|'+(T.src==='img'&&img?img.url.length:'')+'|'+(srcItem()?.img||'');
+  const k=T.src+'|'+(T.src==='img'&&img?img.url.length:'')+'|'+(srcItem()?artUrl(srcItem()):'');
   if(k!==texKey){texKey=k;updateTex().then(placeDecal).catch(()=>toast('Ce motif ne peut pas s’afficher en 3D'))}else schedule();
 }
 chips($('#cams'),Object.entries(CAMS).map(([k,v])=>[k,v[0]]),T.cam3,v=>setCam(v));
+chips($('#body3'),Object.entries(BODY3),BODY3[T.body3]?T.body3:'femme',v=>{if(V3.on)setBody(v).catch(()=>toast('Mannequin indisponible'));else{T.body3=v;persist()}});
 $('#move3d').onclick=e=>{V3.move=!V3.move;e.currentTarget.setAttribute('aria-pressed',V3.move);$('#hint3d').textContent=V3.move?'Glisse ton doigt sur le corps pour déplacer le motif.':'Glisse pour tourner, pince ou molette pour zoomer, touche le corps pour poser le motif.'};
 $('#to2d').onclick=()=>show2D();
 $('#to3d').onclick=()=>show3D();
@@ -830,72 +885,15 @@ else{const io4=new IntersectionObserver(es=>{if(es[0].isIntersecting){io4.discon
 $('#menu-btn').onclick=()=>{const n=$('#nav'),o=!n.classList.contains('open');n.classList.toggle('open',o);$('#menu-btn').setAttribute('aria-expanded',o);$('#menu-btn').textContent=o?'Fermer':'Menu'};
 $('#nav').addEventListener('click',e=>{if(e.target.closest('a')&&$('#nav').classList.contains('open'))$('#menu-btn').click()});
 
-/* ====== Générateur ====== */
-const G=Object.assign({theme:'old',style:'mix',compo:'mix',motif:'auto',seed:1},ls.get('atelier.gen',{}));
-if(!TH[G.theme])G.theme='old';
-if(G.style!=='mix'&&!ST[G.style])G.style='mix';
-let vars=[],vi=0;
-function fillMotifs(){
-  const s=$('#g-motif');s.innerHTML='<option value="auto">Au hasard dans le thème</option>'+Object.entries(M).map(([k,v])=>`<option value="${k}">${v.n}${TH[G.theme].mo.includes(k)?'':' (hors thème)'}</option>`).join('');
-  s.value=G.motif;if(s.value!==G.motif){G.motif='auto';s.value='auto'}
-}
-function makeVars(){
-  const th=TH[G.theme],word=$('#g-word').value.trim();
-  const order=[...th.mo].sort(()=>rng(G.seed)()-.5);
-  vars=Array.from({length:6},(_,i)=>{const r=rng(G.seed*97+i*13+1);
-    const mo=G.motif==='auto'?order[i%order.length]:G.motif,others=th.mo.filter(x=>x!==mo);
-    const compo=G.compo==='mix'?pick(Object.keys(CO),r):G.compo,style=G.style==='mix'?pick(Object.keys(ST),r):G.style;
-    return {theme:G.theme,style,compo,motif:mo,motif2:pick(others.length?others:th.mo,r),word:word||pick(th.w,r),seed:G.seed*10+i};
-  });
-  vi=0;drawVars();ls.set('atelier.gen',G);
-}
-function drawVars(){
-  $('#vars').innerHTML=vars.map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===vi}" aria-label="Idée : ${esc(nomSpec(v))}">${render(v)}</button>`).join('');
-  drawBig();
-}
-function idea(sp){const c=CO[sp.compo].cm,z=c[1]<=10?['poignet','cheville','nuque','avant-bras']:c[1]<=14?['avant-bras','mollet','haut du bras','omoplate']:['cuisse','haut du dos','mollet','avant-bras'];const r=rng(sp.seed);const a=pick(z,r);let b=pick(z,r);if(b===a)b=z[(z.indexOf(a)+1)%z.length];return{cm:c,z:[a,b]}}
-function drawBig(){
-  const v=vars[vi];if(!v)return;const id=idea(v);
-  $('#big').innerHTML=`<div>${render(v)}</div><div><h3>${esc(nomSpec(v))}</h3><dl><dt>Thème</dt><dd>${TH[v.theme].n}</dd><dt>Style</dt><dd>${ST[v.style].n}</dd><dt>Composition</dt><dd>${CO[v.compo].n}${v.compo==='banniere'?' « '+esc(v.word)+' »':''}</dd><dt>Taille conseillée</dt><dd>${id.cm[0]} à ${id.cm[1]} cm</dd><dt>Zones idéales</dt><dd>${id.z[0]}, ${id.z[1]}</dd></dl>
-  ${ADMIN&&DB?`<div class="catrow"><select id="b-cat" aria-label="Catégorie du nouveau flash">${catSelect(catOf(v))}</select><button class="btn sm inv" type="button" id="b-add">Ajouter au catalogue</button></div>`:''}
-  <div class="btns"><button class="btn sm p" type="button" id="b-try">Essayer sur le mannequin</button><button class="btn sm" type="button" id="b-keep">Garder sur ma planche</button><button class="btn sm" type="button" id="b-svg">Copier le SVG</button></div></div>`;
-  $('#b-try').onclick=()=>{const i=keep(v,true);setSrc('p:'+i,true);$('#essayage').scrollIntoView()};
-  $('#b-keep').onclick=()=>keep(v);
-  $('#b-svg').onclick=()=>copy(render(v,'xmlns="http://www.w3.org/2000/svg" width="600" height="600"'),'SVG copié');
-  const ba=$('#b-add');if(ba)ba.onclick=async()=>{ba.disabled=true;if(await addRow({nom:nomSpec(v),cat:$('#b-cat').value,w:Math.round((id.cm[0]+id.cm[1])/2),dispo:true,spec:{...v}}))toast('Ajouté au catalogue');ba.disabled=false};
-}
-function keep(v,quiet){
-  let i=planche.findIndex(x=>JSON.stringify(x)===JSON.stringify(v));
-  if(i<0){planche.push({...v});i=planche.length-1;ls.set('atelier.planche',planche);drawPlanche();fillSrc();fillBookSel();if(!quiet)toast('Ajouté à ta planche')}else if(!quiet)toast('Déjà sur ta planche');
-  return i;
-}
-function drawPlanche(){
-  $('#pl-empty').hidden=planche.length>0;
-  $('#planche').innerHTML=planche.map((x,i)=>`<div><button class="use" type="button" data-i="${i}" aria-label="Essayer ${esc(nomSpec(x))}">${render(x)}</button><button class="x" type="button" data-del="${i}" aria-label="Retirer">×</button></div>`).join('');
-}
-$('#planche').onclick=e=>{const d=e.target.closest('[data-del]'),u=e.target.closest('.use');
-  if(d){const i=+d.dataset.del;planche.splice(i,1);ls.set('atelier.planche',planche);if(T.src.startsWith('p:')){const j=+T.src.slice(2);T.src=j===i?'c:'+catalogue()[0].id:j>i?'p:'+(j-1):T.src}drawPlanche();fillSrc();fillBookSel();drawTat();persist()}
-  else if(u){setSrc('p:'+u.dataset.i,true);$('#essayage').scrollIntoView()}};
-$('#vars').onclick=e=>{const b=e.target.closest('button');if(!b)return;vi=+b.dataset.i;for(const c of $('#vars').children)c.setAttribute('aria-pressed',c===b);drawBig()};
-chips($('#g-theme'),Object.entries(TH).map(([k,v])=>[k,v.n]),G.theme,v=>{G.theme=v;G.motif='auto';fillMotifs();makeVars()});
-const mix=[['mix','Au hasard']];
-chips($('#g-style'),[...mix,...Object.entries(ST).map(([k,v])=>[k,v.n])],G.style,v=>{G.style=v;makeVars()});
-chips($('#g-compo'),[...mix,...Object.entries(CO).map(([k,v])=>[k,v.n])],G.compo,v=>{G.compo=v;makeVars()});
-$('#g-motif').onchange=e=>{G.motif=e.target.value;makeVars()};
-$('#g-word').onchange=()=>makeVars();
-$('#g-go').onclick=()=>{G.seed=(G.seed%99991)+1;makeVars()};
-$('#g-rand').onclick=()=>{const r=rng(Date.now()%1e6);G.theme=pick(Object.keys(TH),r);G.style='mix';G.compo='mix';G.motif='auto';G.seed=Math.floor(r()*9e4)+1;
-  for(const[el,val]of[['#g-theme',G.theme],['#g-style','mix'],['#g-compo','mix']])for(const c of $(el).children)c.setAttribute('aria-pressed',c.dataset.v===val);fillMotifs();makeVars()};
-
 /* ====== Rendez-vous ====== */
 function fillBookSel(){
   const s=$('#r-flash'),cur=s.value;
-  s.innerHTML='<option value="">Aucun pour l\'instant</option>'+`<optgroup label="Flashs">${catalogue().filter(x=>x.dispo).map(x=>`<option value="c:${esc(x.id)}">${esc(x.nom)}${x.cat?' · '+esc(x.cat):''}</option>`).join('')}</optgroup>`+(planche.length?`<optgroup label="Ma planche">${planche.map((x,i)=>`<option value="p:${i}">${esc(nomSpec(x))} · ${esc(descSpec(x))}</option>`).join('')}</optgroup>`:'')+(img?'<option value="img">Mon image importée</option>':'');
+  s.innerHTML='<option value="">Aucun pour l\'instant</option>'+`<optgroup label="Flashs">${catalogue().filter(x=>x.dispo).map(x=>`<option value="c:${esc(x.id)}">${esc(x.nom)}${x.cat?' · '+esc(x.cat):''}</option>`).join('')}</optgroup>`+(img?'<option value="img">Mon image importée</option>':'');
   s.value=cur;
 }
 function fillBook(src,size){
   fillBookSel();const s=$('#r-flash');s.value=src;if(s.value!==src)s.value='';
-  $('#r-type').value=src.startsWith('c:')?'Un flash du catalogue':src.startsWith('p:')?'Une idée du générateur':'Un projet sur mesure';
+  $('#r-type').value=src.startsWith('c:')?'Un flash du catalogue':'Un projet sur mesure';
   if(size)$('#r-size').value=size;
   saveDraft();$('#rdv').scrollIntoView();toast('Motif ajouté à ta demande');
 }
@@ -923,9 +921,6 @@ $('#form').addEventListener('submit',e=>{
 });
 
 /* ====== Démarrage ====== */
-fillMotifs();
-drawPlanche();
-makeVars();
 drawBody();view();syncCtl();
 redrawCatalogue();
 {const d=ls.get('atelier.rdv',{});for(const k of FIELDS)if(d[k]!=null)$('#'+k).value=d[k]}
@@ -950,7 +945,7 @@ addEventListener('hashchange',route);route();
   DB=db;ASSETS=assets;
   if(!db){fireReady();return}
   ADMIN=!!(user&&await user.canEdit().catch(()=>false));
-  if(ADMIN){$('#a-toggle').hidden=false;$('#studio-link').hidden=false;drawBig()}
+  if(ADMIN){$('#a-toggle').hidden=false;$('#studio-link').hidden=false}
   fireReady();
   db.doc('config/cats').onSnapshot(s=>{if(!s.metadata.fromCache)catsLive=true;const l=s.exists?s.data().list:null;CATS=Array.isArray(l)?l.map(String):null;redrawCatalogue()},()=>{});
   db.collection('flashs').orderBy('t','desc').onSnapshot(s=>{ROWS=s.docs.map(d=>{const x=d.data();return{id:d.id,nom:String(x.nom||'Flash'),cat:String(x.cat||''),w:+x.w||10,dispo:x.dispo!==false,img:x.img?String(x.img):'',ratio:+x.ratio||1,spec:x.spec&&M[x.spec.motif]?x.spec:null}}).filter(x=>x.img||x.spec);redrawCatalogue()},()=>{});
