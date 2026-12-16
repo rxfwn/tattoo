@@ -378,7 +378,7 @@ footer .big-name{white-space:normal;overflow-wrap:anywhere}
 <section class="band" id="flashs"><div class="wrap">
   <div class="head">
     <h2>Flashs<sup id="n-fl"></sup></h2>
-    <div class="btns" style="align-items:center"><p class="lead" style="margin:0;max-width:36ch">Chaque flash n'est tatoué qu'une fois. Taille conseillée indiquée.</p><button class="btn inv" id="a-toggle" type="button" hidden>Gérer mes flashs</button></div>
+    <div class="btns" style="align-items:center"><p class="lead" style="margin:0;max-width:36ch">Chaque flash n'est tatoué qu'une fois. Taille conseillée indiquée.</p><button class="btn inv" id="a-toggle" type="button">Modifier mes flashs</button></div>
   </div>
   <div class="admin" id="admin" hidden>
     <div>
@@ -665,14 +665,23 @@ const BUILTIN=[
   {id:'b-punch',nom:'Punch',cat:'Animaux',w:12,dispo:true,src:'assets/flashs/punch.webp',ratio:1.154},
   {id:'b-neon',nom:'Neon',cat:'Manga',w:16,dispo:true,src:'assets/flashs/neon.webp',ratio:1.125},
   {id:'b-dragon',nom:'Dragon',cat:'Asiatique',w:14,dispo:true,src:'assets/flashs/dragon.webp',ratio:1.314},
-  {id:'b-meyrna',nom:'Meyrna',cat:'Lettrage',w:6,dispo:true,src:'assets/flashs/meyrna.webp',ratio:3.095},
+  {id:'b-meyrna',nom:'Meyrna',cat:'Lettrage',w:14,dispo:true,src:'assets/flashs/meyrna-h.webp',ratio:0.323},
   {id:'b-six',nom:'Six de cœur',cat:'Old school',w:11,dispo:true,src:'assets/flashs/six-de-coeur.webp',ratio:1.457},
   {id:'b-pinkie',nom:'Pinkie promise',cat:'Linework',w:15,dispo:true,src:'assets/flashs/pinkie-promise.webp',ratio:1.126}
 ];
 
 /* ====== État du catalogue (base partagée si disponible) ====== */
 let ROWS=null,CATS=null,catsLive=false,DB=null,ASSETS=null,ADMIN=false;
-const catalogue=()=>[...BUILTIN,...(ROWS||[])];
+/* modifications de tes flashs intégrés (nom, catégorie, taille, dispo, retiré) */
+let BOV={};try{BOV=JSON.parse(localStorage.getItem('atelier.builtin')||'{}')||{}}catch(_){}
+const builtins=()=>BUILTIN.map(x=>({...x,...(BOV[x.id]||{}),src:x.src,ratio:x.ratio,id:x.id}));
+const catalogue=()=>[...builtins().filter(x=>!x.hidden),...(ROWS||[])];
+async function saveBuiltin(id,patch){
+  BOV={...BOV,[id]:{...(BOV[id]||{}),...patch}};
+  try{localStorage.setItem('atelier.builtin',JSON.stringify(BOV))}catch(_){}
+  if(DB&&ADMIN){try{await DB.doc('config/builtin').set({ov:BOV})}catch(_){}}
+  redrawCatalogue();
+}
 const cats=()=>CATS||DEFAULT_CATS;
 const flashById=id=>catalogue().find(x=>x.id===id);
 const artUrl=x=>x.src||(x.img?'/_blob/'+encodeURIComponent(x.img):'');
@@ -731,14 +740,15 @@ function drawFlash(){
   const ae=document.activeElement;
   if(ae&&$('#flist').contains(ae)&&/INPUT|SELECT/.test(ae.tagName)){pendingDraw=true;return}
   pendingDraw=false;
-  const c=catalogue(),list=c.filter(x=>fcat==='all'||(x.cat||'')===fcat),edit=ADMIN&&adminOpen;
+  const c=catalogue(),list=c.filter(x=>fcat==='all'||(x.cat||'')===fcat),edit=adminOpen;
   $('#n-fl').textContent=`(${c.length})`;
-  $('#f-sample').textContent=ADMIN&&adminOpen?'Tes 6 premiers flashs sont intégrés au site (dossier assets/flashs). Ceux que tu ajoutes ici s’affichent à la suite.':'';
-  $('#flist').innerHTML=list.length?list.map(x=>edit&&!x.src?`<article class="fl edit" data-id="${esc(x.id)}"><div class="im">${flashArt(x)}</div>
+  const hid=builtins().filter(x=>x.hidden).length;
+  $('#f-sample').innerHTML=adminOpen?`Modifie le nom, la catégorie, la taille et la dispo de chaque flash, les changements s’enregistrent tout seuls.${hid?` <button class="btn sm" type="button" id="f-restore">Remettre ${hid} flash${hid>1?'s':''} retiré${hid>1?'s':''}</button>`:''}`:'';
+  $('#flist').innerHTML=list.length?list.map(x=>edit?`<article class="fl edit" data-id="${esc(x.id)}"><div class="im">${flashArt(x)}</div>
     <label class="note">Nom</label><input data-k="nom" value="${esc(x.nom)}" maxlength="40" aria-label="Nom du flash">
     <div class="two"><div><label class="note">Catégorie</label><select data-k="cat" aria-label="Catégorie">${catSelect(x.cat||'')}</select></div><div><label class="note">Largeur (cm)</label><input data-k="w" type="number" min="2" max="45" step="0.5" value="${esc(x.w)}" aria-label="Largeur en cm"></div></div>
     <label class="check"><input type="checkbox" data-k="dispo"${x.dispo?' checked':''}> Disponible</label>
-    <div class="btns"><button class="btn sm" type="button" data-del="${esc(x.id)}">Supprimer</button></div></article>`
+    <div class="btns"><button class="btn sm" type="button" data-del="${esc(x.id)}">${x.src?'Retirer du site':'Supprimer'}</button></div></article>`
     :`<article class="fl"><div class="im">${flashArt(x)}</div><h3>${esc(x.nom)}</h3><div class="meta">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:''}<span class="tag${x.dispo?' on':' off'}">${x.dispo?'Dispo':'Déjà tatoué'}</span> ${esc(x.w)} cm</div><div class="btns"><button class="btn sm" type="button" data-try="${esc(x.id)}">Essayer</button>${x.dispo?`<button class="btn sm inv" type="button" data-book="${esc(x.id)}">Réserver</button>`:''}</div></article>`).join('')
     :`<div class="empty">Aucun flash dans cette catégorie pour l'instant.</div>`;
 }
@@ -748,13 +758,14 @@ $('#flist').addEventListener('click',e=>{
   const t=e.target.closest('[data-try]'),b=e.target.closest('[data-book]'),d=e.target.closest('[data-del]');
   if(t){setSrc('c:'+t.dataset.try,true);$('#essayage').scrollIntoView()}
   if(b){const x=flashById(b.dataset.book);if(x)fillBook('c:'+x.id,x.w+' cm de large')}
-  if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Confirmer la suppression';return}delRow(d.dataset.del)}
+  if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Confirmer';return}if(d.dataset.del.startsWith('b-'))saveBuiltin(d.dataset.del,{hidden:true});else delRow(d.dataset.del)}
 });
 $('#flist').addEventListener('change',e=>{
   const el=e.target.closest('[data-k]');if(!el)return;const id=el.closest('[data-id]').dataset.id,k=el.dataset.k;
   let v=k==='dispo'?el.checked:el.value;if(k==='w')v=Math.min(45,Math.max(2,+v||10));if(k==='nom')v=String(v).trim().slice(0,40)||'Flash';
-  saveRow(id,{[k]:v});
+  if(id.startsWith('b-'))saveBuiltin(id,{[k]:v});else saveRow(id,{[k]:v});
 });
+$('#f-sample').addEventListener('click',e=>{if(e.target.id==='f-restore'){for(const k in BOV)if(BOV[k].hidden)BOV[k]={...BOV[k],hidden:false};saveBuiltin('b-punch',{})}});
 
 /* ====== Espace artiste : écriture ====== */
 async function saveRow(id,patch){try{await DB.doc('flashs/'+id).update(patch)}catch(e){toast(e?.code==='invalid_argument'?'Seule l’artiste peut modifier le catalogue.':'Enregistrement impossible pour le moment.')}}
@@ -783,7 +794,7 @@ $('#a-cats').addEventListener('click',async e=>{const b=e.target.closest('[data-
   for(const x of (ROWS||[]).filter(r=>r.cat===old))await saveRow(x.id,{cat:''});toast('Catégorie supprimée')});
 $('#a-addcat').onclick=async()=>{const v=$('#a-newcat').value.trim().slice(0,30);if(!v)return;if(cats().includes(v)){toast('Cette catégorie existe déjà');return}if(await setCats([...cats(),v])){$('#a-newcat').value='';toast('Catégorie ajoutée')}};
 $('#a-newcat').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#a-addcat').click()}});
-$('#a-toggle').onclick=()=>{adminOpen=!adminOpen;$('#admin').hidden=!adminOpen;$('#a-toggle').textContent=adminOpen?'Fermer la gestion':'Gérer mes flashs';drawFlash()};
+$('#a-toggle').onclick=()=>{adminOpen=!adminOpen;$('#admin').hidden=!adminOpen;$('#a-toggle').textContent=adminOpen?'Terminer':'Modifier mes flashs';drawFlash()};
 const ratioOf=file=>new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{res(im.naturalWidth?im.naturalHeight/im.naturalWidth:1);URL.revokeObjectURL(u)};im.onerror=()=>{res(1);URL.revokeObjectURL(u)};im.src=u});
 $('#a-files').onchange=async e=>{
   const files=[...e.target.files],st=$('#a-status');if(!files.length)return;
@@ -1118,6 +1129,7 @@ addEventListener('hashchange',route);route();
   ADMIN=!!(user&&await user.canEdit().catch(()=>false));
   if(ADMIN){$('#a-toggle').hidden=false;$('#studio-link').hidden=false}
   fireReady();
+  db.doc('config/builtin').onSnapshot(s=>{const o=s.exists&&s.data().ov;if(o&&typeof o==='object'){BOV=o;try{localStorage.setItem('atelier.builtin',JSON.stringify(BOV))}catch(_){}redrawCatalogue()}},()=>{});
   db.doc('config/cats').onSnapshot(s=>{if(!s.metadata.fromCache)catsLive=true;const l=s.exists?s.data().list:null;CATS=Array.isArray(l)?l.map(String):null;redrawCatalogue()},()=>{});
   db.collection('flashs').orderBy('t','desc').onSnapshot(s=>{ROWS=s.docs.map(d=>{const x=d.data();return{id:d.id,nom:String(x.nom||'Flash'),cat:String(x.cat||''),w:+x.w||10,dispo:x.dispo!==false,img:x.img?String(x.img):'',ratio:+x.ratio||1,spec:x.spec&&M[x.spec.motif]?x.spec:null}}).filter(x=>x.img||x.spec);redrawCatalogue()},()=>{});
 })();

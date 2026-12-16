@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concepts misthios.ttt</title>
+<meta name="description" content="Générateur de concepts de tatouage : choisis un style enregistré, tape une idée, l'image est créée avec ta clé Gemini.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1f3dff;--hot:#ff4b1f;--ink:#111;--paper:#e9e7e2;--card:#f6f4ef;--line:#111;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper) radial-gradient(#0000000d 1px,transparent 1.4px) 0 0/5px 5px;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:1.02;margin:0}
+h1{font-size:clamp(30px,6vw,52px)}h2{font-size:22px}h3{font-size:15px}
+header{background:var(--ink);color:#fff;padding:18px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1 b{color:var(--blue);-webkit-text-stroke:0}header p{margin:0;color:#bbb;max-width:52ch}
+main{max-width:1240px;margin:0 auto;padding:20px clamp(16px,4vw,40px) 60px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){main{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+section{background:var(--card);border:2.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--line)}
+.gen{grid-row:span 2}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;font:16px Archivo,sans-serif;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:84px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font:800 15px Archivo,sans-serif;font-stretch:110%;text-transform:uppercase;min-height:44px;padding:0 16px;border-radius:999px;border:2.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.pri{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--line)}button.hot{background:var(--hot);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>*{flex:1 1 140px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{min-height:40px;padding:0 14px;font-size:14px;text-transform:none;font-stretch:100%;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.big{font-size:18px;min-height:110px}
+.note{font-size:13px;color:#555;margin:6px 0 0}
+.err{background:#ffe3dc;border:2px solid var(--hot);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;white-space:pre-wrap}
+details{margin-top:10px}summary{cursor:pointer;font-weight:700;font-size:14px}
+pre{white-space:pre-wrap;background:#fff;border:2px dashed #999;border-radius:12px;padding:10px;font:13px/1.45 ui-monospace,monospace;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+.shot{background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shot img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;cursor:zoom-in;display:block}
+.shot .meta{padding:8px;font-size:12px;color:#444;display:flex;flex-direction:column;gap:6px}
+.shot .meta b{color:var(--ink);font-size:13px}
+.shot .row button{min-height:36px;font-size:12px;padding:0 10px;flex:1 1 auto}
+.wait{aspect-ratio:1;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#fff 0 12px,#f0eee8 12px 24px);font-weight:800}
+.clist{display:grid;gap:8px;margin-top:10px}
+.citem{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:#fff}
+.citem[aria-current=true]{background:#dfe4ff}
+.citem span{flex:1;font-weight:800}.citem small{display:block;font-weight:400;color:#555}
+.citem button{min-height:36px;font-size:12px;padding:0 10px}
+.refs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.refs figure{margin:0;position:relative;width:72px;height:72px;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.refs img{width:100%;height:100%;object-fit:cover}
+.refs button{position:absolute;top:2px;right:2px;min-height:24px;height:24px;width:24px;padding:0;font-size:12px;background:var(--hot);color:#fff;border-width:1.5px}
+dialog{border:3px solid var(--line);border-radius:18px;padding:0;max-width:min(680px,94vw);width:100%;background:var(--card)}
+dialog::backdrop{background:#000a}
+dialog form{padding:18px}
+#zoom{max-width:96vw;width:auto;background:#fff}#zoom img{display:block;max-width:92vw;max-height:84vh}
+.key{display:flex;gap:8px}.key input{flex:1}
+.ok{color:#0a7a2f;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.wait{animation:sl 1s linear infinite;background-size:200% 200%}@keyframes sl{to{background-position:34px 0}}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Concepts <b>misthios.ttt</b></h1></div>
+  <p>Choisis un style, tape ton idée, l’image se crée avec ta clé Gemini. Tout reste dans ce navigateur.</p>
+</header>
+<main>
+  <section class="gen">
+    <h2>Créer</h2>
+    <label>Style</label>
+    <div class="chips" id="pick"></div>
+    <label for="prompt">Ton idée</label>
+    <textarea id="prompt" class="big" placeholder="ex. un cœur mousqueton avec une petite cerise et des perles « LOVE »"></textarea>
+    <div class="row" style="margin-top:10px">
+      <div><label for="n">Nombre d’images</label><select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <div><label for="ar">Format</label><select id="ar"></select></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="pri" id="go" type="button">Générer ↗</button><button type="button" id="clearH">Vider l’historique</button></div>
+    <details><summary>Voir le prompt envoyé</summary><pre id="final"></pre></details>
+    <div id="msg"></div>
+    <div class="grid" id="out"></div>
+  </section>
+
+  <section>
+    <h2>Mes styles</h2>
+    <p class="note">Un style = un texte de prompt fixe (avec <b>{idée}</b> là où ton texte s’insère) et jusqu’à 3 images de référence.</p>
+    <div class="clist" id="clist"></div>
+    <div class="row" style="margin-top:10px"><button class="pri" id="newC" type="button">+ Nouveau style</button><button type="button" id="exp">Exporter</button><button type="button" id="impB">Importer</button></div>
+    <input type="file" id="imp" accept="application/json" hidden>
+  </section>
+
+  <section>
+    <h2>Réglages</h2>
+    <label for="key">Clé API Gemini</label>
+    <div class="key"><input id="key" type="password" autocomplete="off" placeholder="AIza…"><button type="button" id="saveK">OK</button></div>
+    <p class="note" id="kstate">Elle est gardée seulement dans ce navigateur et envoyée directement à Google.</p>
+    <label for="model">Modèle</label>
+    <select id="model">
+      <option value="gemini-3.1-flash-image">Nano Banana 2 (gemini-3.1-flash-image)</option>
+      <option value="gemini-3-pro-image">Nano Banana Pro (gemini-3-pro-image)</option>
+      <option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite (gemini-3.1-flash-lite-image)</option>
+      <option value="gemini-2.5-flash-image">Nano Banana (gemini-2.5-flash-image)</option>
+      <option value="custom">Autre…</option>
+    </select>
+    <input id="modelC" placeholder="nom exact du modèle" hidden style="margin-top:8px">
+    <label for="size">Taille</label>
+    <select id="size"><option value="1K">1K</option><option value="2K">2K</option><option value="4K">4K</option></select>
+    <p class="note">La Lite ne fait que du 1K. Le 2K et le 4K coûtent plus cher.</p>
+  </section>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="cform">
+  <h2 id="dtitle">Style</h2>
+  <label for="cName">Nom</label><input id="cName" required maxlength="40">
+  <label for="cTpl">Prompt du style</label>
+  <textarea id="cTpl" rows="7"></textarea>
+  <p class="note">Mets <b>{idée}</b> là où ton texte doit aller. Sans {idée}, ton texte est ajouté au début.</p>
+  <label for="cAr">Format par défaut</label><select id="cAr"></select>
+  <label>Images de référence (style, max 3)</label>
+  <div class="refs" id="cRefs"></div>
+  <div class="row" style="margin-top:8px"><label class="chip" style="display:inline-grid;place-items:center;border:2.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;margin:0;flex:0 1 auto">+ Ajouter une image<input type="file" id="cFile" accept="image/*" multiple hidden></label></div>
+  <div class="row" style="margin-top:16px"><button class="pri" value="save" id="cSave">Enregistrer</button><button value="cancel" formnovalidate>Annuler</button></div>
+</form></dialog>
+<dialog id="zoom"><form method="dialog"><img id="zimg" alt=""><div class="row" style="padding:10px"><button>Fermer</button></div></form></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ARS=['1:1','3:4','4:5','2:3','9:16','4:3','3:2','16:9'];
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('mc.'+k);return v==null?d:JSON.parse(v)}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem('mc.'+k,JSON.stringify(v))}catch(_){}}};
+const BASE='Tattoo flash design, isolated on a plain off-white background, no skin, no body, no mockup, no text unless asked. Centered single composition, clean edges, printable as a stencil.';
+const DEF=[
+ {id:'sticker',name:'Sticker',ar:'1:1',refs:[],tpl:`{idée}. Sticker tattoo style: black fine-line drawing with soft grey pencil shading, realistic metal look, surrounded by a thick white die-cut sticker border with a light drop shadow, a piece of semi-transparent tape on one corner, a few small black four-point sparkles around. ${BASE}`},
+ {id:'dotwork',name:'Dotwork',ar:'1:1',refs:[],tpl:`{idée}. Dotwork / stipple tattoo style: bold black outlines, all shading made only of fine black dots of varying density, no grey wash, no colour. ${BASE}`},
+ {id:'chrome',name:'Chrome',ar:'1:1',refs:[],tpl:`{idée}. Metallic chrome tattoo style: black and grey realism, polished silver surfaces with strong white highlights and dark reflections, crisp black outline. ${BASE}`},
+ {id:'contour',name:'Contour simple',ar:'1:1',refs:[],tpl:`{idée}. Simple outline tattoo style: clean single-weight black line art only, no shading, no fill, minimal details, like a stencil. ${BASE}`},
+ {id:'street',name:'Flash street',ar:'4:5',refs:[],tpl:`Tattoo flash sheet of {idée}, street-art mood: bold black linework, flat electric blue #1f3dff and a touch of hot orange #ff4b1f, graffiti spray texture accents, sticker collage feel, modern maximalist, not vintage. ${BASE}`},
+ {id:'charm',name:'Charm mousqueton',ar:'3:4',refs:[],tpl:`A keychain tattoo design: a metal carabiner clasp with charms hanging from small chains, the charms are {idée}. Black and grey fine-line with soft shading, realistic metal. ${BASE}`}
+];
+let C=LS.get('concepts',null)||DEF.map(x=>({...x}));
+let cur=LS.get('cur',C[0]?.id),editing=null,dRefs=[];
+const saveC=()=>{try{localStorage.setItem('mc.concepts',JSON.stringify(C))}catch(e){msg('Le navigateur n’a plus de place pour les images de référence. Retire une image ou utilise des images plus petites.')}};
+
+/* ---------- historique (IndexedDB) ---------- */
+let db=null;
+const dbp=new Promise(res=>{try{const r=indexedDB.open('mc',1);r.onupgradeneeded=()=>r.result.createObjectStore('h',{keyPath:'id'});r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>res(null)}catch(_){res(null)}});
+const tx=(m,f)=>dbp.then(d=>d&&new Promise(res=>{const t=d.transaction('h',m),s=t.objectStore('h');const q=f(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res(null)}));
+const hAdd=x=>tx('readwrite',s=>s.put(x)),hAll=()=>tx('readonly',s=>s.getAll()),hDel=id=>tx('readwrite',s=>s.delete(id)),hClear=()=>tx('readwrite',s=>s.clear());
+
+/* ---------- réglages ---------- */
+const opt=(sel,v)=>{sel.innerHTML=ARS.map(a=>`<option${a===v?' selected':''}>${a}</option>`).join('')};
+$('#key').value=LS.get('key','');
+const kstate=()=>{$('#kstate').innerHTML=LS.get('key','')?'<span class="ok">Clé enregistrée.</span> Elle est gardée seulement dans ce navigateur et envoyée directement à Google.':'Elle est gardée seulement dans ce navigateur et envoyée directement à Google.'};kstate();
+$('#saveK').onclick=()=>{LS.set('key',$('#key').value.trim());kstate()};
+$('#key').onchange=$('#saveK').onclick;
+const m0=LS.get('model','gemini-3.1-flash-image');
+if([...$('#model').options].some(o=>o.value===m0))$('#model').value=m0;else{$('#model').value='custom';$('#modelC').value=m0;$('#modelC').hidden=false}
+$('#model').onchange=()=>{$('#modelC').hidden=$('#model').value!=='custom';LS.set('model',model())};
+$('#modelC').oninput=()=>LS.set('model',model());
+const model=()=>$('#model').value==='custom'?$('#modelC').value.trim():$('#model').value;
+$('#size').value=LS.get('size','1K');$('#size').onchange=()=>LS.set('size',$('#size').value);
+$('#n').value=LS.get('n','2');$('#n').onchange=()=>LS.set('n',$('#n').value);
+$('#prompt').value=LS.get('draft','');$('#prompt').oninput=()=>{LS.set('draft',$('#prompt').value);showFinal()};
+
+/* ---------- styles ---------- */
+const concept=()=>C.find(c=>c.id===cur)||C[0];
+function drawC(){
+  if(!concept()&&C[0])cur=C[0].id;
+  $('#pick').innerHTML=C.map(c=>`<button type="button" class="chip" data-id="${esc(c.id)}" aria-pressed="${c.id===cur}">${esc(c.name)}</button>`).join('')||'<p class="note">Crée un style à droite.</p>';
+  $('#clist').innerHTML=C.map((c,i)=>`<div class="citem" aria-current="${c.id===cur}"><span>${esc(c.name)}<small>${c.refs.length?c.refs.length+' image(s) de référence · ':''}${esc(c.ar)}</small></span><button type="button" data-ed="${i}">Modifier</button><button type="button" data-du="${i}">Copier</button><button type="button" class="hot" data-rm="${i}" aria-label="Supprimer ${esc(c.name)}">✕</button></div>`).join('');
+  opt($('#ar'),LS.get('ar.'+cur,concept()?.ar||'1:1'));showFinal();
+}
+$('#pick').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=b.dataset.id;LS.set('cur',cur);drawC()};
+$('#ar').onchange=()=>LS.set('ar.'+cur,$('#ar').value);
+$('#clist').onclick=e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.ed)openC(+t.dataset.ed);
+  if(t.dataset.du){const c=C[+t.dataset.du];C.splice(+t.dataset.du+1,0,{...c,id:'c'+Date.now(),name:c.name+' (copie)',refs:[...c.refs]});saveC();drawC()}
+  if(t.dataset.rm){const i=+t.dataset.rm;if(t.dataset.sure){C.splice(i,1);saveC();drawC()}else{t.dataset.sure=1;t.textContent='Sûr ?';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='✕'}},2500)}}
+};
+$('#newC').onclick=()=>openC(-1);
+function openC(i){
+  editing=i;const c=i>=0?C[i]:{name:'',tpl:'{idée}. ',ar:'1:1',refs:[]};
+  $('#dtitle').textContent=i>=0?'Modifier le style':'Nouveau style';
+  $('#cName').value=c.name;$('#cTpl').value=c.tpl;opt($('#cAr'),c.ar);dRefs=[...c.refs];drawRefs();$('#dlg').showModal();
+}
+const drawRefs=()=>{$('#cRefs').innerHTML=dRefs.map((r,i)=>`<figure><img src="${esc(r.url)}" alt=""><button type="button" data-ri="${i}" aria-label="Retirer">✕</button></figure>`).join('')||'<p class="note">Aucune. Ajoute par exemple une de tes planches de style.</p>'};
+$('#cRefs').onclick=e=>{const b=e.target.closest('[data-ri]');if(b){dRefs.splice(+b.dataset.ri,1);drawRefs()}};
+$('#cFile').onchange=async e=>{for(const f of [...e.target.files].slice(0,3-dRefs.length))dRefs.push(await shrink(f,1024));e.target.value='';drawRefs()};
+$('#dlg').addEventListener('close',()=>{
+  if($('#dlg').returnValue!=='save')return;
+  const c={name:$('#cName').value.trim()||'Style',tpl:$('#cTpl').value.trim()||'{idée}',ar:$('#cAr').value,refs:dRefs};
+  if(editing>=0)C[editing]={...C[editing],...c};else{const n={id:'c'+Date.now(),...c};C.push(n);cur=n.id;LS.set('cur',cur)}
+  LS.set('ar.'+cur,null);saveC();drawC();
+});
+function shrink(file,max){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);res({url:cv.toDataURL('image/jpeg',.85)})};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+$('#exp').onclick=()=>{const b=new Blob([JSON.stringify(C,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='styles-misthios.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+$('#impB').onclick=()=>$('#imp').click();
+$('#imp').onchange=async e=>{try{const arr=JSON.parse(await e.target.files[0].text());if(!Array.isArray(arr))throw 0;for(const x of arr)if(x&&x.name&&x.tpl)C.push({id:'c'+Date.now()+Math.random().toString(36).slice(2,6),name:String(x.name),tpl:String(x.tpl),ar:ARS.includes(x.ar)?x.ar:'1:1',refs:Array.isArray(x.refs)?x.refs.filter(r=>r&&/^data:image\//.test(r.url)).slice(0,3):[]});saveC();drawC()}catch(_){msg('Ce fichier n’est pas un export de styles.')}e.target.value=''};
+
+/* ---------- génération ---------- */
+const build=(c,idea)=>c.tpl.includes('{idée}')?c.tpl.split('{idée}').join(idea):idea+'. '+c.tpl;
+const showFinal=()=>{const c=concept();$('#final').textContent=c?build(c,$('#prompt').value.trim()||'…')+(c.refs.length?`\n\n+ ${c.refs.length} image(s) de référence de style`:''):''};
+const msg=t=>{$('#msg').innerHTML=t?`<div class="err">${esc(t)}</div>`:''};
+async function call(key,mdl,parts,ar,size){
+  const imgCfg={aspectRatio:ar};if(!/lite/.test(mdl)&&size!=='1K')imgCfg.imageSize=size;
+  const variants=[{imageConfig:imgCfg},{responseFormat:{image:imgCfg}},{}];
+  let last;
+  for(const ver of ['v1beta','v1'])for(const v of variants){
+    const body={contents:[{role:'user',parts}],generationConfig:{responseModalities:['TEXT','IMAGE'],...v}};
+    const r=await fetch(`https://generativelanguage.googleapis.com/${ver}/models/${encodeURIComponent(mdl)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok)return j;
+    last=(j.error&&j.error.message)||('Erreur '+r.status);
+    if(r.status===404&&ver==='v1beta')break;
+    if(r.status!==400||!/field|Unknown name|Invalid JSON|imageConfig|responseFormat|image_config/i.test(last))throw new Error(last);
+  }
+  throw new Error(last);
+}
+const pick=j=>{const ps=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];const im=ps.find(p=>!p.thought&&(p.inlineData||p.inline_data));const d=im&&(im.inlineData||im.inline_data);return{url:d?`data:${d.mimeType||d.mime_type||'image/png'};base64,${d.data}`:null,text:ps.filter(p=>p.text&&!p.thought).map(p=>p.text).join(' ').trim(),block:(j.promptFeedback&&j.promptFeedback.blockReason)||(j.candidates&&j.candidates[0]&&j.candidates[0].finishReason)}};
+let H=[];
+const card=h=>`<div class="shot"><img src="${esc(h.url)}" alt="${esc(h.idea)}" data-z="${esc(h.id)}"><div class="meta"><b>${esc(h.style)}</b><span>${esc(h.idea)}</span><div class="row"><button type="button" data-dl="${esc(h.id)}">Télécharger</button><button type="button" data-ag="${esc(h.id)}">Refaire</button><button type="button" class="hot" data-hd="${esc(h.id)}" aria-label="Supprimer">✕</button></div></div></div>`;
+const drawH=(pending=0)=>{$('#out').innerHTML=Array.from({length:pending},()=>'<div class="shot"><div class="wait">Création…</div></div>').join('')+H.map(card).join('')};
+hAll().then(a=>{H=(a||[]).sort((x,y)=>y.t-x.t);drawH()});
+async function generate(idea,c){
+  const key=LS.get('key','')||$('#key').value.trim();
+  if(!key){msg('Colle d’abord ta clé API Gemini dans Réglages.');$('#key').focus();return}
+  if(!idea){msg('Tape ton idée.');$('#prompt').focus();return}
+  const mdl=model();if(!mdl){msg('Indique le nom du modèle.');return}
+  msg('');const n=+$('#n').value,ar=$('#ar').value,size=$('#size').value;
+  const text=build(c,idea)+(c.refs.length?' Match the drawing style, line weight and shading of the reference image(s); do not copy their subject.':'');
+  const parts=[{text},...c.refs.map(r=>({inline_data:{mime_type:r.url.slice(5,r.url.indexOf(';')),data:r.url.split(',')[1]}}))];
+  $('#go').disabled=true;let left=n;drawH(left);const errs=[];
+  await Promise.all(Array.from({length:n},async()=>{
+    try{const j=await call(key,mdl,parts,ar,size),p=pick(j);
+      if(!p.url)throw new Error(p.block&&p.block!=='STOP'?'Image refusée par Gemini ('+p.block+').':(p.text||'Gemini n’a pas renvoyé d’image.'));
+      const h={id:'h'+Date.now()+Math.random().toString(36).slice(2,6),t:Date.now(),url:p.url,idea,style:c.name,cid:c.id,ar,model:mdl};H.unshift(h);hAdd(h)}
+    catch(e){errs.push(e.message||String(e))}
+    left--;drawH(left);
+  }));
+  $('#go').disabled=false;
+  if(errs.length)msg(errs.length+' image(s) non créée(s) : '+[...new Set(errs)].join(' / ')+(/API key|API_KEY|permission|403/i.test(errs.join(' '))?'\nVérifie ta clé API.':''));
+}
+$('#go').onclick=()=>generate($('#prompt').value.trim(),concept());
+$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))$('#go').click()});
+$('#out').onclick=e=>{
+  const t=e.target.closest('[data-z],[data-dl],[data-ag],[data-hd]');if(!t)return;
+  const h=H.find(x=>x.id===(t.dataset.z||t.dataset.dl||t.dataset.ag||t.dataset.hd));if(!h)return;
+  if(t.dataset.z){$('#zimg').src=h.url;$('#zoom').showModal()}
+  if(t.dataset.dl){const a=document.createElement('a');a.href=h.url;a.download=`concept-${h.style}-${new Date(h.t).toISOString().slice(0,16).replace(/[:T]/g,'-')}.png`.replace(/\s+/g,'-');a.click()}
+  if(t.dataset.ag){const c=C.find(x=>x.id===h.cid)||concept();generate(h.idea,c)}
+  if(t.dataset.hd){H=H.filter(x=>x!==h);hDel(h.id);drawH()}
+};
+$('#clearH').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){H=[];hClear();drawH();delete b.dataset.sure;b.textContent='Vider l’historique'}else{b.dataset.sure=1;b.textContent='Sûr ? Touche encore';setTimeout(()=>{delete b.dataset.sure;b.textContent='Vider l’historique'},2500)}};
+drawC();
+}
+</script>
+</body>
+</html>
