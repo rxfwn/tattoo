@@ -71,7 +71,9 @@ dialog form{padding:18px}
     <label>Style</label>
     <div class="chips" id="pick"></div>
     <label for="prompt">Ton idée</label>
-    <textarea id="prompt" class="big" placeholder="ex. un cœur mousqueton avec une petite cerise et des perles « LOVE »"></textarea>
+    <textarea id="prompt" class="big" placeholder="ex. un cœur mousqueton avec une petite cerise et des perles « LOVE ». Tu peux aussi coller ou glisser une image ici."></textarea>
+    <div class="refs" id="pRefs"></div>
+    <div class="row" style="margin-top:8px"><label class="chip" style="display:inline-grid;place-items:center;border:2.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;margin:0;flex:0 1 auto">+ Image de référence<input type="file" id="pFile" accept="image/*" multiple hidden></label><span class="note" style="flex:1 1 200px;margin:0">Colle (Ctrl/Cmd+V), glisse ou ajoute jusqu’à 4 images : sujet, composition ou croquis à suivre.</span></div>
     <div class="row" style="margin-top:10px">
       <div><label for="n">Nombre d’images</label><select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
       <div><label for="ar">Format</label><select id="ar"></select></div>
@@ -207,7 +209,7 @@ $('#imp').onchange=async e=>{try{const arr=JSON.parse(await e.target.files[0].te
 
 /* ---------- génération ---------- */
 const build=(c,idea)=>c.tpl.includes('{idée}')?c.tpl.split('{idée}').join(idea):idea+'. '+c.tpl;
-const showFinal=()=>{const c=concept();$('#final').textContent=c?build(c,$('#prompt').value.trim()||'…')+(c.refs.length?`\n\n+ ${c.refs.length} image(s) de référence de style`:''):''};
+const showFinal=()=>{const c=concept();$('#final').textContent=c?build(c,$('#prompt').value.trim()||'…')+(typeof pRefs!=='undefined'&&pRefs.length?`\n\n+ ${pRefs.length} image(s) de référence pour le sujet`:'')+(c.refs.length?`\n+ ${c.refs.length} image(s) de référence de style`:''):''};
 const msg=t=>{$('#msg').innerHTML=t?`<div class="err">${esc(t)}</div>`:''};
 async function call(key,mdl,parts,ar,size){
   const imgCfg={aspectRatio:ar};if(!/lite/.test(mdl)&&size!=='1K')imgCfg.imageSize=size;
@@ -225,23 +227,32 @@ async function call(key,mdl,parts,ar,size){
   throw new Error(last);
 }
 const pick=j=>{const ps=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];const im=ps.find(p=>!p.thought&&(p.inlineData||p.inline_data));const d=im&&(im.inlineData||im.inline_data);return{url:d?`data:${d.mimeType||d.mime_type||'image/png'};base64,${d.data}`:null,text:ps.filter(p=>p.text&&!p.thought).map(p=>p.text).join(' ').trim(),block:(j.promptFeedback&&j.promptFeedback.blockReason)||(j.candidates&&j.candidates[0]&&j.candidates[0].finishReason)}};
-let H=[];
-const card=h=>`<div class="shot"><img src="${esc(h.url)}" alt="${esc(h.idea)}" data-z="${esc(h.id)}"><div class="meta"><b>${esc(h.style)}</b><span>${esc(h.idea)}</span><div class="row"><button type="button" data-dl="${esc(h.id)}">Télécharger</button><button type="button" data-ag="${esc(h.id)}">Refaire</button><button type="button" class="hot" data-hd="${esc(h.id)}" aria-label="Supprimer">✕</button></div></div></div>`;
+let H=[],pRefs=[];
+const drawP=()=>{$('#pRefs').innerHTML=pRefs.map((r,i)=>`<figure><img src="${esc(r.url)}" alt=""><button type="button" data-pi="${i}" aria-label="Retirer">✕</button></figure>`).join('');showFinal()};
+$('#pRefs').onclick=e=>{const b=e.target.closest('[data-pi]');if(b){pRefs.splice(+b.dataset.pi,1);drawP()}};
+const addP=async files=>{for(const f of files){if(pRefs.length>=4)break;if(/^image\//.test(f.type))try{pRefs.push(await shrink(f,1280))}catch(_){}}drawP()};
+$('#pFile').onchange=e=>{addP([...e.target.files]);e.target.value=''};
+$('#prompt').addEventListener('paste',e=>{const fs=[...(e.clipboardData&&e.clipboardData.items||[])].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);if(fs.length){e.preventDefault();addP(fs)}});
+$('#prompt').addEventListener('dragover',e=>e.preventDefault());
+$('#prompt').addEventListener('drop',e=>{const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])].filter(f=>/^image\//.test(f.type));if(fs.length){e.preventDefault();addP(fs)}});
+const card=h=>`<div class="shot"><img src="${esc(h.url)}" alt="${esc(h.idea)}" data-z="${esc(h.id)}"><div class="meta"><b>${esc(h.style)}</b><span>${esc(h.idea)}${h.prefs&&h.prefs.length?` · ${h.prefs.length} réf.`:''}</span><div class="row"><button type="button" data-dl="${esc(h.id)}">Télécharger</button><button type="button" data-ag="${esc(h.id)}">Refaire</button><button type="button" class="hot" data-hd="${esc(h.id)}" aria-label="Supprimer">✕</button></div></div></div>`;
 const drawH=(pending=0)=>{$('#out').innerHTML=Array.from({length:pending},()=>'<div class="shot"><div class="wait">Création…</div></div>').join('')+H.map(card).join('')};
 hAll().then(a=>{H=(a||[]).sort((x,y)=>y.t-x.t);drawH()});
-async function generate(idea,c){
+async function generate(idea,c,prefs=pRefs){
   const key=LS.get('key','')||$('#key').value.trim();
   if(!key){msg('Colle d’abord ta clé API Gemini dans Réglages.');$('#key').focus();return}
-  if(!idea){msg('Tape ton idée.');$('#prompt').focus();return}
+  if(!idea&&!prefs.length){msg('Tape ton idée ou colle une image.');$('#prompt').focus();return}
   const mdl=model();if(!mdl){msg('Indique le nom du modèle.');return}
   msg('');const n=+$('#n').value,ar=$('#ar').value,size=$('#size').value;
-  const text=build(c,idea)+(c.refs.length?' Match the drawing style, line weight and shading of the reference image(s); do not copy their subject.':'');
-  const parts=[{text},...c.refs.map(r=>({inline_data:{mime_type:r.url.slice(5,r.url.indexOf(';')),data:r.url.split(',')[1]}}))];
+  const inl=r=>({inline_data:{mime_type:r.url.slice(5,r.url.indexOf(';')),data:r.url.split(',')[1]}});
+  const np=prefs.length,ns=c.refs.length;
+  const text=build(c,idea||'the subject shown in the reference image')+(np?` The first ${np>1?np+' attached images are references':'attached image is a reference'} for the subject and composition: follow ${np>1?'them':'it'} closely but redraw in the style described.`:'')+(ns?` The ${np?'last '+(ns>1?ns+' images are':'image is'):(ns>1?'attached images are':'attached image is')} style reference${ns>1?'s':''}: match the drawing style, line weight and shading; do not copy ${ns>1?'their':'its'} subject.`:'');
+  const parts=[{text},...prefs.map(inl),...c.refs.map(inl)];
   $('#go').disabled=true;let left=n;drawH(left);const errs=[];
   await Promise.all(Array.from({length:n},async()=>{
     try{const j=await call(key,mdl,parts,ar,size),p=pick(j);
       if(!p.url)throw new Error(p.block&&p.block!=='STOP'?'Image refusée par Gemini ('+p.block+').':(p.text||'Gemini n’a pas renvoyé d’image.'));
-      const h={id:'h'+Date.now()+Math.random().toString(36).slice(2,6),t:Date.now(),url:p.url,idea,style:c.name,cid:c.id,ar,model:mdl};H.unshift(h);hAdd(h)}
+      const h={id:'h'+Date.now()+Math.random().toString(36).slice(2,6),t:Date.now(),url:p.url,idea,style:c.name,cid:c.id,ar,model:mdl,prefs:[...prefs]};H.unshift(h);hAdd(h)}
     catch(e){errs.push(e.message||String(e))}
     left--;drawH(left);
   }));
@@ -255,7 +266,7 @@ $('#out').onclick=e=>{
   const h=H.find(x=>x.id===(t.dataset.z||t.dataset.dl||t.dataset.ag||t.dataset.hd));if(!h)return;
   if(t.dataset.z){$('#zimg').src=h.url;$('#zoom').showModal()}
   if(t.dataset.dl){const a=document.createElement('a');a.href=h.url;a.download=`concept-${h.style}-${new Date(h.t).toISOString().slice(0,16).replace(/[:T]/g,'-')}.png`.replace(/\s+/g,'-');a.click()}
-  if(t.dataset.ag){const c=C.find(x=>x.id===h.cid)||concept();generate(h.idea,c)}
+  if(t.dataset.ag){const c=C.find(x=>x.id===h.cid)||concept();generate(h.idea,c,h.prefs||[])}
   if(t.dataset.hd){H=H.filter(x=>x!==h);hDel(h.id);drawH()}
 };
 $('#clearH').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){H=[];hClear();drawH();delete b.dataset.sure;b.textContent='Vider l’historique'}else{b.dataset.sure=1;b.textContent='Sûr ? Touche encore';setTimeout(()=>{delete b.dataset.sure;b.textContent='Vider l’historique'},2500)}};
