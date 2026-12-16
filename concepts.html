@@ -259,6 +259,8 @@ async function generate(idea,c,prefs=pRefs){
     left--;drawH(left);
   }));
   $('#go').disabled=false;
+  if(errs.some(e=>/free_tier[\s\S]*limit: 0/i.test(e)))errs.splice(0,errs.length,'Ce modèle n’est pas inclus dans l’offre gratuite de Gemini. Active la facturation sur ton projet dans Google AI Studio, puis réessaie.');
+  else if(errs.some(e=>/quota|exhausted/i.test(e)))errs.splice(0,errs.length,'Quota Gemini dépassé : attends un peu ou vérifie ta facturation dans Google AI Studio.');
   if(errs.length)msg(errs.length+' image(s) non créée(s) : '+[...new Set(errs)].join(' / ')+(/API key|API_KEY|permission|403/i.test(errs.join(' '))?'\nVérifie ta clé API.':''));
 }
 $('#go').onclick=()=>generate($('#prompt').value.trim(),concept());
