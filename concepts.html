@@ -137,9 +137,11 @@ const DEF=[
  {id:'chrome',name:'Chrome',ar:'1:1',refs:[],tpl:`{idée}. Metallic chrome tattoo style: black and grey realism, polished silver surfaces with strong white highlights and dark reflections, crisp black outline. ${BASE}`},
  {id:'contour',name:'Contour simple',ar:'1:1',refs:[],tpl:`{idée}. Simple outline tattoo style: clean single-weight black line art only, no shading, no fill, minimal details, like a stencil. ${BASE}`},
  {id:'street',name:'Flash street',ar:'4:5',refs:[],tpl:`Tattoo flash sheet of {idée}, street-art mood: bold black linework, flat electric blue #1f3dff and a touch of hot orange #ff4b1f, graffiti spray texture accents, sticker collage feel, modern maximalist, not vintage. ${BASE}`},
+ {id:'threshold',name:'Threshold',ar:'1:1',refs:[],tpl:`{idée}. High-contrast pure black and white threshold art, binary halftone-free graphic illustration, stark black ink silhouettes and heavy shadow blocks on a pure solid white background, raw screenprint and woodcut aesthetic, crisp jagged edges, zero gray tones, minimalist isolated subject, bold graphic zine and street print style`},
  {id:'charm',name:'Charm mousqueton',ar:'3:4',refs:[],tpl:`A keychain tattoo design: a metal carabiner clasp with charms hanging from small chains, the charms are {idée}. Black and grey fine-line with soft shading, realistic metal. ${BASE}`}
 ];
 let C=LS.get('concepts',null)||DEF.map(x=>({...x}));
+{const seen=LS.get('seenDef',['sticker','dotwork','chrome','contour','street','charm']);let add=false;for(const d of DEF)if(!seen.includes(d.id)&&!C.some(c=>c.id===d.id)){C.push({...d});add=true}LS.set('seenDef',DEF.map(d=>d.id));if(add)try{localStorage.setItem('mc.concepts',JSON.stringify(C))}catch(_){}}
 let cur=LS.get('cur',C[0]?.id),editing=null,dRefs=[];
 const saveC=()=>{try{localStorage.setItem('mc.concepts',JSON.stringify(C))}catch(e){msg('Le navigateur n’a plus de place pour les images de référence. Retire une image ou utilise des images plus petites.')}};
 
