@@ -409,7 +409,7 @@ footer .big-name{white-space:normal;overflow-wrap:anywhere}
   <div class="try">
     <div class="stagebox" id="box3d">
       <div id="stage3d"><p class="load" id="load3d">Chargement du mannequin 3D…</p></div>
-      <div class="stagebar"><div class="chips" id="cams"></div><div class="chips"><button type="button" class="chip" id="move3d" aria-pressed="false">Déplacer le motif</button><button type="button" class="chip" id="to2d">Vue 2D</button></div></div>
+      <div class="stagebar"><div class="chips" id="cams"></div><div class="chips"><button type="button" class="chip" id="move3d" aria-pressed="false">Déplacer le motif</button></div></div>
       <p class="hint" id="hint3d">Glisse pour tourner, pince ou molette pour zoomer, touche le corps pour poser le motif.</p>
     </div>
     <div class="stagebox" id="box2d" hidden>
@@ -1036,7 +1036,6 @@ function sync3D(){
 chips($('#cams'),Object.entries(CAMS).map(([k,v])=>[k,v[0]]),T.cam3,v=>setCam(v));
 chips($('#body3'),Object.entries(BODY3),BODY3[T.body3]?T.body3:'femme',v=>{if(V3.on)setBody(v).catch(()=>toast('Mannequin indisponible'));else{T.body3=v;persist()}});
 $('#move3d').onclick=e=>{V3.move=!V3.move;e.currentTarget.setAttribute('aria-pressed',V3.move);$('#hint3d').textContent=V3.move?'Glisse ton doigt sur le corps pour déplacer le motif.':'Glisse pour tourner, pince ou molette pour zoomer, touche le corps pour poser le motif.'};
-$('#to2d').onclick=()=>show2D();
 $('#to3d').onclick=()=>show3D();
 if(T.mode==='2d')show2D();
 else{const io4=new IntersectionObserver(es=>{if(es[0].isIntersecting){io4.disconnect();start3D()}},{rootMargin:'800px'});io4.observe($('#box3d'))}
