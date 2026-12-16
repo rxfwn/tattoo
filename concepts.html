@@ -160,7 +160,8 @@ const hAdd=x=>tx('readwrite',s=>s.put(x)),hAll=()=>tx('readonly',s=>s.getAll()),
 const opt=(sel,v)=>{sel.innerHTML=ARS.map(a=>`<option${a===v?' selected':''}>${a}</option>`).join('')};
 $('#key').value=LS.get('key','');
 const kstate=()=>{$('#kstate').innerHTML=LS.get('key','')?'<span class="ok">Clé enregistrée.</span> Elle est gardée seulement dans ce navigateur et envoyée directement à Google.':'Elle est gardée seulement dans ce navigateur et envoyée directement à Google.'};kstate();
-$('#saveK').onclick=()=>{LS.set('key',$('#key').value.trim());kstate()};
+const clean=k=>String(k||'').replace(/[^A-Za-z0-9_\-]/g,'');
+$('#saveK').onclick=()=>{const k=clean($('#key').value);$('#key').value=k;LS.set('key',k);kstate()};
 $('#key').onchange=$('#saveK').onclick;
 const m0=LS.get('model','gemini-3.1-flash-image');
 if([...$('#model').options].some(o=>o.value===m0))$('#model').value=m0;else{$('#model').value='custom';$('#modelC').value=m0;$('#modelC').hidden=false}
@@ -239,8 +240,9 @@ const card=h=>`<div class="shot"><img src="${esc(h.url)}" alt="${esc(h.idea)}" d
 const drawH=(pending=0)=>{$('#out').innerHTML=Array.from({length:pending},()=>'<div class="shot"><div class="wait">Création…</div></div>').join('')+H.map(card).join('')};
 hAll().then(a=>{H=(a||[]).sort((x,y)=>y.t-x.t);drawH()});
 async function generate(idea,c,prefs=pRefs){
-  const key=LS.get('key','')||$('#key').value.trim();
+  const key=clean(LS.get('key','')||$('#key').value);
   if(!key){msg('Colle d’abord ta clé API Gemini dans Réglages.');$('#key').focus();return}
+  if(!/^AIza/.test(key)||key.length<30)msg('Attention : ta clé ne ressemble pas à une clé Gemini (elle commence normalement par AIza). Vérifie-la dans Réglages.');
   if(!idea&&!prefs.length){msg('Tape ton idée ou colle une image.');$('#prompt').focus();return}
   const mdl=model();if(!mdl){msg('Indique le nom du modèle.');return}
   msg('');const n=+$('#n').value,ar=$('#ar').value,size=$('#size').value;
